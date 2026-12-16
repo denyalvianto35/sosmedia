@@ -104,6 +104,15 @@ logoutBtn().addEventListener("click",async()=>{
 function comingSoon(){alert("Pemesanan belum tersedia. Katalog akan diaktifkan setelah supplier SMM dan sistem pembayaran resmi terhubung.");}
 function filterCards(){const q=document.getElementById("search").value.toLowerCase();document.querySelectorAll("#cards .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none");}
 function setMode(m){mode=m;document.getElementById("loginTab").classList.toggle("on",m==="login");document.getElementById("signupTab").classList.toggle("on",m==="signup");document.getElementById("nameWrap").hidden=m==="login";document.getElementById("name").required=m==="signup";document.getElementById("authTitle").textContent=m==="login"?"Masuk ke SOSMEDIA":"Buat akun SOSMEDIA";document.getElementById("authDesc").textContent=m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA.";document.getElementById("submit").textContent=m==="login"?"Masuk":"Buat akun";document.getElementById("message").textContent="";}
-document.getElementById("authForm").addEventListener("submit",async e=>{e.preventDefault();const msg=document.getElementById("message");if(!client){msg.textContent="Supabase belum dikonfigurasi. Login dan registrasi belum aktif.";return;}const email=document.getElementById("email").value,password=document.getElementById("password").value;const result=mode==="login"?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:{data:{display_name:document.getElementById("name").value}}});msg.textContent=result.error?result.error.message:(mode==="login"?"Berhasil masuk.":"Pendaftaran dikirim. Jika konfirmasi email aktif, buka email kamu untuk verifikasi sebelum login.");});
+document.getElementById("authForm").addEventListener("submit",async e=>{e.preventDefault();const msg=document.getElementById("message");if(!client){msg.textContent="Supabase belum dikonfigurasi. Login dan registrasi belum aktif.";return;}const email=document.getElementById("email").value,password=document.getElementById("password").value;const result=mode==="login"?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({
+  email,
+  password,
+  options: {
+    data: {
+      display_name: document.getElementById("name").value
+    },
+    emailRedirectTo: "https://one.vercel.app/"
+  }
+});.textContent=result.error?result.error.message:(mode==="login"?"Berhasil masuk.":"Pendaftaran dikirim. Jika konfirmasi email aktif, buka email kamu untuk verifikasi sebelum login.");});
 </script>
 </body></html>
