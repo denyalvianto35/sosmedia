@@ -68,7 +68,11 @@ footer{border-top:1px solid #1b2a3e;padding:18px 0;color:#71849c;font-size:11px;
 <div class="notice"><b>Informasi:</b> Katalog ini adalah tampilan awal. Harga, jumlah layanan, pemesanan otomatis, saldo, dan deposit QRIS belum aktif karena supplier SMM dan penyedia pembayaran belum terhubung. Jangan melakukan pembayaran melalui halaman ini sampai integrasi resmi tersedia.</div>
 </section>
 <section class="auth" id="akun"><div class="authInner"><h2 id="authTitle">Masuk ke SOSMEDIA</h2><p class="muted" id="authDesc">Login atau buat akun untuk mengakses platform.</p>
-<div class="tabs"><button id="loginTab" class="on" onclick="setMode('login')">Masuk</button><button id="signupTab" onclick="setMode('signup')">Daftar</button></div>
+<button type="button" id="loginTab" class="on"
+onclick="setMode('login')">Masuk</button>
+
+<button type="button" id="signupTab"
+onclick="setMode('signup')">Daftar</button>
 <form id="authForm"><label id="nameWrap" hidden>Nama lengkap<input class="field" id="name" placeholder="Nama kamu"></label><label>Email<input class="field" id="email" type="email" placeholder="nama@email.com" required></label><label>Password<input class="field" id="password" type="password" minlength="8" placeholder="Minimal 8 karakter" required></label><button class="btn primary submit" type="submit" id="submit">Masuk</button></form><div id="message" class="msg" aria-live="polite"></div><button id="logoutBtn" class="btn" type="button" hidden style="margin-top:12px;width:100%">Keluar</button></div></section>
 <footer><span>© 2026 SOSMEDIA</span><span>Dark Premium · Indonesia</span></footer>
 </div>
@@ -103,16 +107,67 @@ logoutBtn().addEventListener("click",async()=>{
 });
 function comingSoon(){alert("Pemesanan belum tersedia. Katalog akan diaktifkan setelah supplier SMM dan sistem pembayaran resmi terhubung.");}
 function filterCards(){const q=document.getElementById("search").value.toLowerCase();document.querySelectorAll("#cards .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none");}
-function setMode(m){mode=m;document.getElementById("loginTab").classList.toggle("on",m==="login");document.getElementById("signupTab").classList.toggle("on",m==="signup");document.getElementById("nameWrap").hidden=m==="login";document.getElementById("name").required=m==="signup";document.getElementById("authTitle").textContent=m==="login"?"Masuk ke SOSMEDIA":"Buat akun SOSMEDIA";document.getElementById("authDesc").textContent=m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA.";document.getElementById("submit").textContent=m==="login"?"Masuk":"Buat akun";document.getElementById("message").textContent="";}
-document.getElementById("authForm").addEventListener("submit",async e=>{e.preventDefault();const msg=document.getElementById("message");if(!client){msg.textContent="Supabase belum dikonfigurasi. Login dan registrasi belum aktif.";return;}const email=document.getElementById("email").value,password=document.getElementById("password").value;const result=mode==="login"?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({
-  email,
-  password,
-  options: {
-    data: {
-      display_name: document.getElementById("name").value
-    },
-    emailRedirectTo: "https://one.vercel.app/"
+function setMode(m) {
+  mode = m;
+
+  document.getElementById("loginTab")
+    .classList.toggle("on", m === "login");
+
+  document.getElementById("signupTab")
+    .classList.toggle("on", m === "signup");
+
+  document.getElementById("namewrap").hidden = m === "login";
+
+  document.getElementById("authTitle").textContent =
+    m === "login" ? "Masuk ke SOSMEDIA" : "Buat akun SOSMEDIA";
+
+  document.getElementById("authDesc").textContent =
+    m === "login"
+      ? "Login untuk mengakses akun kamu."
+      : "Daftar untuk membuat akun SOSMEDIA.";
+}
+
+document.getElementById("authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const msg = messageEl();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!client) {
+    msg.textContent = "Supabase belum terhubung.";
+    return;
   }
-});.textContent=result.error?result.error.message:(mode==="login"?"Berhasil masuk.":"Pendaftaran dikirim. Jika konfirmasi email aktif, buka email kamu untuk verifikasi sebelum login.");});
+
+  msg.textContent = "Memproses...";
+
+  let result;
+
+  if (mode === "login") {
+    result = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+  } else {
+    result = await client.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          display_name: document.getElementById("name").value.trim()
+        },
+        emailRedirectTo: "https://one.vercel.app/"
+      }
+    });
+  }
+
+  if (result.error) {
+    msg.textContent = result.error.message;
+  } else if (mode === "signup") {
+    msg.textContent = "Pendaftaran berhasil. Silakan periksa email untuk konfirmasi.";
+  } else {
+    msg.textContent = "Berhasil masuk ke SOSMEDIA.";
+  }
+});
 </script>
 </body></html>
