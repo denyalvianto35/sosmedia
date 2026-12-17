@@ -6,11 +6,11 @@
 <style>
 :root{--bg:#070b12;--panel:#101a29;--panel2:#0c1421;--line:#26374e;--text:#edf5ff;--muted:#91a3bb;--cyan:#52d5ff;--blue:#328cff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#102b4c 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
-a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
 header{height:72px;border-bottom:1px solid #1b2a3e;display:flex;align-items:center;justify-content:space-between}
 body.loggedIn header > .btn{display:none}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo b{color:var(--cyan)}.nav{display:flex;gap:22px;color:#a9bad0;font-size:13px}.nav a:hover{color:white}
-.btn{border:1px solid #315277;background:#11253d;color:#eaf6ff;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#328cff,#2868db);border:0}
+.btn{border:1px solid #315277;background:#11253d;color:#eaf6ff;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#328cff,#2868db);border:0}.btn.active{background:linear-gradient(100deg,#328cff,#2868db);border:0}
 .hero{padding:55px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
 .kicker{font-size:11px;letter-spacing:2px;color:#8db8e9}.kicker i{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:8px}
 h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:17px 0}h1 span{color:var(--cyan)}
@@ -19,7 +19,7 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:
 .heroBox .big{font-size:40px;font-weight:900;color:var(--cyan)}.heroBox p{font-size:13px;margin:6px 0 16px}.pillrow{display:flex;flex-wrap:wrap;gap:8px}.pill{font-size:11px;padding:8px 10px;border:1px solid #314660;border-radius:30px;color:#c4d9ef}
 .sectionHead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 17px}.sectionHead h2{margin:0;font-size:23px}.sectionHead p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .search{width:min(270px,45%);padding:11px 13px;border:1px solid var(--line);background:#0a1320;color:white;border-radius:10px}
-.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .category{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:14px;padding:17px 12px;text-align:center}
 .category .icon{font-size:24px;margin-bottom:8px}.category b{display:block;font-size:13px}.category small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px}
@@ -47,13 +47,9 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 .dashCard h3{margin:10px 0 7px;font-size:18px}
 .dashCard p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .dashNotice{margin-top:18px;border:1px solid #28577f;background:#102b43;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7}
-.dashAccount{margin-top:18px;border:1px solid var(--line);background:#0c1421;border-radius:14px;padding:18px}
-.dashAccount h3{margin:0 0 12px}
-.dashAccount p{margin:7px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 @media(max-width:760px){.dashGrid{grid-template-columns:1fr}.dashHead{align-items:flex-start;flex-direction:column}}
 
-
-/* SOSMEDIA Dashboard V2 */
+/* SOSMEDIA Dashboard V2 & Katalog Terkelompok */
 .dashActions{display:flex;gap:8px;flex-wrap:wrap}
 .dashCard .amount{font-size:25px;color:var(--cyan);font-weight:900}
 .dashSection{margin-top:22px;border:1px solid var(--line);background:#0c1421;border-radius:14px;padding:18px}
@@ -65,14 +61,25 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 .dataRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
 .dataValue{color:var(--cyan);font-weight:800;text-align:right;white-space:nowrap}
 .emptyState,.loadState{color:var(--muted);font-size:12px;line-height:1.7}
-.serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.serviceItem{border:1px solid var(--line);border-radius:10px;padding:12px}
-.serviceItem strong{font-size:13px}
-.serviceItem p{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0}
-.serviceItem .dataValue{display:block;text-align:left}
 .statusTag{display:inline-block;border:1px solid #315277;border-radius:20px;padding:4px 8px;color:#b9dcff;font-size:10px}
-@media(max-width:760px){.serviceGrid{grid-template-columns:1fr}.dataRow{gap:8px}}
 
+.catalogToolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.platformBar{display:flex;gap:8px;flex-wrap:wrap}
+.filterRow{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+.filterInput,.filterSelect{width:100%;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;font-size:12px}
+.catalogMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:12px}
+.categoryGroup{border:1px solid #1e3048;background:#09111d;border-radius:12px;margin-bottom:14px;overflow:hidden}
+.categoryHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:#112036;border-bottom:1px solid #1e3048}
+.categoryHeader b{font-size:13px;color:#eaf5ff}
+.categoryCount{font-size:11px;color:var(--cyan);background:#0b1728;border:1px solid #294569;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+.serviceItem{border:1px solid var(--line);background:#0c1421;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.serviceItem strong{font-size:13px;line-height:1.4}
+.serviceItem p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 0}
+.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.serviceId{font-size:10px;color:#7f95b0}
+.serviceItem .dataValue{text-align:right;font-size:12px}
+@media(max-width:760px){.serviceGrid,.filterRow{grid-template-columns:1fr}.dataRow{gap:8px}}
 
 /* SOSMEDIA Admin Panel V1 */
 .adminPanel{display:none;padding:8px 0 48px}
@@ -92,7 +99,6 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 .adminPanel .adminStatus{font-size:11px;color:var(--cyan)}
 @media(max-width:760px){.adminPanel .adminForm{grid-template-columns:1fr}.adminPanel .adminForm .wide{grid-column:auto}.adminPanel .adminService{align-items:flex-start;flex-direction:column}}
 
-
 /* Admin V2 overview */
 .adminStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 .adminStat{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:13px;padding:15px}
@@ -106,16 +112,13 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 .adminSubActions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 @media(max-width:760px){.adminStats{grid-template-columns:1fr 1fr}}
 
-
 /* SOSMEDIA Admin Panel V3: transaction monitoring */
 .adminMenu{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .adminMenu button.active{background:linear-gradient(100deg,#328cff,#2868db);border:0}
 .adminFilter{width:100%;max-width:340px;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;margin:4px 0 14px}
 .adminTxnMeta{color:var(--muted);font-size:11px;line-height:1.6}
-.adminTxnValue{color:var(--cyan);font-weight:800;white-space:nowrap}
 .adminSection{display:none}
 .adminSection.active{display:block}
-
 </style>
 </head>
 <body>
@@ -134,20 +137,42 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     <article class="dashCard"><small>TOTAL PESANAN</small><h3 id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat.</p></article>
   </div>
   <div class="dashSection"><h3>Informasi akun</h3><p class="emptyState">Nama: <strong id="dashProfileName">—</strong></p><p class="emptyState">Email: <strong id="dashEmail">—</strong></p><p class="emptyState">Status: <strong>Login aktif</strong></p></div>
+
+  <div class="dashSection">
+    <h3>Katalog layanan aktif</h3>
+    <div class="catalogToolbar">
+      <div class="platformBar" id="dashPlatformBar">
+        <button class="btn active" type="button" data-platform="ALL">Semua (IG · FB · TikTok di Atas)</button>
+        <button class="btn" type="button" data-platform="INSTAGRAM">Instagram</button>
+        <button class="btn" type="button" data-platform="FACEBOOK">Facebook</button>
+        <button class="btn" type="button" data-platform="TIKTOK">TikTok</button>
+      </div>
+      <div class="filterRow">
+        <input class="filterInput" id="dashServiceSearch" type="search" placeholder="Cari layanan, kategori, ID, atau kata kunci (followers, likes, views)...">
+        <select class="filterSelect" id="dashCategoryFilter">
+          <option value="ALL">Semua Kategori</option>
+        </select>
+      </div>
+    </div>
+    <div class="catalogMeta">
+      <span id="dashCatalogCount">Memuat katalog...</span>
+      <button class="btn" type="button" id="dashResetFilter" style="padding:6px 11px;font-size:11px">Reset filter</button>
+    </div>
+    <div id="serviceList"><p class="loadState">Memuat...</p></div>
+  </div>
+
   <div class="dashSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashSection"><h3>Riwayat pesanan</h3><div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div></div>
-  <div class="dashSection"><h3>Katalog layanan aktif</h3><div id="serviceList" class="serviceGrid"><p class="loadState">Memuat...</p></div></div>
   <div class="dashSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashNotice"><b>Mode Katalog Sementara:</b> Layanan yang tampil hanya untuk dilihat. Pemesanan dan pemotongan saldo belum dibuka sampai supplier tersedia.</div>
 </section>
-
 
 <section class="adminPanel" id="adminPanel">
   <div class="adminTop">
     <div><div class="kicker"><i></i> AREA ADMIN</div><h2>Manajemen Layanan</h2><p class="muted">Atur katalog dan harga jual SOSMEDIA langsung dari panel ini.</p></div>
     <button class="btn" type="button" id="backToCustomer">Kembali ke Dashboard</button>
   </div>
-  
+
   <div class="dashSection">
     <h3>Ringkasan operasional</h3>
     <div class="adminStats">
@@ -169,7 +194,6 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     <div id="adminCustomerList" class="dataList"><p class="emptyState">Tekan “Muat daftar pelanggan” untuk melihat data.</p></div>
   </div>
 
-
   <div class="dashSection">
     <h3>Pengelolaan transaksi</h3>
     <div class="adminMenu">
@@ -190,7 +214,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     </section>
   </div>
 
-<div class="dashSection">
+  <div class="dashSection">
     <h3 id="serviceFormTitle">Tambah layanan baru</h3>
     <form id="serviceForm">
       <input type="hidden" id="serviceId">
@@ -204,16 +228,19 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
       <p class="adminStatus" id="adminMessage" aria-live="polite"></p><p class="muted">Mode Katalog: centang opsi tampil agar layanan terlihat oleh pelanggan. Tombol pemesanan belum tersedia sampai supplier siap.</p>
     </form>
   </div>
+
   <div class="dashSection">
     <h3>Semua layanan</h3>
     <div class="adminSubActions">
-  <button class="btn primary" type="button" id="syncPrm4uCatalog">
-    Sinkronisasi Katalog PRM4U
-  </button>
-</div>
-<p class="adminStatus" id="syncPrm4uMessage">
-  Katalog belum disinkronkan.
-</p>
+      <button class="btn primary" type="button" id="syncPrm4uCatalog">Sinkronisasi Katalog PRM4U</button>
+    </div>
+    <p class="adminStatus" id="syncPrm4uMessage">Katalog belum disinkronkan.</p>
+    <div class="filterRow" style="margin:10px 0 12px">
+      <input class="filterInput" id="adminServiceSearch" type="search" placeholder="Cari layanan di daftar admin...">
+      <select class="filterSelect" id="adminCategoryFilter">
+        <option value="ALL">Semua Kategori</option>
+      </select>
+    </div>
     <div id="adminServiceList" class="dataList"><p class="loadState">Memuat daftar layanan...</p></div>
   </div>
   <div class="dashNotice">Harga yang disimpan di sini adalah harga jual yang ditampilkan kepada pelanggan. Integrasi supplier dan pemrosesan pesanan otomatis belum aktif.</div>
@@ -266,6 +293,10 @@ onclick="setMode('signup')">Daftar</button>
 const SUPABASE_URL="https://dlshoadpiaivlnuuxrsk.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_yTrRQ6L47CdhV-ZA-pff5g_Zi0c1YK1";
 let client=null,mode="login",currentUser=null;
+let customerServicesCache=[];
+let adminServicesCache=[];
+let dashSelectedPlatform="ALL";
+
 const messageEl=()=>document.getElementById("message");
 const logoutBtn=()=>document.getElementById("logoutBtn");
 const money=v=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0);
@@ -273,17 +304,125 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const empty=t=>'<p class="emptyState">'+esc(t)+'</p>';
 const setList=(id,content)=>document.getElementById(id).innerHTML=content;
 
+// Prioritas platform: Instagram -> Facebook -> TikTok -> lainnya
+function platformRank(text){
+  const t=String(text||"").toLowerCase();
+  if(t.includes("instagram")) return 1;
+  if(t.includes("facebook")) return 2;
+  if(t.includes("tiktok")) return 3;
+  return 99;
+}
+
+function getCategoryLabel(item){
+  const c=(item.category||"").trim();
+  return c || "Lainnya";
+}
+
+// Ambil seluruh layanan (melewati batas 1000 baris bawaan PostgREST)
+async function fetchAllServicesRows(activeOnly=false){
+  const pageSize=1000;
+  let from=0;
+  let all=[];
+  while(true){
+    let q=client.from("services")
+      .select("id,supplier_service_id,name,category,description,price_idr,is_active,created_at")
+      .order("id",{ascending:true})
+      .range(from,from+pageSize-1);
+    if(activeOnly) q=q.eq("is_active",true);
+    const {data,error}=await q;
+    if(error) return {data:null,error};
+    if(!data || !data.length) break;
+    all=all.concat(data);
+    if(data.length<pageSize) break;
+    from+=pageSize;
+  }
+  return {data:all,error:null};
+}
+
+function populateCategorySelect(selectEl, rows){
+  const currentVal=selectEl.value;
+  const cats=Array.from(new Set(rows.map(getCategoryLabel))).sort((a,b)=>{
+    const ra=platformRank(a), rb=platformRank(b);
+    if(ra!==rb) return ra-rb;
+    return a.localeCompare(b,"id");
+  });
+  selectEl.innerHTML='<option value="ALL">Semua Kategori ('+cats.length+')</option>'+
+    cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+  if(cats.includes(currentVal)) selectEl.value=currentVal;
+}
+
+function groupAndSortServices(rows, platformFilter, categoryFilter, searchText){
+  const q=(searchText||"").trim().toLowerCase();
+  const filtered=rows.filter(item=>{
+    const cat=getCategoryLabel(item);
+    const hay=(cat+" "+(item.name||"")+" "+(item.description||"")+" "+(item.supplier_service_id||"")).toLowerCase();
+    if(platformFilter && platformFilter!=="ALL" && !hay.includes(platformFilter.toLowerCase())) return false;
+    if(categoryFilter && categoryFilter!=="ALL" && cat!==categoryFilter) return false;
+    if(q && !hay.includes(q)) return false;
+    return true;
+  }).sort((a,b)=>{
+    const catA=getCategoryLabel(a), catB=getCategoryLabel(b);
+    const ra=platformRank(catA+" "+(a.name||""));
+    const rb=platformRank(catB+" "+(b.name||""));
+    if(ra!==rb) return ra-rb;
+    const cc=catA.localeCompare(catB,"id");
+    if(cc!==0) return cc;
+    return Number(a.price_idr||0)-Number(b.price_idr||0);
+  });
+
+  const groups=new Map();
+  for(const item of filtered){
+    const cat=getCategoryLabel(item);
+    if(!groups.has(cat)) groups.set(cat,[]);
+    groups.get(cat).push(item);
+  }
+  return {filtered, groups:Array.from(groups.entries())};
+}
+
+function renderCustomerCatalog(){
+  const searchVal=document.getElementById("dashServiceSearch").value;
+  const catVal=document.getElementById("dashCategoryFilter").value;
+  const {filtered, groups}=groupAndSortServices(customerServicesCache, dashSelectedPlatform, catVal, searchVal);
+  const countEl=document.getElementById("dashCatalogCount");
+  countEl.innerHTML='Menampilkan <strong>'+filtered.length.toLocaleString("id-ID")+'</strong> layanan dalam <strong>'+groups.length.toLocaleString("id-ID")+'</strong> kategori (dari '+customerServicesCache.length.toLocaleString("id-ID")+' layanan aktif)';
+
+  if(!groups.length){
+    setList("serviceList",empty("Tidak ada layanan yang cocok dengan pencarian atau filter."));
+    return;
+  }
+
+  setList("serviceList", groups.map(([cat, items])=>
+    '<div class="categoryGroup">'+
+      '<div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div>'+
+      '<div class="serviceGrid">'+
+        items.map(x=>
+          '<article class="serviceItem">'+
+            '<div>'+
+              '<strong>'+esc(x.name)+'</strong>'+
+              (x.description?'<p>'+esc(x.description)+'</p>':'')+
+            '</div>'+
+            '<div class="serviceFoot">'+
+              '<span class="serviceId">ID: '+esc(x.supplier_service_id??x.id)+'</span>'+
+              '<span class="dataValue">'+money(x.price_idr)+'</span>'+
+            '</div>'+
+          '</article>'
+        ).join("")+
+      '</div>'+
+    '</div>'
+  ).join(""));
+}
+
 async function loadDashboard(){
  if(!client||!currentUser)return;
  const u=currentUser;
  ["depositList","orderList","serviceList","ledgerList"].forEach(id=>setList(id,'<p class="loadState">Memuat data...</p>'));
  document.getElementById("walletBalance").textContent="Memuat...";
- const [p,w,d,o,s,l]=await Promise.all([
+ const [p,w,d,o,sRes,l]=await Promise.all([
   client.from("profiles").select("display_name,role").eq("id",u.id).maybeSingle(),
   client.from("wallets").select("balance").eq("user_id",u.id).maybeSingle(),
   client.from("deposits").select("amount_idr,status,payment_provider,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
   client.from("orders").select("target_url,quantity,total_price_idr,status,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
-  client.from("services").select("name,description,price_idr").eq("is_active",true).order("created_at",{ascending:false}).limit(30),
+  fetchAllServicesRows(true),
   client.from("wallet_ledger").select("amount_idr,entry_type,description,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(8)
  ]);
  const name=p.data?.display_name||u.user_metadata?.display_name||u.email||"Pelanggan";
@@ -298,14 +437,42 @@ async function loadDashboard(){
  if(d.error){document.getElementById("depositSummary").textContent="Error";setList("depositList",empty("Riwayat deposit tidak dapat dibaca."));}
  else {const rows=d.data||[];document.getElementById("depositSummary").textContent=rows.length?money(rows[0].amount_idr):"Belum ada";
  setList("depositList",rows.length?rows.map(x=>'<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"Metode belum ditentukan")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="statusTag">'+esc(x.status)+'</span></div>').join(""):empty("Belum ada riwayat deposit."));}
+
  if(o.error){document.getElementById("orderSummary").textContent="Error";setList("orderList",empty("Riwayat pesanan tidak dapat dibaca."));}
  else {const rows=o.data||[];document.getElementById("orderSummary").textContent=String(rows.length);
  setList("orderList",rows.length?rows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.target_url)+'</strong><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="statusTag">'+esc(x.status)+'</span></div>').join(""):empty("Belum ada riwayat pesanan."));}
- if(s.error)setList("serviceList",empty("Katalog layanan tidak dapat dibaca."));
- else {const rows=s.data||[];setList("serviceList",rows.length?rows.map(x=>'<article class="serviceItem"><strong>'+esc(x.name)+'</strong><p>'+esc(x.description||"")+'</p><span class="dataValue">'+money(x.price_idr)+'</span></article>').join(""):empty("Belum ada layanan aktif."));}
+
+ if(sRes.error){
+  customerServicesCache=[];
+  document.getElementById("dashCatalogCount").textContent="Gagal memuat katalog.";
+  setList("serviceList",empty("Katalog layanan tidak dapat dibaca."));
+ }else{
+  customerServicesCache=sRes.data||[];
+  populateCategorySelect(document.getElementById("dashCategoryFilter"),customerServicesCache);
+  renderCustomerCatalog();
+ }
+
  if(l.error)setList("ledgerList",empty("Riwayat saldo tidak dapat dibaca."));
  else {const rows=l.data||[];setList("ledgerList",rows.length?rows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo."));}
 }
+
+document.querySelectorAll("#dashPlatformBar button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    dashSelectedPlatform=btn.dataset.platform||"ALL";
+    document.querySelectorAll("#dashPlatformBar button").forEach(b=>b.classList.toggle("active",b===btn));
+    renderCustomerCatalog();
+  });
+});
+document.getElementById("dashServiceSearch").addEventListener("input",renderCustomerCatalog);
+document.getElementById("dashCategoryFilter").addEventListener("change",renderCustomerCatalog);
+document.getElementById("dashResetFilter").addEventListener("click",()=>{
+  dashSelectedPlatform="ALL";
+  document.querySelectorAll("#dashPlatformBar button").forEach(b=>b.classList.toggle("active",b.dataset.platform==="ALL"));
+  document.getElementById("dashServiceSearch").value="";
+  document.getElementById("dashCategoryFilter").value="ALL";
+  renderCustomerCatalog();
+});
+
 function showSession(session){
  currentUser=session?.user||null;document.body.classList.toggle("loggedIn",!!session); isCurrentAdmin=false; adminToggle.hidden=true; adminPanel.classList.remove("visible"); document.getElementById("dashboard").style.display="block";
  if(session){const n=session.user.user_metadata?.display_name||session.user.email||"Pelanggan";
@@ -329,10 +496,7 @@ function filterCards(){const q=document.getElementById("search").value.toLowerCa
 function setMode(m){mode=m;messageEl().textContent="";document.getElementById("loginTab").classList.toggle("on",m==="login");document.getElementById("signupTab").classList.toggle("on",m==="signup");const nw=document.getElementById("nameWrap"),ni=document.getElementById("name");nw.hidden=m==="login";ni.required=m==="signup";document.getElementById("submit").textContent=m==="login"?"Masuk":"Daftar";document.getElementById("authTitle").textContent=m==="login"?"Masuk ke SOSMEDIA":"Buat akun SOSMEDIA";document.getElementById("authDesc").textContent=m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA.";}
 document.getElementById("authForm").addEventListener("submit",async e=>{e.preventDefault();const msg=messageEl(),email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;if(!client){msg.textContent="Supabase belum terhubung.";return;}msg.textContent="Memproses...";let r;if(mode==="login")r=await client.auth.signInWithPassword({email,password});else r=await client.auth.signUp({email,password,options:{data:{display_name:document.getElementById("name").value.trim()},emailRedirectTo:"https://one.vercel.app/"}});if(r.error)msg.textContent=r.error.message;else if(mode==="signup")msg.textContent="Pendaftaran berhasil. Silakan periksa email untuk konfirmasi.";else msg.textContent="Berhasil masuk ke SOSMEDIA.";});
 
-
-
 // Admin Panel V3: read-only monitoring for deposits and orders.
-// No deposit status or wallet balance mutations are exposed in this browser UI.
 let adminDepositRows = [];
 let adminOrderRows = [];
 function setAdminTxnMessage(containerId, message){
@@ -464,8 +628,7 @@ async function loadAdminCustomers(){
 document.getElementById("refreshAdminOverview").addEventListener("click",loadAdminOverview);
 document.getElementById("loadAdminCustomers").addEventListener("click",loadAdminCustomers);
 
-// Admin Panel V1: akses UI ditampilkan hanya jika role profil = admin.
-// RLS Supabase tetap menjadi pengaman utama untuk operasi database.
+// Admin Panel V1: manajemen layanan terprioritas & terkelompok
 const adminToggle = document.getElementById("adminToggle");
 const adminPanel = document.getElementById("adminPanel");
 const adminMessage = document.getElementById("adminMessage");
@@ -489,35 +652,42 @@ function showAdminPanel(show){
   document.getElementById("dashboard").style.display = show ? "none" : "block";
   if(show){ loadAdminOverview(); loadAdminServices(); }
 }
-async function loadAdminServices(){
-  if(!client || !isCurrentAdmin) return;
+
+function renderAdminServicesFiltered(){
   const box = document.getElementById("adminServiceList");
-  box.innerHTML = '<p class="loadState">Memuat daftar layanan...</p>';
-  const {data,error} = await client.from("services")
-    .select("id,name,description,price_idr,is_active,created_at")
-    .order("created_at",{ascending:false});
-  if(error){
-    box.innerHTML = empty("Gagal memuat layanan: " + error.message);
+  if(!adminServicesCache.length){
+    box.innerHTML = empty("Belum ada layanan. Gunakan formulir di atas atau tombol Sinkronisasi Katalog PRM4U.");
     return;
   }
-  if(!data || !data.length){
-    box.innerHTML = empty("Belum ada layanan. Gunakan formulir di atas untuk menambahkan layanan pertama.");
+  const qVal = document.getElementById("adminServiceSearch").value;
+  const catVal = document.getElementById("adminCategoryFilter").value;
+  const {filtered, groups} = groupAndSortServices(adminServicesCache, "ALL", catVal, qVal);
+  if(!filtered.length){
+    box.innerHTML = empty("Tidak ada layanan yang cocok dengan pencarian.");
     return;
   }
-  box.innerHTML = data.map(s => `
-    <div class="adminService">
-      <div>
-        <strong>${esc(s.name)}</strong>
-        <small>${esc(s.description || "Tanpa deskripsi")} · ${money(s.price_idr)} · ${s.is_active ? "Tampil di katalog" : "Disembunyikan dari katalog"} · Pemesanan belum dibuka</small>
-      </div>
-      <div class="adminServiceActions">
-        <button class="btn" type="button" data-edit-service="${esc(s.id)}">Edit</button>
-        <button class="btn" type="button" data-toggle-service="${esc(s.id)}" data-active="${s.is_active ? "true" : "false"}">${s.is_active ? "Nonaktifkan" : "Aktifkan"}</button>
-        <button class="btn" type="button" data-delete-service="${esc(s.id)}">Hapus</button>
-      </div>
-    </div>`).join("");
+  box.innerHTML = groups.map(([cat, items])=>
+    '<div class="categoryGroup">'+
+      '<div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div>'+
+      '<div style="padding:0 14px">'+
+        items.map(s=>`
+          <div class="adminService">
+            <div>
+              <strong>${esc(s.name)}</strong>
+              <small>ID: ${esc(s.supplier_service_id??s.id)} · ${esc(s.description || "Tanpa deskripsi")} · ${money(s.price_idr)} · ${s.is_active ? "Tampil di katalog" : "Disembunyikan dari katalog"}</small>
+            </div>
+            <div class="adminServiceActions">
+              <button class="btn" type="button" data-edit-service="${esc(s.id)}">Edit</button>
+              <button class="btn" type="button" data-toggle-service="${esc(s.id)}" data-active="${s.is_active ? "true" : "false"}">${s.is_active ? "Nonaktifkan" : "Aktifkan"}</button>
+              <button class="btn" type="button" data-delete-service="${esc(s.id)}">Hapus</button>
+            </div>
+          </div>`).join("")+
+      '</div>'+
+    '</div>'
+  ).join("");
+
   box.querySelectorAll("[data-edit-service]").forEach(b => b.addEventListener("click", () => {
-    const s = data.find(x => x.id === b.dataset.editService);
+    const s = adminServicesCache.find(x => String(x.id) === String(b.dataset.editService));
     if(!s) return;
     document.getElementById("serviceId").value = s.id;
     document.getElementById("serviceName").value = s.name;
@@ -542,6 +712,24 @@ async function loadAdminServices(){
     else { setAdminMessage("Layanan berhasil dihapus."); await loadAdminServices(); await loadDashboard(); }
   }));
 }
+
+async function loadAdminServices(){
+  if(!client || !isCurrentAdmin) return;
+  const box = document.getElementById("adminServiceList");
+  box.innerHTML = '<p class="loadState">Memuat daftar layanan...</p>';
+  const {data,error} = await fetchAllServicesRows(false);
+  if(error){
+    box.innerHTML = empty("Gagal memuat layanan: " + error.message);
+    return;
+  }
+  adminServicesCache = data || [];
+  populateCategorySelect(document.getElementById("adminCategoryFilter"), adminServicesCache);
+  renderAdminServicesFiltered();
+}
+
+document.getElementById("adminServiceSearch").addEventListener("input",renderAdminServicesFiltered);
+document.getElementById("adminCategoryFilter").addEventListener("change",renderAdminServicesFiltered);
+
 document.getElementById("serviceForm").addEventListener("submit", async e => {
   e.preventDefault();
   if(!isCurrentAdmin){setAdminMessage("Akses Admin tidak tersedia.",true);return;}
@@ -571,6 +759,7 @@ document.getElementById("resetServiceForm").addEventListener("click",resetServic
 document.getElementById("reloadAdminServices").addEventListener("click",loadAdminServices);
 document.getElementById("adminToggle").addEventListener("click",()=>showAdminPanel(true));
 document.getElementById("backToCustomer").addEventListener("click",()=>showAdminPanel(false));
+
 // Sinkronisasi katalog PRM4U
 document.getElementById("syncPrm4uCatalog").addEventListener("click", async () => {
   const button = document.getElementById("syncPrm4uCatalog");
@@ -598,6 +787,8 @@ document.getElementById("syncPrm4uCatalog").addEventListener("click", async () =
 
     message.textContent =
       "Berhasil! " + data.synced + " layanan berhasil disinkronkan.";
+    await loadAdminServices();
+    await loadDashboard();
   } catch (error) {
     message.textContent = "Gagal: " + error.message;
   } finally {
