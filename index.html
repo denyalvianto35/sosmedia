@@ -206,6 +206,14 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
   </div>
   <div class="dashSection">
     <h3>Semua layanan</h3>
+    <div class="adminSubActions">
+  <button class="btn primary" type="button" id="syncPrm4uCatalog">
+    Sinkronisasi Katalog PRM4U
+  </button>
+</div>
+<p class="adminStatus" id="syncPrm4uMessage">
+  Katalog belum disinkronkan.
+</p>
     <div id="adminServiceList" class="dataList"><p class="loadState">Memuat daftar layanan...</p></div>
   </div>
   <div class="dashNotice">Harga yang disimpan di sini adalah harga jual yang ditampilkan kepada pelanggan. Integrasi supplier dan pemrosesan pesanan otomatis belum aktif.</div>
@@ -563,6 +571,38 @@ document.getElementById("resetServiceForm").addEventListener("click",resetServic
 document.getElementById("reloadAdminServices").addEventListener("click",loadAdminServices);
 document.getElementById("adminToggle").addEventListener("click",()=>showAdminPanel(true));
 document.getElementById("backToCustomer").addEventListener("click",()=>showAdminPanel(false));
+// Sinkronisasi katalog PRM4U
+document.getElementById("syncPrm4uCatalog").addEventListener("click", async () => {
+  const button = document.getElementById("syncPrm4uCatalog");
+  const message = document.getElementById("syncPrm4uMessage");
 
+  if (!client || !isCurrentAdmin) {
+    message.textContent = "Akses hanya tersedia untuk admin.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Sedang menghubungkan ke PRM4U...";
+
+  try {
+    const { data, error } = await client.functions.invoke(
+      "prm4u-sync-catalog",
+      { body: {} }
+    );
+
+    if (error) throw error;
+
+    if (!data?.success) {
+      throw new Error(data?.message || "Sinkronisasi gagal.");
+    }
+
+    message.textContent =
+      "Berhasil! " + data.synced + " layanan berhasil disinkronkan.";
+  } catch (error) {
+    message.textContent = "Gagal: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 </script>
 </body></html>
