@@ -72,17 +72,34 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 @media(max-width:760px){.orderGrid{grid-template-columns:1fr}}
 
 .catalogToolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.platformBar{display:flex;gap:8px;flex-wrap:wrap}
-.filterRow{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}.filterInput,.filterSelect{width:100%;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;font-size:12px}
+.filterRow{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+.filterRow3{display:grid;grid-template-columns:1.6fr 1fr .9fr;gap:10px}
+.filterInput,.filterSelect,.sortSelect{width:100%;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;font-size:12px}
 .catalogMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:12px}
+.catalogMetaBtns{display:flex;gap:7px;flex-wrap:wrap}
 .categoryGroup{border:1px solid #1e3048;background:#09111d;border-radius:12px;margin-bottom:14px;overflow:hidden}
-.categoryHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:#112036;border-bottom:1px solid #1e3048}
-.categoryHeader b{font-size:13px;color:#eaf5ff}.categoryCount{font-size:11px;color:var(--cyan);background:#0b1728;border:1px solid #294569;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.categoryHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:#112036;border-bottom:1px solid #1e3048;flex-wrap:wrap}
+.categoryLeft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.categoryHeader b{font-size:13px;color:#eaf5ff}
+.categoryCount{font-size:11px;color:var(--cyan);background:#0b1728;border:1px solid #294569;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.categoryToggleBtn{background:#0b1728;border:1px solid #294569;color:#c9e6ff;font-size:10px;padding:4px 9px;border-radius:8px;cursor:pointer}
+.categoryGroup.collapsed .serviceGrid{display:none}
 .serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
 .serviceItem{border:1px solid var(--line);background:#0c1421;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.serviceItem strong{font-size:13px;line-height:1.4}.serviceItem p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 0}
-.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.serviceFootRight{display:flex;align-items:center;gap:8px}
+.serviceItem.selected{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(82,213,255,.45);background:linear-gradient(145deg,#12263d,#0b1524)}
+.serviceTop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.platformBadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid #2b4e74;background:#0d2138;color:#9ee6ff}
+.platformBadge.ig{border-color:#8a3b68;background:#2b1122;color:#ffb8e0}
+.platformBadge.fb{border-color:#2d5da8;background:#0f2140;color:#b8d6ff}
+.platformBadge.tt{border-color:#2d8a82;background:#0b2826;color:#a8fff7}
+.platformBadge.x{border-color:#4b5c73;background:#161d29;color:#dce7f7}
+.platformBadge.yt{border-color:#9e3333;background:#331010;color:#ffb5b5}
+.serviceItem strong{font-size:13px;line-height:1.4;display:block}.serviceItem p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 0}
+.serviceSpec{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:10px;color:#9fb2c8}
+.serviceSpec span{background:#09111d;border:1px solid #1d2e45;padding:2px 7px;border-radius:6px}
+.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.serviceFootRight{display:flex;align-items:center;gap:8px}
 .serviceId{font-size:10px;color:#7f95b0}.serviceItem .dataValue{text-align:right;font-size:12px}
-@media(max-width:760px){.serviceGrid,.filterRow{grid-template-columns:1fr}.dataRow{gap:8px}}
+@media(max-width:760px){.serviceGrid,.filterRow,.filterRow3{grid-template-columns:1fr}.dataRow{gap:8px}}
 
 .adminPanel{display:none;padding:8px 0 48px}.adminPanel.visible{display:block}.adminPanel .adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0}
 .adminPanel h2{margin:0 0 6px}.adminPanel .adminForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adminPanel .adminForm label{margin:0}.adminPanel .adminForm .wide{grid-column:1/-1}
@@ -168,13 +185,20 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     <div class="catalogToolbar">
       <div class="platformBar" id="dashPlatformBar">
         <button class="btn active" type="button" data-platform="ALL">Semua (IG · FB · TikTok di Atas)</button>
-        <button class="btn" type="button" data-platform="INSTAGRAM">Instagram</button>
-        <button class="btn" type="button" data-platform="FACEBOOK">Facebook</button>
-        <button class="btn" type="button" data-platform="TIKTOK">TikTok</button>
+        <button class="btn" type="button" data-platform="INSTAGRAM">◎ Instagram</button>
+        <button class="btn" type="button" data-platform="FACEBOOK">f Facebook</button>
+        <button class="btn" type="button" data-platform="TIKTOK">♪ TikTok</button>
+        <button class="btn" type="button" data-platform="TWITTER">𝕏 Twitter / X</button>
+        <button class="btn" type="button" data-platform="YOUTUBE">▶ YouTube</button>
       </div>
-      <div class="filterRow">
+      <div class="filterRow3">
         <input class="filterInput" id="dashServiceSearch" type="search" placeholder="Cari layanan, kategori, ID, atau kata kunci...">
         <select class="filterSelect" id="dashCategoryFilter"><option value="ALL">Semua Kategori</option></select>
+        <select class="sortSelect" id="dashSortOrder">
+          <option value="DEFAULT">Urutan: Platform &amp; Harga</option>
+          <option value="PRICE_ASC">Harga Terendah</option>
+          <option value="PRICE_DESC">Harga Tertinggi</option>
+        </select>
       </div>
     </div>
     <div class="orderBox" id="orderBox">
@@ -187,7 +211,13 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
       <div class="orderSummary" id="orderEstimate">Estimasi total: Rp 0</div>
       <div class="msg" id="orderMessage" aria-live="polite"></div>
     </div>
-    <div class="catalogMeta" style="margin-top:12px"><span id="dashCatalogCount">Memuat katalog...</span><button class="btn" type="button" id="dashResetFilter" style="padding:6px 11px;font-size:11px">Reset filter</button></div>
+    <div class="catalogMeta" style="margin-top:12px">
+      <span id="dashCatalogCount">Memuat katalog...</span>
+      <div class="catalogMetaBtns">
+        <button class="btn" type="button" id="dashToggleAllCats" style="padding:6px 11px;font-size:11px">Tutup/Buka semua</button>
+        <button class="btn" type="button" id="dashResetFilter" style="padding:6px 11px;font-size:11px">Reset filter</button>
+      </div>
+    </div>
     <div id="serviceList"><p class="loadState">Memuat...</p></div>
   </div>
   <div class="dashSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
@@ -314,8 +344,18 @@ const buildWaUrl=t=>"https://wa.me/"+String(ADMIN_WHATSAPP_NUMBER).replace(/\D/g
 
 let client=null,mode="login",currentUser=null,isCurrentAdmin=false;
 let customerServicesCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
-let dashSelectedPlatform="ALL",selectedOrderService=null;
+let dashSelectedPlatform="ALL",selectedOrderService=null,allCatsCollapsed=false;
 window.__sosServices={};
+
+function detectPlatformBadge(item){
+  const t=((item?.category||"")+" "+(item?.name||"")).toLowerCase();
+  if(t.includes("instagram"))return {cls:"ig",icon:"◎",label:"Instagram"};
+  if(t.includes("facebook"))return {cls:"fb",icon:"f",label:"Facebook"};
+  if(t.includes("tiktok"))return {cls:"tt",icon:"♪",label:"TikTok"};
+  if(t.includes("twitter")||/\bx\b/.test(t))return {cls:"x",icon:"𝕏",label:"Twitter / X"};
+  if(t.includes("youtube"))return {cls:"yt",icon:"▶",label:"YouTube"};
+  return {cls:"",icon:"◈",label:"SOSMEDIA"};
+}
 
 function setAuthMessage(text,isError=false){
   const el=document.getElementById("message");
@@ -383,6 +423,8 @@ function platformRank(text){
   if(t.includes("instagram"))return 1;
   if(t.includes("facebook"))return 2;
   if(t.includes("tiktok"))return 3;
+  if(t.includes("twitter")||/\bx\b/.test(t))return 4;
+  if(t.includes("youtube"))return 5;
   return 99;
 }
 function getCategoryLabel(item){return (item.category||"").trim()||"Lainnya";}
@@ -421,7 +463,7 @@ function populateCategorySelect(selectEl,rows){
   if(cats.includes(currentVal))selectEl.value=currentVal;
 }
 
-function groupAndSortServices(rows,platformFilter,categoryFilter,searchText){
+function groupAndSortServices(rows,platformFilter,categoryFilter,searchText,sortMode="DEFAULT"){
   const q=(searchText||"").trim().toLowerCase();
   const filtered=rows.filter(item=>{
     const cat=getCategoryLabel(item);
@@ -431,6 +473,8 @@ function groupAndSortServices(rows,platformFilter,categoryFilter,searchText){
     if(q&&!hay.includes(q))return false;
     return true;
   }).sort((a,b)=>{
+    if(sortMode==="PRICE_ASC")return Number(a.price_idr||0)-Number(b.price_idr||0);
+    if(sortMode==="PRICE_DESC")return Number(b.price_idr||0)-Number(a.price_idr||0);
     const catA=getCategoryLabel(a),catB=getCategoryLabel(b);
     const ra=platformRank(catA+" "+(a.name||"")),rb=platformRank(catB+" "+(b.name||""));
     if(ra!==rb)return ra-rb;
@@ -458,20 +502,54 @@ window.selectServiceById=function(id){
   document.getElementById("orderQuantity").value=service.min_qty||100;
   document.getElementById("orderMessage").textContent="";
   updateOrderEstimate();
+  renderCustomerCatalog();
   document.getElementById("orderBox").scrollIntoView({behavior:"smooth",block:"nearest"});
 };
 
 function renderCustomerCatalog(){
   const searchVal=document.getElementById("dashServiceSearch").value;
   const catVal=document.getElementById("dashCategoryFilter").value;
-  const {filtered,groups}=groupAndSortServices(customerServicesCache,dashSelectedPlatform,catVal,searchVal);
+  const sortVal=document.getElementById("dashSortOrder")?.value||"DEFAULT";
+  const {filtered,groups}=groupAndSortServices(customerServicesCache,dashSelectedPlatform,catVal,searchVal,sortVal);
   document.getElementById("dashCatalogCount").innerHTML='Menampilkan <strong>'+filtered.length.toLocaleString("id-ID")+'</strong> layanan dalam <strong>'+groups.length.toLocaleString("id-ID")+'</strong> kategori';
   if(!groups.length){setList("serviceList",empty("Tidak ada layanan yang cocok."));return;}
-  setList("serviceList",groups.map(([cat,items])=>
-    '<div class="categoryGroup"><div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div><div class="serviceGrid">'+
-    items.map(x=>{window.__sosServices[String(x.id)]=x;return '<article class="serviceItem"><div><strong>'+esc(x.name)+'</strong>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'</div><div class="serviceFoot"><span class="serviceId">ID: '+esc(x.supplier_service_id??x.id)+'</span><div class="serviceFootRight"><span class="dataValue">'+money(x.price_idr)+'</span><button class="btn" type="button" style="padding:5px 10px;font-size:11px" onclick="selectServiceById(\''+esc(x.id)+'\')">Pilih</button></div></div></article>';}).join("")+
-    '</div></div>'
-  ).join(""));
+
+  setList("serviceList",groups.map(([cat,items])=>{
+    const badge=detectPlatformBadge({category:cat,name:items[0]?.name||""});
+    return '<div class="categoryGroup'+(allCatsCollapsed?" collapsed":"")+'">'+
+      '<div class="categoryHeader">'+
+        '<div class="categoryLeft"><span class="platformBadge '+badge.cls+'">'+badge.icon+' '+esc(badge.label)+'</span><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div>'+
+        '<button class="categoryToggleBtn" type="button" data-cat-toggle>'+(allCatsCollapsed?"Buka":"Tutup")+'</button>'+
+      '</div>'+
+      '<div class="serviceGrid">'+
+      items.map(x=>{
+        window.__sosServices[String(x.id)]=x;
+        const b=detectPlatformBadge(x);
+        const isSel=selectedOrderService && String(selectedOrderService.id)===String(x.id);
+        return '<article class="serviceItem'+(isSel?" selected":"")+'">'+
+          '<div>'+
+            '<div class="serviceTop"><span class="platformBadge '+b.cls+'">'+b.icon+' '+esc(b.label)+'</span><span class="serviceId">ID: '+esc(x.supplier_service_id??x.id)+'</span></div>'+
+            '<strong>'+esc(x.name)+'</strong>'+
+            (x.description?'<p>'+esc(x.description)+'</p>':'')+
+            '<div class="serviceSpec"><span>Min: '+esc(x.min_qty||10)+'</span><span>Max: '+esc(x.max_qty||100000)+'</span><span>/ 1K</span></div>'+
+          '</div>'+
+          '<div class="serviceFoot">'+
+            '<span class="dataValue">'+money(x.price_idr)+'</span>'+
+            '<div class="serviceFootRight"><button class="btn '+(isSel?"primary":"")+'" type="button" style="padding:6px 12px;font-size:11px" onclick="selectServiceById(\''+esc(x.id)+'\')">'+(isSel?"Terpilih":"Pilih")+'</button></div>'+
+          '</div>'+
+        '</article>';
+      }).join("")+
+      '</div></div>';
+  }).join(""));
+
+  document.querySelectorAll("[data-cat-toggle]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const grp=btn.closest(".categoryGroup");
+      if(!grp)return;
+      grp.classList.toggle("collapsed");
+      btn.textContent=grp.classList.contains("collapsed")?"Buka":"Tutup";
+    });
+  });
 }
 
 async function loadDashboard(){
@@ -587,9 +665,9 @@ async function loadAdminServices(){
   if(res.error){setList("adminServiceList",empty(res.error.message));return;}
   adminServicesCache=res.data||[];
   populateCategorySelect(document.getElementById("adminCategoryFilter"),adminServicesCache);
-  const {groups}=groupAndSortServices(adminServicesCache,"ALL",document.getElementById("adminCategoryFilter").value,document.getElementById("adminServiceSearch").value);
+  const {groups}=groupAndSortServices(adminServicesCache,"ALL",document.getElementById("adminCategoryFilter").value,document.getElementById("adminServiceSearch").value,"DEFAULT");
   setList("adminServiceList",groups.map(([cat,items])=>
-    '<div class="categoryGroup"><div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div><div style="padding:0 14px">'+
+    '<div class="categoryGroup"><div class="categoryHeader"><div class="categoryLeft"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div></div><div style="padding:0 14px">'+
     items.map(s=>'<div class="adminService"><div><strong>'+esc(s.name)+'</strong><small>'+money(s.price_idr)+' · '+(s.is_active?"Aktif":"Nonaktif")+'</small></div><div class="adminServiceActions"><button class="btn" type="button" data-edit-s="'+esc(s.id)+'">Edit</button><button class="btn" type="button" data-toggle-s="'+esc(s.id)+'" data-a="'+s.is_active+'">'+(s.is_active?"Nonaktifkan":"Aktifkan")+'</button><button class="btn" type="button" data-del-s="'+esc(s.id)+'">Hapus</button></div></div>').join("")+
     '</div></div>'
   ).join(""));
@@ -723,7 +801,20 @@ document.addEventListener("DOMContentLoaded",()=>{
   }));
   document.getElementById("dashServiceSearch")?.addEventListener("input",renderCustomerCatalog);
   document.getElementById("dashCategoryFilter")?.addEventListener("change",renderCustomerCatalog);
-  document.getElementById("dashResetFilter")?.addEventListener("click",()=>{dashSelectedPlatform="ALL";document.getElementById("dashServiceSearch").value="";document.getElementById("dashCategoryFilter").value="ALL";renderCustomerCatalog();});
+  document.getElementById("dashSortOrder")?.addEventListener("change",renderCustomerCatalog);
+  document.getElementById("dashToggleAllCats")?.addEventListener("click",()=>{
+    allCatsCollapsed=!allCatsCollapsed;
+    renderCustomerCatalog();
+  });
+  document.getElementById("dashResetFilter")?.addEventListener("click",()=>{
+    dashSelectedPlatform="ALL";
+    allCatsCollapsed=false;
+    document.querySelectorAll("#dashPlatformBar button").forEach(b=>b.classList.toggle("active",b.dataset.platform==="ALL"));
+    document.getElementById("dashServiceSearch").value="";
+    document.getElementById("dashCategoryFilter").value="ALL";
+    document.getElementById("dashSortOrder").value="DEFAULT";
+    renderCustomerCatalog();
+  });
 
   document.getElementById("adminToggle")?.addEventListener("click",()=>showAdminPanel(true));
   document.getElementById("backToCustomer")?.addEventListener("click",()=>showAdminPanel(false));
