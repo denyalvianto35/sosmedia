@@ -137,11 +137,17 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 @media(max-width:760px){.dashGrid{grid-template-columns:1fr}}
 
 .dashSection{margin-top:20px;border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.sectionTopRow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sectionTopRow h3{margin:0;font-size:17px;letter-spacing:-.2px}
 .dashSection h3{margin:0 0 12px;font-size:17px;letter-spacing:-.2px}
 .dataList{display:grid;gap:6px}.dataRow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
-.dataRow:last-child{border-bottom:0}.dataRow strong{display:block;color:var(--text);font-size:13px}.dataRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
+.dataRow:last-child{border-bottom:0}.dataRow strong{display:block;color:var(--text);font-size:13px;word-break:break-word}.dataRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
 .dataValue{color:var(--cyan);font-weight:800;text-align:right;white-space:nowrap}.emptyState,.loadState{color:var(--muted);font-size:12px;line-height:1.7}
+
 .statusTag{display:inline-block;border:1px solid #315277;background:#0d1f34;border-radius:999px;padding:4px 10px;color:#b9dcff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.statusTag.ok{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.14);color:#86efac}
+.statusTag.warn{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.14);color:#fde68a}
+.statusTag.err{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.14);color:#fca5a5}
 
 .paymentGuide{border:1px solid #2f6593;background:linear-gradient(135deg,#122944,#0a1728);border-radius:13px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .paymentGuide small{display:block;color:var(--muted);font-size:10px;letter-spacing:.9px;text-transform:uppercase;font-weight:700}
@@ -361,7 +367,20 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     <div id="serviceList"><p class="loadState">Memuat...</p></div>
   </div>
   <div class="dashSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
-  <div class="dashSection"><h3>Riwayat pesanan</h3><div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div></div>
+  <div class="dashSection">
+    <div class="sectionTopRow">
+      <h3>Riwayat pesanan</h3>
+      <select class="filterSelect" id="orderStatusFilter" style="max-width:190px;padding:7px 10px;font-size:11px">
+        <option value="ALL">Semua Status</option>
+        <option value="pending">Pending</option>
+        <option value="processing">Processing</option>
+        <option value="completed">Completed</option>
+        <option value="partial">Partial</option>
+        <option value="error">Error</option>
+      </select>
+    </div>
+    <div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div>
+  </div>
   <div class="dashSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashNotice"><b>Deposit Manual &amp; Support:</b> Setelah transfer nominal unik ke BCA atau DANA, ajukan deposit agar notifikasi terkirim ke WhatsApp Admin. Saldo akan bertambah setelah disetujui Admin.</div>
 </section>
@@ -448,18 +467,18 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 </div>
 <div class="sectionHead"><div><h2>Kategori layanan</h2><p>Pilih jenis layanan yang kamu butuhkan.</p></div><input class="search" id="search" placeholder="Cari layanan..."></div>
 <div class="grid" id="cards">
-<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Followers</h3><p>Kategori layanan followers Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Likes</h3><p>Kategori layanan likes Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Views &amp; Comments</h3><p>Kategori views dan komentar Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Followers</h3><p>Kategori layanan followers Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Likes</h3><p>Kategori layanan likes Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Views &amp; Comments</h3><p>Kategori views dan komentar Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Followers</h3><p>Kategori layanan followers TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Likes</h3><p>Kategori layanan likes TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Views &amp; Comments</h3><p>Kategori views dan komentar TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Followers</h3><p>Kategori layanan followers Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Likes</h3><p>Kategori layanan likes Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Views &amp; Comments</h3><p>Kategori views dan komentar Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Followers</h3><p>Kategori layanan followers Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Likes</h3><p>Kategori layanan likes Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Views &amp; Comments</h3><p>Kategori views dan komentar Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Followers</h3><p>Kategori layanan followers Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Likes</h3><p>Kategori layanan likes Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Views &amp; Comments</h3><p>Kategori views dan komentar Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Followers</h3><p>Kategori layanan followers TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Likes</h3><p>Kategori layanan likes TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Views &amp; Comments</h3><p>Kategori views dan komentar TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Followers</h3><p>Kategori layanan followers Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Likes</h3><p>Kategori layanan likes Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Views &amp; Comments</h3><p>Kategori views dan komentar Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
 </div>
 <div class="notice"><b>Informasi Layanan:</b> SOSMEDIA menyediakan katalog Instagram, Facebook, TikTok, dan Twitter/X. Layanan dapat dipesan setelah login dan saldo wallet mencukupi.</div>
 </section>
@@ -512,6 +531,13 @@ const empty=t=>'<p class="emptyState">'+esc(t)+'</p>';
 const setList=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
 const buildWaUrl=t=>"https://wa.me/"+String(ADMIN_WHATSAPP_NUMBER).replace(/\D/g,"")+"?text="+encodeURIComponent(t);
 
+function statusBadgeClass(status){
+  const s=String(status||"").toLowerCase();
+  if(["completed","approved","success","done"].includes(s))return "ok";
+  if(["rejected","cancelled","error","failed"].includes(s))return "err";
+  return "warn";
+}
+
 function generateUsernameFromInput(displayName,email){
   const base=(displayName||email?.split("@")[0]||"user")
     .toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,16)||"user";
@@ -556,7 +582,7 @@ function showToast(text){
 }
 
 let client=null,mode="login",currentUser=null,currentUsername="",isCurrentAdmin=false,isPasswordRecovery=false;
-let customerServicesCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
+let customerServicesCache=[],customerOrdersCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
 let dashSelectedPlatform="ALL",selectedOrderService=null,allCatsCollapsed=false;
 window.__sosServices={};
 
@@ -605,7 +631,7 @@ function renderSelectedPaymentMethod(){
 }
 
 function copyText(val,label){
-  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(val).then(()=>showToast("Tersalin: "+label+" ("+val+")")).catch(()=>alert(label+": "+val));
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(val).then(()=>showToast("Tersalin: "+label)).catch(()=>alert(label+": "+val));
   else alert(label+": "+val);
 }
 
@@ -723,8 +749,13 @@ function groupAndSortServices(rows,platformFilter,categoryFilter,searchText,sort
 function updateOrderEstimate(){
   const qty=Math.max(0,Number(document.getElementById("orderQuantity").value||0));
   const price=Number(selectedOrderService?.price_idr||0);
+  const minQ=Number(selectedOrderService?.min_qty||10);
+  const maxQ=Number(selectedOrderService?.max_qty||100000);
   const total=selectedOrderService?Math.ceil((price*qty)/1000):0;
-  document.getElementById("orderEstimate").textContent="Estimasi total: "+money(total)+(selectedOrderService?" (Min "+(selectedOrderService.min_qty||10)+" · Max "+(selectedOrderService.max_qty||100000)+")":"");
+  const outOfRange=selectedOrderService && (qty<minQ || qty>maxQ);
+  const el=document.getElementById("orderEstimate");
+  el.textContent="Estimasi total: "+money(total)+(selectedOrderService?" (Min "+minQ+" · Max "+maxQ+")":"");
+  el.style.color=outOfRange?"var(--warn)":"var(--cyan)";
 }
 
 window.selectServiceById=function(id){
@@ -787,6 +818,17 @@ function renderCustomerCatalog(){
   });
 }
 
+function renderCustomerOrders(){
+  const statusVal=document.getElementById("orderStatusFilter")?.value||"ALL";
+  const rows=customerOrdersCache.filter(x=>statusVal==="ALL"||String(x.status||"").toLowerCase()===statusVal);
+  if(!rows.length){setList("orderList",empty("Belum ada riwayat pesanan untuk filter ini."));return;}
+  setList("orderList",rows.map(x=>{
+    const supId=x.supplier_order_id?(' · Supplier #'+x.supplier_order_id):'';
+    return '<div class="dataRow"><div><strong>'+esc(x.target_url)+'</strong><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+esc(supId)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" type="button" data-copy-url="'+esc(x.target_url)+'">Salin</button><span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span></div></div>';
+  }).join(""));
+  document.querySelectorAll("[data-copy-url]").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.copyUrl,"Link Target")));
+}
+
 async function loadDashboard(){
   if(!client||!currentUser)return;
   const u=currentUser;
@@ -794,7 +836,7 @@ async function loadDashboard(){
     client.from("profiles").select("display_name,role").eq("id",u.id).maybeSingle(),
     client.from("wallets").select("balance").eq("user_id",u.id).maybeSingle(),
     client.from("deposits").select("id,amount_idr,status,payment_provider,provider_reference,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
-    client.from("orders").select("target_url,quantity,total_price_idr,status,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
+    client.from("orders").select("*").eq("user_id",u.id).order("created_at",{ascending:false}).limit(15),
     fetchAllServicesRows(true),
     client.from("wallet_ledger").select("amount_idr,entry_type,description,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(8)
   ]);
@@ -814,12 +856,14 @@ async function loadDashboard(){
   document.getElementById("depositSummary").textContent=d.error?"Error":(dRows.length?money(dRows[0].amount_idr):"Belum ada");
   setList("depositList",d.error?empty("Riwayat deposit gagal dimuat."):(dRows.length?dRows.map(x=>{
     const waMsg="Halo Admin SOSMEDIA, konfirmasi deposit ID "+x.id+" ("+currentUsername+") sebesar "+money(x.amount_idr)+" ("+(x.payment_provider||"-")+", ref: "+(x.provider_reference||"-")+").";
-    return '<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><a class="btn wa" style="padding:4px 8px;font-size:10px" href="'+esc(buildWaUrl(waMsg))+'" target="_blank" rel="noopener">WA Admin</a><span class="statusTag">'+esc(x.status)+'</span></div></div>';
+    return '<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><a class="btn wa" style="padding:4px 8px;font-size:10px" href="'+esc(buildWaUrl(waMsg))+'" target="_blank" rel="noopener">WA Admin</a><span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span></div></div>';
   }).join(""):empty("Belum ada riwayat deposit.")));
 
   const oRows=o.data||[];
+  customerOrdersCache=oRows;
   document.getElementById("orderSummary").textContent=o.error?"Error":String(oRows.length);
-  setList("orderList",o.error?empty("Riwayat pesanan gagal dimuat."):(oRows.length?oRows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.target_url)+'</strong><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="statusTag">'+esc(x.status)+'</span></div>').join(""):empty("Belum ada riwayat pesanan.")));
+  if(o.error)setList("orderList",empty("Riwayat pesanan gagal dimuat."));
+  else renderCustomerOrders();
 
   if(sRes.error){customerServicesCache=[];setList("serviceList",empty("Katalog gagal dimuat."));}
   else{customerServicesCache=sRes.data||[];populateCategorySelect(document.getElementById("dashCategoryFilter"),customerServicesCache);renderCustomerCatalog();}
@@ -858,7 +902,7 @@ async function loadAdminCustomers(){
 function renderAdminDeposits(rows){
   const box=document.getElementById("adminDepositList");
   if(!rows.length){box.innerHTML=empty("Belum ada deposit.");return;}
-  box.innerHTML=rows.map(x=>'<div class="adminService"><div><strong>'+esc(x.customer)+' · '+money(x.amount_idr)+'</strong><small>'+esc(x.status)+' · '+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+'</small></div><div class="adminServiceActions">'+(x.status==="pending"?'<button class="btn primary" type="button" data-approve="'+esc(x.id)+'">Setujui &amp; Tambah Saldo</button><button class="btn" type="button" data-reject="'+esc(x.id)+'">Tolak</button>':'<span class="statusTag">'+esc(x.status)+'</span>')+'</div></div>').join("");
+  box.innerHTML=rows.map(x=>'<div class="adminService"><div><strong>'+esc(x.customer)+' · '+money(x.amount_idr)+'</strong><small>'+esc(x.status)+' · '+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+'</small></div><div class="adminServiceActions">'+(x.status==="pending"?'<button class="btn primary" type="button" data-approve="'+esc(x.id)+'">Setujui &amp; Tambah Saldo</button><button class="btn" type="button" data-reject="'+esc(x.id)+'">Tolak</button>':'<span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span>')+'</div></div>').join("");
   box.querySelectorAll("[data-approve]").forEach(btn=>btn.addEventListener("click",async()=>{
     if(!confirm("Setujui deposit ini?"))return;
     const {error}=await client.rpc("approve_deposit",{p_deposit_id:btn.dataset.approve});
@@ -881,7 +925,7 @@ async function loadAdminDeposits(){
 function renderAdminOrders(rows){
   const box=document.getElementById("adminOrderList");
   if(!rows.length){box.innerHTML=empty("Belum ada pesanan.");return;}
-  box.innerHTML=rows.map(x=>'<div class="adminService"><div><strong>'+esc(x.service)+' · '+money(x.total_price_idr)+'</strong><small>'+esc(x.customer)+' · '+esc(x.target_url)+' · '+esc(x.quantity)+' unit · '+esc(x.status)+'</small></div></div>').join("");
+  box.innerHTML=rows.map(x=>'<div class="adminService"><div><strong>'+esc(x.service)+' · '+money(x.total_price_idr)+'</strong><small>'+esc(x.customer)+' · '+esc(x.target_url)+' · '+esc(x.quantity)+' unit · <span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span></small></div></div>').join("");
 }
 async function loadAdminOrders(){
   const [o,p,s]=await Promise.all([client.from("orders").select("id,user_id,service_id,target_url,quantity,total_price_idr,status,created_at").order("created_at",{ascending:false}).limit(200),client.from("profiles").select("id,display_name"),client.from("services").select("id,name")]);
@@ -959,9 +1003,14 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(info)copyText(info.number,info.label+" ("+info.holder+")");
   });
 
+  document.getElementById("orderStatusFilter")?.addEventListener("change",renderCustomerOrders);
+
   document.getElementById("loginTab")?.addEventListener("click",()=>setMode("login"));
   document.getElementById("signupTab")?.addEventListener("click",()=>setMode("signup"));
-  document.querySelectorAll("[data-coming-soon]").forEach(b=>b.addEventListener("click",()=>alert("Silakan login ke akun SOSMEDIA untuk memesan layanan.")));
+  document.querySelectorAll("[data-coming-soon]").forEach(b=>b.addEventListener("click",()=>{
+    document.getElementById("akun")?.scrollIntoView({behavior:"smooth",block:"center"});
+    showToast("Silakan login untuk memesan layanan.");
+  }));
   document.getElementById("search")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#cards .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none");});
 
   try{
@@ -1124,7 +1173,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("submitOrderBtn")?.addEventListener("click",async()=>{
     const msgEl=document.getElementById("orderMessage"),btn=document.getElementById("submitOrderBtn");
     const targetUrl=document.getElementById("orderTargetUrl").value.trim(),quantity=Number(document.getElementById("orderQuantity").value);
-    if(!selectedOrderService||!targetUrl){msgEl.textContent="Pilih layanan dan isi link target.";return;}
+    if(!selectedOrderService){msgEl.textContent="Pilih layanan terlebih dahulu.";return;}
+    if(!/^https?:\/\//i.test(targetUrl)){msgEl.textContent="Masukkan link target yang valid (diawali http:// atau https://).";return;}
+    const minQ=Number(selectedOrderService.min_qty||10);
+    const maxQ=Number(selectedOrderService.max_qty||100000);
+    if(!Number.isFinite(quantity)||quantity<minQ||quantity>maxQ){msgEl.textContent="Jumlah harus antara "+minQ+" dan "+maxQ+".";return;}
     btn.disabled=true;msgEl.textContent="Memproses pesanan...";
     try{
       const {data,error}=await client.functions.invoke("prm4u-create-order",{body:{service_id:selectedOrderService.id,target_url:targetUrl,quantity}});
