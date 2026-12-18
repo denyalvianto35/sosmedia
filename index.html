@@ -270,7 +270,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
       <p>Selamat datang, <strong id="dashName">Pelanggan</strong> · Username: <strong class="mono" id="dashUsername">—</strong> · Tier: <span class="statusTag" id="dashRoleBadge">MEMBER</span></p>
     </div>
     <div class="dashActions">
-      <a class="btn wa" id="waSupportDashBtn" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
+      <a class="btn wa" id="waSupportDashBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
       <button class="btn" type="button" id="adminToggle" hidden>Admin Panel</button>
       <button class="btn" type="button" id="refreshDashboard">Muat ulang</button>
       <button class="btn" type="button" id="dashboardLogout">Keluar</button>
@@ -287,7 +287,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
       <strong id="resellerBannerTitle">Upgrade ke Reseller — Harga Lebih Hemat</strong>
       <p id="resellerBannerDesc">Dapatkan tarif khusus reseller yang lebih murah dibanding harga normal untuk kebutuhan rutin maupun jual kembali.</p>
     </div>
-    <a class="btn goldBtn" id="waJoinResellerDashBtn" href="#" target="_blank" rel="noopener">Join Reseller</a>
+    <a class="btn goldBtn" id="waJoinResellerDashBtn" href="#" target="_blank" rel="noopener noreferrer">Join Reseller</a>
   </div>
 
   <div class="dashSection"><h3>Informasi akun</h3><p class="emptyState">Nama: <strong id="dashProfileName">—</strong></p><p class="emptyState">Username: <strong class="mono" id="dashProfileUsername">—</strong></p><p class="emptyState">Email: <strong id="dashEmail">—</strong></p><p class="emptyState">Tier: <strong id="dashRoleText">Member</strong> · Status: <strong>Login aktif</strong></p></div>
@@ -351,7 +351,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
       </div>
       <div class="depositActions">
         <button class="btn primary" type="submit" id="submitDepositBtn">Simpan &amp; Kirim WA Admin</button>
-        <a class="btn wa" id="waSupportDepositBtn" href="#" target="_blank" rel="noopener">Chat Admin Support</a>
+        <a class="btn wa" id="waSupportDepositBtn" href="#" target="_blank" rel="noopener noreferrer">Chat Admin Support</a>
       </div>
       <div class="msg" id="depositMessage" aria-live="polite"></div>
     </form>
@@ -482,8 +482,8 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   <p>Jelajahi katalog untuk Instagram, Facebook, TikTok, Twitter/X, dan YouTube dengan username otomatis, nominal unik deposit, serta pemesanan otomatis.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
     <a class="btn primary" href="#layanan">Jelajahi layanan</a>
-    <a class="btn goldBtn" id="waJoinResellerHeroBtn" href="#" target="_blank" rel="noopener">Join Reseller</a>
-    <a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener">WhatsApp Admin Support</a>
+    <a class="btn goldBtn" id="waJoinResellerHeroBtn" href="#" target="_blank" rel="noopener noreferrer">Join Reseller</a>
+    <a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Admin Support</a>
   </div>
 </div>
 <div class="heroBox">
@@ -491,7 +491,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   <div class="big">Join Reseller</div>
   <p>Nikmati harga lebih murah dari harga normal untuk kebutuhan rutin maupun jual kembali dengan proses otomatis.</p>
   <div class="pillrow"><span class="pill">Harga Lebih Murah</span><span class="pill">Proses Otomatis</span><span class="pill">Prioritas Support</span></div>
-  <a class="btn goldBtn" id="waJoinResellerCardBtn" href="#" target="_blank" rel="noopener" style="width:100%">Daftar Reseller via WhatsApp</a>
+  <a class="btn goldBtn" id="waJoinResellerCardBtn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%">Daftar Reseller via WhatsApp</a>
 </div>
 </section>
 
@@ -511,7 +511,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
 </div>
 <div class="notice">
   <div><b>Program Reseller SOSMEDIA:</b> Ingin harga lebih murah dari harga normal? Ajukan upgrade akun Reseller ke Admin.</div>
-  <a class="btn goldBtn sm" id="waJoinResellerNoticeBtn" href="#" target="_blank" rel="noopener">Join Reseller</a>
+  <a class="btn goldBtn sm" id="waJoinResellerNoticeBtn" href="#" target="_blank" rel="noopener noreferrer">Join Reseller</a>
 </div>
 </section>
 
@@ -595,6 +595,20 @@ function getEffectivePrice(service){
   return currentRole==="reseller"?getResellerPrice(service):getMemberPrice(service);
 }
 
+let client=null,mode="login",currentUser=null,currentUsername="",currentRole="customer",isCurrentAdmin=false,isPasswordRecovery=false;
+let roleChannel=null;
+let customerServicesCache=[],customerOrdersCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
+let dashSelectedPlatform="ALL",selectedOrderService=null,allCatsCollapsed=false;
+window.__sosServices={};
+
+function refreshWhatsAppLinks(){
+  const userTag=currentUser?(" ("+(currentUsername||currentUser.email||currentUser.id)+")"):"";
+  const waSupportUrl=buildWaUrl("Halo Admin SOSMEDIA"+userTag+", saya butuh bantuan terkait akun / deposit / pesanan.");
+  const waResellerUrl=buildWaUrl("Halo Admin SOSMEDIA"+userTag+", saya ingin Join Reseller untuk mendapatkan harga khusus reseller (+20% prm4u).");
+  ["waSupportHeroBtn","waSupportDashBtn","waSupportDepositBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waSupportUrl;});
+  ["waJoinResellerHeroBtn","waJoinResellerCardBtn","waJoinResellerNoticeBtn","waJoinResellerDashBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waResellerUrl;});
+}
+
 function applyRoleDashboardUI(){
   const isReseller=currentRole==="reseller";
   document.body.classList.toggle("role-reseller",isReseller);
@@ -673,12 +687,6 @@ function showToast(text){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
 }
-
-let client=null,mode="login",currentUser=null,currentUsername="",currentRole="customer",isCurrentAdmin=false,isPasswordRecovery=false;
-let roleChannel=null;
-let customerServicesCache=[],customerOrdersCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
-let dashSelectedPlatform="ALL",selectedOrderService=null,allCatsCollapsed=false;
-window.__sosServices={};
 
 function detectPlatformBadge(item){
   const t=((item?.category||"")+" "+(item?.name||"")).toLowerCase();
@@ -801,11 +809,13 @@ function showSession(session){
     document.getElementById("dashProfileUsername").textContent=currentUsername;
     document.getElementById("dashEmail").textContent=session.user.email||"—";
     syncUsernameToDepositRef(true);
+    refreshWhatsAppLinks();
     setAuthMessage("Berhasil masuk sebagai "+session.user.email+" ("+currentUsername+").");
     subscribeRoleRealtime(session.user.id);
     loadDashboard();
   }else if(isPasswordRecovery){
     setMode("login");
+    refreshWhatsAppLinks();
     setAuthMessage("Silakan atur kata sandi baru pada form di bawah.");
     document.getElementById("akun")?.scrollIntoView({behavior:"smooth",block:"center"});
   }else{
@@ -813,6 +823,7 @@ function showSession(session){
     currentUsername="";
     currentRole="customer";
     document.body.classList.remove("role-reseller");
+    refreshWhatsAppLinks();
     setMode("login");
   }
 }
@@ -1005,6 +1016,7 @@ async function loadDashboard(){
   isCurrentAdmin=(currentRole==="admin");
   document.getElementById("adminToggle").hidden=!isCurrentAdmin;
   applyRoleDashboardUI();
+  refreshWhatsAppLinks();
 
   const name=profRes.data?.display_name||u.user_metadata?.display_name||u.email||"Pelanggan";
   currentUsername=getFallbackUsername(u);
@@ -1020,7 +1032,7 @@ async function loadDashboard(){
   document.getElementById("depositSummary").textContent=d.error?"Error":(dRows.length?money(dRows[0].amount_idr):"Belum ada");
   setList("depositList",d.error?empty("Riwayat deposit gagal dimuat."):(dRows.length?dRows.map(x=>{
     const waMsg="Halo Admin SOSMEDIA, konfirmasi deposit ID "+x.id+" ("+currentUsername+") sebesar "+money(x.amount_idr)+" ("+(x.payment_provider||"-")+", ref: "+(x.provider_reference||"-")+").";
-    return '<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><a class="btn wa" style="padding:4px 8px;font-size:10px" href="'+esc(buildWaUrl(waMsg))+'" target="_blank" rel="noopener">WA Admin</a><span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span></div></div>';
+    return '<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><a class="btn wa" style="padding:4px 8px;font-size:10px" href="'+esc(buildWaUrl(waMsg))+'" target="_blank" rel="noopener noreferrer">WA Admin</a><span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span></div></div>';
   }).join(""):empty("Belum ada riwayat deposit.")));
 
   const oRows=o.data||[];
@@ -1177,11 +1189,148 @@ document.addEventListener("DOMContentLoaded",()=>{
   setMode("login");
   renderSelectedPaymentMethod();
   renderUniqueTransferPreview();
+  refreshWhatsAppLinks();
 
-  const waSupportUrl=buildWaUrl("Halo Admin SOSMEDIA, saya butuh bantuan terkait akun / deposit / pesanan.");
-  const waResellerUrl=buildWaUrl("Halo Admin SOSMEDIA, saya ingin bergabung sebagai Reseller untuk mendapatkan harga lebih murah dari harga normal.");
-  ["waSupportHeroBtn","waSupportDashBtn","waSupportDepositBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waSupportUrl;});
-  ["waJoinResellerHeroBtn","waJoinResellerCardBtn","waJoinResellerNoticeBtn","waJoinResellerDashBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waResellerUrl;});
+  const sbLib=window.supabase;
+  if(sbLib && typeof sbLib.createClient==="function"){
+    client=sbLib.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+    });
+  }else{
+    setAuthMessage("SDK Supabase gagal dimuat. Cek koneksi lalu muat ulang halaman.",true);
+  }
+
+  document.getElementById("loginTab")?.addEventListener("click",()=>setMode("login"));
+  document.getElementById("signupTab")?.addEventListener("click",()=>setMode("signup"));
+
+  document.querySelectorAll("[data-coming-soon]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      setMode("login");
+      document.getElementById("akun")?.scrollIntoView({behavior:"smooth",block:"center"});
+      showToast("Silakan masuk atau daftar terlebih dahulu.");
+    });
+  });
+
+  document.getElementById("search")?.addEventListener("input",e=>{
+    const q=(e.target.value||"").trim().toLowerCase();
+    document.querySelectorAll("#cards .card").forEach(card=>{
+      card.style.display=!q||card.textContent.toLowerCase().includes(q)?"":"none";
+    });
+  });
+
+  const authForm=document.getElementById("authForm");
+  const submitBtn=document.getElementById("submit");
+  authForm?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!client){setAuthMessage("Koneksi Supabase belum siap.",true);return;}
+    const email=(document.getElementById("email")?.value||"").trim();
+    const password=document.getElementById("password")?.value||"";
+    const displayName=(document.getElementById("name")?.value||"").trim();
+    if(!email||!email.includes("@")){setAuthMessage("Masukkan alamat email yang valid.",true);return;}
+    if(password.length<8){setAuthMessage("Kata sandi minimal 8 karakter.",true);return;}
+    if(mode==="signup"&&!displayName){setAuthMessage("Nama lengkap wajib diisi untuk mendaftar.",true);return;}
+
+    const oldLabel=submitBtn?submitBtn.textContent:"";
+    if(submitBtn){submitBtn.disabled=true;submitBtn.textContent=mode==="signup"?"Mendaftarkan...":"Memproses...";}
+    try{
+      if(mode==="signup"){
+        const username=generateUsernameFromInput(displayName,email);
+        const {data,error}=await withTimeout(client.auth.signUp({
+          email,
+          password,
+          options:{
+            data:{display_name:displayName,username,role:"customer"},
+            emailRedirectTo:window.location.origin+window.location.pathname
+          }
+        }));
+        if(error)throw error;
+        if(data?.user?.id){
+          try{
+            await client.from("profiles").upsert(
+              {id:data.user.id,display_name:displayName,role:"customer"},
+              {onConflict:"id"}
+            );
+          }catch(_){}
+        }
+        if(data?.session){
+          showSession(data.session);
+        }else{
+          setMode("login");
+          setAuthMessage("Pendaftaran berhasil. Silakan cek email untuk verifikasi lalu masuk.");
+        }
+      }else{
+        const {data,error}=await withTimeout(client.auth.signInWithPassword({email,password}));
+        if(error)throw error;
+        showSession(data.session);
+      }
+    }catch(err){
+      setAuthMessage(err?.message||"Gagal memproses autentikasi.",true);
+    }finally{
+      if(submitBtn){submitBtn.disabled=false;submitBtn.textContent=oldLabel||(mode==="signup"?"Daftar":"Masuk");}
+    }
+  });
+
+  document.getElementById("forgotPasswordBtn")?.addEventListener("click",async()=>{
+    const email=(document.getElementById("email")?.value||"").trim();
+    if(!email){setAuthMessage("Masukkan email akun terlebih dahulu untuk reset kata sandi.",true);return;}
+    try{
+      const {error}=await withTimeout(client.auth.resetPasswordForEmail(email,{
+        redirectTo:window.location.origin+window.location.pathname
+      }));
+      if(error)throw error;
+      setAuthMessage("Tautan reset kata sandi telah dikirim ke "+email+".");
+    }catch(err){setAuthMessage(err?.message||"Gagal mengirim email reset.",true);}
+  });
+
+  document.getElementById("recoveryPasswordForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const p1=document.getElementById("recoveryPasswordInput")?.value||"";
+    const p2=document.getElementById("recoveryConfirmInput")?.value||"";
+    const recMsg=document.getElementById("recoveryMessage");
+    if(p1.length<8||p1!==p2){
+      if(recMsg){recMsg.textContent="Kata sandi minimal 8 karakter dan harus sama.";recMsg.style.color="#ff9b9b";}
+      return;
+    }
+    try{
+      const {error}=await withTimeout(client.auth.updateUser({password:p1}));
+      if(error)throw error;
+      isPasswordRecovery=false;
+      if(recMsg){recMsg.textContent="Kata sandi berhasil diperbarui.";recMsg.style.color="#86efac";}
+      const {data}=await client.auth.getSession();
+      showSession(data.session);
+    }catch(err){
+      if(recMsg){recMsg.textContent=err?.message||"Gagal memperbarui kata sandi.";recMsg.style.color="#ff9b9b";}
+    }
+  });
+
+  const handleLogout=async()=>{
+    try{await client?.auth.signOut();}catch(_){}
+    isPasswordRecovery=false;
+    showSession(null);
+    showToast("Berhasil keluar.");
+  };
+  document.getElementById("logoutBtn")?.addEventListener("click",handleLogout);
+  document.getElementById("dashboardLogout")?.addEventListener("click",handleLogout);
+  document.getElementById("refreshDashboard")?.addEventListener("click",()=>loadDashboard());
+
+  document.getElementById("changePasswordForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const p1=document.getElementById("newPasswordInput")?.value||"";
+    const p2=document.getElementById("confirmPasswordInput")?.value||"";
+    const msg=document.getElementById("changePasswordMessage");
+    if(p1.length<8||p1!==p2){
+      if(msg){msg.textContent="Konfirmasi kata sandi tidak cocok (min. 8 karakter).";msg.style.color="#ff9b9b";}
+      return;
+    }
+    try{
+      const {error}=await withTimeout(client.auth.updateUser({password:p1}));
+      if(error)throw error;
+      document.getElementById("changePasswordForm").reset();
+      if(msg){msg.textContent="Kata sandi berhasil diubah.";msg.style.color="#86efac";}
+    }catch(err){
+      if(msg){msg.textContent=err?.message||"Gagal mengubah kata sandi.";msg.style.color="#ff9b9b";}
+    }
+  });
 
   document.getElementById("depositProvider")?.addEventListener("change",renderSelectedPaymentMethod);
   document.getElementById("depositAmount")?.addEventListener("input",renderUniqueTransferPreview);
@@ -1200,6 +1349,180 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(info)copyText(info.number,info.label+" ("+info.holder+")");
   });
 
-  document.getElementById("orderStatusFilter")?.addEventListener("change",renderCustomerOrders);
+  document.getElementById("depositForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const msg=document.getElementById("depositMessage");
+    const btn=document.getElementById("submitDepositBtn");
+    if(!client||!currentUser)return;
+    const baseAmount=Number(document.getElementById("depositAmount")?.value||0);
+    const provider=document.getElementById("depositProvider")?.value||"";
+    const ref=(document.getElementById("depositRef")?.value||currentUsername).trim();
+    const uniqueTotal=getUniqueDepositAmount(baseAmount);
+    if(!provider||uniqueTotal<5000){
+      if(msg){msg.textContent="Pilih metode pembayaran dan nominal minimal Rp 5.000.";msg.style.color="#ff9b9b";}
+      return;
+    }
+    if(btn)btn.disabled=true;
+    try{
+      const {data,error}=await withTimeout(client.from("deposits").insert({
+        user_id:currentUser.id,
+        amount_idr:uniqueTotal,
+        payment_provider:provider,
+        provider_reference:ref,
+        status:"pending"
+      }).select("id").single());
+      if(error)throw error;
+      const waText="Halo Admin SOSMEDIA, saya sudah transfer deposit ("+currentUsername+") ID #"+(data?.id||"-")+" sebesar "+money(uniqueTotal)+" via "+provider+" (Ref: "+ref+").";
+      if(msg){msg.textContent="Deposit tersimpan. Membuka WhatsApp Admin...";msg.style.color="#86efac";}
+      window.open(buildWaUrl(waText),"_blank","noopener,noreferrer");
+      await loadDashboard();
+    }catch(err){
+      if(msg){msg.textContent=err?.message||"Gagal menyimpan deposit.";msg.style.color="#ff9b9b";}
+    }finally{
+      if(btn)btn.disabled=false;
+    }
+  });
 
-  document.get
+  document.querySelectorAll("#dashPlatformBar [data-platform]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll("#dashPlatformBar [data-platform]").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      dashSelectedPlatform=btn.dataset.platform||"ALL";
+      renderCustomerCatalog();
+    });
+  });
+  document.getElementById("dashServiceSearch")?.addEventListener("input",renderCustomerCatalog);
+  document.getElementById("dashCategoryFilter")?.addEventListener("change",renderCustomerCatalog);
+  document.getElementById("dashSortOrder")?.addEventListener("change",renderCustomerCatalog);
+  document.getElementById("dashToggleAllCats")?.addEventListener("click",()=>{
+    allCatsCollapsed=!allCatsCollapsed;
+    renderCustomerCatalog();
+  });
+  document.getElementById("dashResetFilter")?.addEventListener("click",()=>{
+    dashSelectedPlatform="ALL";
+    allCatsCollapsed=false;
+    document.querySelectorAll("#dashPlatformBar [data-platform]").forEach(b=>b.classList.toggle("active",b.dataset.platform==="ALL"));
+    document.getElementById("dashServiceSearch").value="";
+    document.getElementById("dashCategoryFilter").value="ALL";
+    document.getElementById("dashSortOrder").value="DEFAULT";
+    renderCustomerCatalog();
+  });
+
+  document.getElementById("orderStatusFilter")?.addEventListener("change",renderCustomerOrders);
+  document.getElementById("orderQuantity")?.addEventListener("input",updateOrderEstimate);
+  document.getElementById("submitOrderBtn")?.addEventListener("click",async()=>{
+    const msg=document.getElementById("orderMessage");
+    const btn=document.getElementById("submitOrderBtn");
+    if(!client||!currentUser||!selectedOrderService){
+      if(msg){msg.textContent="Pilih layanan terlebih dahulu.";msg.style.color="#ff9b9b";}
+      return;
+    }
+    const targetUrl=(document.getElementById("orderTargetUrl")?.value||"").trim();
+    const qty=Math.max(1,Number(document.getElementById("orderQuantity")?.value||0));
+    const minQ=Number(selectedOrderService.min_qty||10);
+    const maxQ=Number(selectedOrderService.max_qty||100000);
+    if(!targetUrl){if(msg){msg.textContent="Link target wajib diisi.";msg.style.color="#ff9b9b";}return;}
+    if(qty<minQ||qty>maxQ){if(msg){msg.textContent="Jumlah harus di antara "+minQ+" - "+maxQ+".";msg.style.color="#ff9b9b";}return;}
+    const unitPrice=getEffectivePrice(selectedOrderService);
+    const totalPrice=Math.ceil((unitPrice*qty)/1000);
+    if(btn)btn.disabled=true;
+    try{
+      const {error}=await withTimeout(client.rpc("create_order_with_wallet",{
+        p_service_id:selectedOrderService.id,
+        p_target_url:targetUrl,
+        p_quantity:qty,
+        p_total_price_idr:totalPrice
+      }));
+      if(error){
+        const {error:insErr}=await client.from("orders").insert({
+          user_id:currentUser.id,
+          service_id:selectedOrderService.id,
+          target_url:targetUrl,
+          quantity:qty,
+          total_price_idr:totalPrice,
+          status:"pending"
+        });
+        if(insErr)throw error;
+      }
+      if(msg){msg.textContent="Pesanan berhasil dibuat ("+money(totalPrice)+").";msg.style.color="#86efac";}
+      await loadDashboard();
+    }catch(err){
+      if(msg){msg.textContent=err?.message||"Gagal membuat pesanan.";msg.style.color="#ff9b9b";}
+    }finally{
+      if(btn)btn.disabled=false;
+    }
+  });
+
+  document.getElementById("adminToggle")?.addEventListener("click",()=>showAdminPanel(true));
+  document.getElementById("backToCustomer")?.addEventListener("click",()=>showAdminPanel(false));
+  document.getElementById("refreshAdminOverview")?.addEventListener("click",loadAdminOverview);
+  document.getElementById("loadAdminCustomers")?.addEventListener("click",loadAdminCustomers);
+  document.getElementById("showDeposits")?.addEventListener("click",()=>{
+    document.getElementById("showDeposits")?.classList.add("active");
+    document.getElementById("showOrders")?.classList.remove("active");
+    document.getElementById("adminDepositsSection")?.classList.add("active");
+    document.getElementById("adminOrdersSection")?.classList.remove("active");
+    loadAdminDeposits();
+  });
+  document.getElementById("showOrders")?.addEventListener("click",()=>{
+    document.getElementById("showOrders")?.classList.add("active");
+    document.getElementById("showDeposits")?.classList.remove("active");
+    document.getElementById("adminOrdersSection")?.classList.add("active");
+    document.getElementById("adminDepositsSection")?.classList.remove("active");
+    loadAdminOrders();
+  });
+  document.getElementById("reloadAdminDeposits")?.addEventListener("click",loadAdminDeposits);
+  document.getElementById("reloadAdminOrders")?.addEventListener("click",loadAdminOrders);
+  document.getElementById("depositSearch")?.addEventListener("input",loadAdminDeposits);
+  document.getElementById("orderSearch")?.addEventListener("input",loadAdminOrders);
+  document.getElementById("reloadAdminServices")?.addEventListener("click",loadAdminServices);
+  document.getElementById("resetServiceForm")?.addEventListener("click",resetServiceForm);
+  document.getElementById("adminServiceSearch")?.addEventListener("input",loadAdminServices);
+  document.getElementById("adminCategoryFilter")?.addEventListener("change",loadAdminServices);
+
+  document.getElementById("serviceForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const id=document.getElementById("serviceId")?.value||"";
+    const payload={
+      name:(document.getElementById("serviceName")?.value||"").trim(),
+      price_idr:Number(document.getElementById("servicePrice")?.value||0),
+      description:(document.getElementById("serviceDescription")?.value||"").trim(),
+      is_active:!!document.getElementById("serviceActive")?.checked
+    };
+    const msg=document.getElementById("adminMessage");
+    try{
+      const res=id
+        ?await client.from("services").update(payload).eq("id",id)
+        :await client.from("services").insert(payload);
+      if(res.error)throw res.error;
+      if(msg)msg.textContent="Layanan berhasil disimpan.";
+      resetServiceForm();
+      await Promise.all([loadAdminServices(),loadDashboard()]);
+    }catch(err){if(msg)msg.textContent=err?.message||"Gagal menyimpan layanan.";}
+  });
+
+  document.getElementById("syncPrm4uCatalog")?.addEventListener("click",async()=>{
+    const st=document.getElementById("syncPrm4uMessage");
+    if(st)st.textContent="Menyinkronkan katalog...";
+    try{
+      const {data,error}=await client.functions.invoke("sync-prm4u-catalog");
+      if(error)throw error;
+      if(st)st.textContent="Sinkronisasi selesai: "+(data?.synced??"OK");
+      await Promise.all([loadAdminServices(),loadDashboard()]);
+    }catch(err){if(st)st.textContent="Sinkronisasi gagal: "+(err?.message||"Edge Function belum aktif.");}
+  });
+
+  if(client){
+    client.auth.onAuthStateChange((event,session)=>{
+      if(event==="PASSWORD_RECOVERY")isPasswordRecovery=true;
+      showSession(session);
+    });
+    client.auth.getSession().then(({data})=>{
+      if(window.location.hash.includes("type=recovery"))isPasswordRecovery=true;
+      showSession(data?.session||null);
+    });
+  }
+});
+</script>
+</body>
+</html>
