@@ -312,12 +312,19 @@ onclick="setMode('signup')">Daftar</button>
 <script>
 const SUPABASE_URL="https://dlshoadpiaivlnuuxrsk.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_yTrRQ6L47CdhV-ZA-pff5g_Zi0c1YK1";
-let client=null,mode="login",currentUser=null;
+const adminToggle=document.getElementById("adminToggle");
+const adminPanel=document.getElementById("adminPanel");
+const adminMessage=document.getElementById("adminMessage");
+const adminOverviewMessage=document.getElementById("adminOverviewMessage");
+
+let client=null,mode="login",currentUser=null,isCurrentAdmin=false;
 let customerServicesCache=[];
 let adminServicesCache=[];
+let adminDepositRows=[];
+let adminOrderRows=[];
 let dashSelectedPlatform="ALL";
 let selectedOrderService=null;
-window.__sosServices = window.__sosServices || {};
+window.__sosServices=window.__sosServices||{};
 
 const messageEl=()=>document.getElementById("message");
 const logoutBtn=()=>document.getElementById("logoutBtn");
@@ -402,4 +409,482 @@ function groupAndSortServices(rows, platformFilter, categoryFilter, searchText){
 function updateOrderEstimate(){
   const qty=Math.max(0,Number(document.getElementById("orderQuantity").value||0));
   const pricePer1k=Number(selectedOrderService?.price_idr||0);
-  const total=selectedOrderService ?
+  const total=selectedOrderService ? Math.ceil((pricePer1k*qty)/1000) : 0;
+  document.getElementById("orderEstimate").textContent=
+    "Estimasi total: "+money(total)+
+    (selectedOrderService ? " (Min "+(selectedOrderService.min_qty||10)+" · Max "+(selectedOrderService.max_qty||100000)+")" : "");
+}
+
+function selectServiceById(id){
+  const service=window.__sosServices[String(id)];
+  if(!service) return;
+  selectedOrderService=service;
+  document.getElementById("selectedServiceLabel").textContent=
+    "#"+(service.supplier_service_id??service.id)+" — "+service.name;
+  document.getElementById("orderQuantity").value=service.min_qty||100;
+  document.getElementById("orderMessage").textContent="";
+  updateOrderEstimate();
+  document.getElementById("orderBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+document.getElementById("orderQuantity").addEventListener("input",updateOrderEstimate);
+
+document.getElementById("submitOrderBtn").addEventListener("click",async()=>{
+  const msgEl=document.getElementById("orderMessage");
+  const btn=document.getElementById("submitOrderBtn");
+  const targetUrl=document.getElementById("orderTargetUrl").value.trim();
+  const quantity=Number(document.getElementById("orderQuantity").value);
+
+  if(!client||!currentUser){msgEl.textContent="Silakan login terlebih dahulu.";return;}
+  if(!selectedOrderService){msgEl.textContent="Pilih layanan terlebih dahulu dari katalog.";return;}
+  if(!targetUrl){msgEl.textContent="Masukkan link target pesanan.";return;}
+  if(!Number.isInteger(quantity)||quantity<=0){msgEl.textContent="Jumlah pesanan tidak valid.";return;}
+
+  btn.disabled=true;
+  msgEl.textContent="Mengirim pesanan ke server & PRM4U...";
+  try{
+    const {data,error}=await client.functions.invoke("prm4u-create-order",{
+      body:{service_id:selectedOrderService.id,target_url:targetUrl,quantity}
+    });
+    if(error) throw error;
+    if(!data?.success) throw new Error(data?.message||"Pesanan gagal diproses.");
+    msgEl.textContent="Pesanan berhasil! ID Supplier: #"+data.supplier_order_id+". Sisa saldo: "+money(data.remaining_balance);
+    document.getElementById("orderTargetUrl").value="";
+    await loadDashboard();
+  }catch(err){
+    msgEl.textContent="Gagal: "+(err.message||"Terjadi kesalahan.");
+  }finally{
+    btn.disabled=false;
+  }
+});
+
+function renderCustomerCatalog(){
+  const searchVal=document.getElementById("dashServiceSearch").value;
+  const catVal=document.getElementById("dashCategoryFilter").value;
+  const {filtered, groups}=groupAndSortServices(customerServicesCache, dashSelectedPlatform, catVal, searchVal);
+  const countEl=document.getElementById("dashCatalogCount");
+  countEl.innerHTML='Menampilkan <strong>'+filtered.length.toLocaleString("id-ID")+'</strong> layanan dalam <strong>'+groups.length.toLocaleString("id-ID")+'</strong> kategori (dari '+customerServicesCache.length.toLocaleString("id-ID")+' layanan aktif)';
+
+  if(!groups.length){
+    setList("serviceList",empty("Tidak ada layanan yang cocok dengan pencarian atau filter."));
+    return;
+  }
+
+  setList("serviceList", groups.map(([cat, items])=>
+    '<div class="categoryGroup">'+
+      '<div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div>'+
+      '<div class="serviceGrid">'+
+        items.map(x=>{
+          window.__sosServices[String(x.id)]=x;
+          return '<article class="serviceItem">'+
+            '<div>'+
+              '<strong>'+esc(x.name)+'</strong>'+
+              (x.description?'<p>'+esc(x.description)+'</p>':'')+
+            '</div>'+
+            '<div class="serviceFoot">'+
+              '<span class="serviceId">ID: '+esc(x.supplier_service_id??x.id)+'</span>'+
+              '<div class="serviceFootRight">'+
+                '<span class="dataValue">'+money(x.price_idr)+'</span>'+
+                '<button class="btn" type="button" style="padding:5px 10px;font-size:11px" onclick="selectServiceById(\''+esc(x.id)+'\')">Pilih</button>'+
+              '</div>'+
+            '</div>'+
+          '</article>';
+        }).join("")+
+      '</div>'+
+    '</div>'
+  ).join(""));
+}
+
+async function loadDashboard(){
+ if(!client||!currentUser)return;
+ const u=currentUser;
+ ["depositList","orderList","serviceList","ledgerList"].forEach(id=>setList(id,'<p class="loadState">Memuat data...</p>'));
+ document.getElementById("walletBalance").textContent="Memuat...";
+ const [p,w,d,o,sRes,l]=await Promise.all([
+  client.from("profiles").select("display_name,role").eq("id",u.id).maybeSingle(),
+  client.from("wallets").select("balance").eq("user_id",u.id).maybeSingle(),
+  client.from("deposits").select("amount_idr,status,payment_provider,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
+  client.from("orders").select("target_url,quantity,total_price_idr,status,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
+  fetchAllServicesRows(true),
+  client.from("wallet_ledger").select("amount_idr,entry_type,description,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(8)
+ ]);
+ const name=p.data?.display_name||u.user_metadata?.display_name||u.email||"Pelanggan";
+ isCurrentAdmin = p.data?.role === "admin";
+ adminToggle.hidden = !isCurrentAdmin;
+ if(!isCurrentAdmin){adminPanel.classList.remove("visible");document.getElementById("dashboard").style.display="block";}
+ document.getElementById("dashName").textContent=name;
+ document.getElementById("dashProfileName").textContent=name;
+ document.getElementById("dashEmail").textContent=u.email||"—";
+ document.getElementById("walletBalance").textContent=w.error?"Tidak dapat dimuat":money(w.data?.balance||0);
+
+ if(d.error){document.getElementById("depositSummary").textContent="Error";setList("depositList",empty("Riwayat deposit tidak dapat dibaca."));}
+ else {const rows=d.data||[];document.getElementById("depositSummary").textContent=rows.length?money(rows[0].amount_idr):"Belum ada";
+ setList("depositList",rows.length?rows.map(x=>'<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"Metode belum ditentukan")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="statusTag">'+esc(x.status)+'</span></div>').join(""):empty("Belum ada riwayat deposit."));}
+
+ if(o.error){document.getElementById("orderSummary").textContent="Error";setList("orderList",empty("Riwayat pesanan tidak dapat dibaca."));}
+ else {const rows=o.data||[];document.getElementById("orderSummary").textContent=String(rows.length);
+ setList("orderList",rows.length?rows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.target_url)+'</strong><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="statusTag">'+esc(x.status)+'</span></div>').join(""):empty("Belum ada riwayat pesanan."));}
+
+ if(sRes.error){
+  customerServicesCache=[];
+  document.getElementById("dashCatalogCount").textContent="Gagal memuat katalog.";
+  setList("serviceList",empty("Katalog layanan tidak dapat dibaca."));
+ }else{
+  customerServicesCache=sRes.data||[];
+  populateCategorySelect(document.getElementById("dashCategoryFilter"),customerServicesCache);
+  renderCustomerCatalog();
+ }
+
+ if(l.error)setList("ledgerList",empty("Riwayat saldo tidak dapat dibaca."));
+ else {const rows=l.data||[];setList("ledgerList",rows.length?rows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo."));}
+}
+
+document.querySelectorAll("#dashPlatformBar button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    dashSelectedPlatform=btn.dataset.platform||"ALL";
+    document.querySelectorAll("#dashPlatformBar button").forEach(b=>b.classList.toggle("active",b===btn));
+    renderCustomerCatalog();
+  });
+});
+document.getElementById("dashServiceSearch").addEventListener("input",renderCustomerCatalog);
+document.getElementById("dashCategoryFilter").addEventListener("change",renderCustomerCatalog);
+document.getElementById("dashResetFilter").addEventListener("click",()=>{
+  dashSelectedPlatform="ALL";
+  document.querySelectorAll("#dashPlatformBar button").forEach(b=>b.classList.toggle("active",b.dataset.platform==="ALL"));
+  document.getElementById("dashServiceSearch").value="";
+  document.getElementById("dashCategoryFilter").value="ALL";
+  renderCustomerCatalog();
+});
+
+function showSession(session){
+ currentUser=session?.user||null;document.body.classList.toggle("loggedIn",!!session);isCurrentAdmin=false;adminToggle.hidden=true;adminPanel.classList.remove("visible");document.getElementById("dashboard").style.display="block";
+ if(session){const n=session.user.user_metadata?.display_name||session.user.email||"Pelanggan";
+  document.getElementById("dashName").textContent=n;document.getElementById("dashProfileName").textContent=n;
+  document.getElementById("dashEmail").textContent=session.user.email||"—";
+  messageEl().textContent="Berhasil masuk sebagai "+session.user.email+". Akun SOSMEDIA kamu sudah terhubung.";
+  logoutBtn().hidden=false;loadDashboard();
+ }else{logoutBtn().hidden=true;currentUser=null;}
+}
+
+if(SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("ISI_")&&!SUPABASE_ANON_KEY.includes("ISI_")&&window.supabase){
+ client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ client.auth.getSession().then(({data,error})=>{if(error)messageEl().textContent=error.message;showSession(data.session);});
+ client.auth.onAuthStateChange((_event,session)=>showSession(session));
+}else{
+ messageEl().textContent="SDK Supabase belum termuat. Coba refresh halaman.";
+}
+
+document.getElementById("refreshDashboard").addEventListener("click",loadDashboard);
+async function performLogout(){if(!client)return;const {error}=await client.auth.signOut();if(error)alert("Gagal keluar: "+error.message);else{document.body.classList.remove("loggedIn");logoutBtn().hidden=true;currentUser=null;isCurrentAdmin=false;adminToggle.hidden=true;adminPanel.classList.remove("visible");messageEl().textContent="Kamu sudah keluar dari SOSMEDIA.";}}
+document.getElementById("dashboardLogout").addEventListener("click",performLogout);
+logoutBtn().addEventListener("click",performLogout);
+function comingSoon(){alert("Silakan login ke akun SOSMEDIA untuk memesan layanan.");}
+function filterCards(){const q=document.getElementById("search").value.toLowerCase();document.querySelectorAll("#cards .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none");}
+function setMode(m){mode=m;messageEl().textContent="";document.getElementById("loginTab").classList.toggle("on",m==="login");document.getElementById("signupTab").classList.toggle("on",m==="signup");const nw=document.getElementById("nameWrap"),ni=document.getElementById("name");nw.hidden=m==="login";ni.required=m==="signup";document.getElementById("submit").textContent=m==="login"?"Masuk":"Daftar";document.getElementById("authTitle").textContent=m==="login"?"Masuk ke SOSMEDIA":"Buat akun SOSMEDIA";document.getElementById("authDesc").textContent=m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA.";}
+
+document.getElementById("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const msg=messageEl(),email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
+  if(!client){msg.textContent="Supabase belum terhubung.";return;}
+  msg.textContent="Memproses...";
+  let r;
+  if(mode==="login")r=await client.auth.signInWithPassword({email,password});
+  else r=await client.auth.signUp({email,password,options:{data:{display_name:document.getElementById("name").value.trim()},emailRedirectTo:"https://sosmedia-one.vercel.app/"}});
+  if(r.error)msg.textContent=r.error.message;
+  else if(mode==="signup")msg.textContent="Pendaftaran berhasil. Silakan periksa email untuk konfirmasi.";
+  else msg.textContent="Berhasil masuk ke SOSMEDIA.";
+});
+
+// Admin Panel V3: read-only monitoring for deposits and orders.
+function setAdminTxnMessage(containerId, message){
+  document.getElementById(containerId).innerHTML = empty(message);
+}
+function showAdminTxn(which){
+  const deposits = which === "deposits";
+  document.getElementById("adminDepositsSection").classList.toggle("active",deposits);
+  document.getElementById("adminOrdersSection").classList.toggle("active",!deposits);
+  document.getElementById("showDeposits").classList.toggle("active",deposits);
+  document.getElementById("showOrders").classList.toggle("active",!deposits);
+  if(deposits) loadAdminDeposits();
+  else loadAdminOrders();
+}
+function filterAdminDeposits(){
+  const q=document.getElementById("depositSearch").value.trim().toLowerCase();
+  const rows=adminDepositRows.filter(x => [x.customer,x.status,x.payment_provider,x.provider_reference,x.amount_idr].join(" ").toLowerCase().includes(q));
+  renderAdminDeposits(rows);
+}
+function renderAdminDeposits(rows){
+  const box=document.getElementById("adminDepositList");
+  if(!rows.length){box.innerHTML=empty(adminDepositRows.length?"Tidak ada deposit yang cocok dengan pencarian.":"Belum ada deposit tercatat.");return;}
+  box.innerHTML=rows.map(x=>`
+    <div class="adminService">
+      <div>
+        <strong>${esc(x.customer || "Pelanggan tidak ditemukan")} · ${money(x.amount_idr)}</strong>
+        <small>${esc(x.status || "Status tidak tersedia")} · ${esc(x.payment_provider || "Metode belum ditentukan")}<br>
+        Referensi: ${esc(x.provider_reference || "—")}<br>
+        ${esc(x.created_at ? new Date(x.created_at).toLocaleString("id-ID") : "Tanggal tidak tersedia")}</small>
+      </div>
+      <div class="adminTxnMeta">${esc(String(x.id).slice(0,8))}</div>
+    </div>`).join("");
+}
+async function loadAdminDeposits(){
+  if(!client || !isCurrentAdmin) return;
+  const box=document.getElementById("adminDepositList");
+  box.innerHTML='<p class="loadState">Memuat deposit...</p>';
+  const [d,p]=await Promise.all([
+    client.from("deposits").select("id,user_id,amount_idr,status,payment_provider,provider_reference,created_at").order("created_at",{ascending:false}).limit(200),
+    client.from("profiles").select("id,display_name")
+  ]);
+  if(d.error){setAdminTxnMessage("adminDepositList","Gagal membaca deposit: "+d.error.message);return;}
+  if(p.error){setAdminTxnMessage("adminDepositList","Deposit terbaca, tetapi nama pelanggan gagal dimuat: "+p.error.message);return;}
+  const names=new Map((p.data||[]).map(x=>[x.id,x.display_name]));
+  adminDepositRows=(d.data||[]).map(x=>({...x,customer:names.get(x.user_id)||"Pelanggan"}));
+  filterAdminDeposits();
+}
+function filterAdminOrders(){
+  const q=document.getElementById("orderSearch").value.trim().toLowerCase();
+  const rows=adminOrderRows.filter(x => [x.customer,x.service,x.status,x.target_url,x.quantity,x.total_price_idr].join(" ").toLowerCase().includes(q));
+  renderAdminOrders(rows);
+}
+function renderAdminOrders(rows){
+  const box=document.getElementById("adminOrderList");
+  if(!rows.length){box.innerHTML=empty(adminOrderRows.length?"Tidak ada pesanan yang cocok dengan pencarian.":"Belum ada pesanan tercatat.");return;}
+  box.innerHTML=rows.map(x=>`
+    <div class="adminService">
+      <div>
+        <strong>${esc(x.service || "Layanan tidak ditemukan")} · ${money(x.total_price_idr)}</strong>
+        <small>Pelanggan: ${esc(x.customer || "Pelanggan")}<br>
+        Target: ${esc(x.target_url || "—")}<br>
+        Jumlah: ${esc(x.quantity)} · Status: ${esc(x.status || "—")}<br>
+        ${esc(x.created_at ? new Date(x.created_at).toLocaleString("id-ID") : "Tanggal tidak tersedia")}</small>
+      </div>
+      <div class="adminTxnMeta">${esc(String(x.id).slice(0,8))}</div>
+    </div>`).join("");
+}
+async function loadAdminOrders(){
+  if(!client || !isCurrentAdmin) return;
+  const box=document.getElementById("adminOrderList");
+  box.innerHTML='<p class="loadState">Memuat pesanan...</p>';
+  const [o,p,s]=await Promise.all([
+    client.from("orders").select("id,user_id,service_id,target_url,quantity,total_price_idr,status,created_at").order("created_at",{ascending:false}).limit(200),
+    client.from("profiles").select("id,display_name"),
+    client.from("services").select("id,name")
+  ]);
+  if(o.error){setAdminTxnMessage("adminOrderList","Gagal membaca pesanan: "+o.error.message);return;}
+  if(p.error || s.error){setAdminTxnMessage("adminOrderList","Pesanan terbaca, tetapi data nama pelanggan atau layanan gagal dimuat.");return;}
+  const names=new Map((p.data||[]).map(x=>[x.id,x.display_name]));
+  const services=new Map((s.data||[]).map(x=>[x.id,x.name]));
+  adminOrderRows=(o.data||[]).map(x=>({...x,customer:names.get(x.user_id)||"Pelanggan",service:services.get(x.service_id)||"Layanan"}));
+  filterAdminOrders();
+}
+document.getElementById("showDeposits").addEventListener("click",()=>showAdminTxn("deposits"));
+document.getElementById("showOrders").addEventListener("click",()=>showAdminTxn("orders"));
+document.getElementById("reloadAdminDeposits").addEventListener("click",loadAdminDeposits);
+document.getElementById("reloadAdminOrders").addEventListener("click",loadAdminOrders);
+document.getElementById("depositSearch").addEventListener("input",filterAdminDeposits);
+document.getElementById("orderSearch").addEventListener("input",filterAdminOrders);
+
+// Admin Panel V2: ringkasan operasional dan daftar profil pelanggan.
+function adminOverviewStatus(t, bad=false){
+  adminOverviewMessage.textContent=t;
+  adminOverviewMessage.style.color=bad ? "#ff9b9b" : "var(--cyan)";
+}
+async function loadAdminOverview(){
+  if(!client || !isCurrentAdmin) return;
+  adminOverviewStatus("Memuat statistik...");
+  const [profiles,wallets,orders,deposits,services] = await Promise.all([
+    client.from("profiles").select("id",{count:"exact",head:true}).eq("role","customer"),
+    client.from("wallets").select("balance"),
+    client.from("orders").select("total_price_idr"),
+    client.from("deposits").select("id",{count:"exact",head:true}),
+    client.from("services").select("id",{count:"exact",head:true}).eq("is_active",true)
+  ]);
+  const errors=[profiles,wallets,orders,deposits,services].filter(x=>x.error);
+  document.getElementById("adminCustomerCount").textContent=profiles.error?"Error":String(profiles.count ?? 0);
+  document.getElementById("adminWalletTotal").textContent=wallets.error?"Error":money((wallets.data||[]).reduce((a,x)=>a+Number(x.balance||0),0));
+  document.getElementById("adminOrderCount").textContent=orders.error?"Error":String(orders.data?.length||0);
+  document.getElementById("adminDepositCount").textContent=deposits.error?"Error":String(deposits.count ?? 0);
+  document.getElementById("adminOrderValue").textContent=orders.error?"Error":money((orders.data||[]).reduce((a,x)=>a+Number(x.total_price_idr||0),0));
+  document.getElementById("adminActiveServices").textContent=services.error?"Error":String(services.count ?? 0);
+  adminOverviewStatus(errors.length ? "Sebagian statistik gagal dimuat. Periksa hak akses dan nama tabel." : "Statistik berhasil diperbarui. Nilai pesanan adalah total nilai pesanan tercatat, bukan laba bersih.");
+}
+async function loadAdminCustomers(){
+  if(!client || !isCurrentAdmin) return;
+  const box=document.getElementById("adminCustomerList");
+  box.innerHTML='<p class="loadState">Memuat pelanggan...</p>';
+  const {data,error}=await client.from("profiles")
+    .select("id,display_name,role,created_at")
+    .order("created_at",{ascending:false}).limit(100);
+  if(error){box.innerHTML=empty("Gagal memuat pelanggan: "+error.message);return;}
+  if(!data?.length){box.innerHTML=empty("Belum ada profil pelanggan.");return;}
+  box.innerHTML='<div class="adminTableWrap"><table class="adminTable"><thead><tr><th>Nama</th><th>Role</th><th>Tanggal daftar</th><th>ID akun</th></tr></thead><tbody>'+
+    data.map(x=>'<tr><td>'+esc(x.display_name||"Tanpa nama")+'</td><td>'+esc(x.role||"customer")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString("id-ID"):"—")+'</td><td>'+esc(x.id)+'</td></tr>').join("")+
+    '</tbody></table></div>';
+}
+document.getElementById("refreshAdminOverview").addEventListener("click",loadAdminOverview);
+document.getElementById("loadAdminCustomers").addEventListener("click",loadAdminCustomers);
+
+// Admin Panel V1: manajemen layanan terprioritas & terkelompok
+function setAdminMessage(text, isError=false){
+  adminMessage.textContent = text;
+  adminMessage.style.color = isError ? "#ff9b9b" : "var(--cyan)";
+}
+function resetServiceForm(){
+  document.getElementById("serviceForm").reset();
+  document.getElementById("serviceId").value = "";
+  document.getElementById("serviceActive").checked = true;
+  document.getElementById("serviceFormTitle").textContent = "Tambah layanan baru";
+  document.getElementById("saveService").textContent = "Simpan layanan";
+  setAdminMessage("");
+}
+function showAdminPanel(show){
+  if(!isCurrentAdmin || !adminPanel) return;
+  adminPanel.classList.toggle("visible", !!show);
+  document.getElementById("dashboard").style.display = show ? "none" : "block";
+  if(show){ loadAdminOverview(); loadAdminServices(); }
+}
+
+function renderAdminServicesFiltered(){
+  const box = document.getElementById("adminServiceList");
+  if(!adminServicesCache.length){
+    box.innerHTML = empty("Belum ada layanan. Gunakan formulir di atas atau tombol Sinkronisasi Katalog PRM4U.");
+    return;
+  }
+  const qVal = document.getElementById("adminServiceSearch").value;
+  const catVal = document.getElementById("adminCategoryFilter").value;
+  const {filtered, groups} = groupAndSortServices(adminServicesCache, "ALL", catVal, qVal);
+  if(!filtered.length){
+    box.innerHTML = empty("Tidak ada layanan yang cocok dengan pencarian.");
+    return;
+  }
+  box.innerHTML = groups.map(([cat, items])=>
+    '<div class="categoryGroup">'+
+      '<div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div>'+
+      '<div style="padding:0 14px">'+
+        items.map(s=>`
+          <div class="adminService">
+            <div>
+              <strong>${esc(s.name)}</strong>
+              <small>ID: ${esc(s.supplier_service_id??s.id)} · ${esc(s.description || "Tanpa deskripsi")} · ${money(s.price_idr)} · ${s.is_active ? "Tampil di katalog" : "Disembunyikan dari katalog"}</small>
+            </div>
+            <div class="adminServiceActions">
+              <button class="btn" type="button" data-edit-service="${esc(s.id)}">Edit</button>
+              <button class="btn" type="button" data-toggle-service="${esc(s.id)}" data-active="${s.is_active ? "true" : "false"}">${s.is_active ? "Nonaktifkan" : "Aktifkan"}</button>
+              <button class="btn" type="button" data-delete-service="${esc(s.id)}">Hapus</button>
+            </div>
+          </div>`).join("")+
+      '</div>'+
+    '</div>'
+  ).join("");
+
+  box.querySelectorAll("[data-edit-service]").forEach(b => b.addEventListener("click", () => {
+    const s = adminServicesCache.find(x => String(x.id) === String(b.dataset.editService));
+    if(!s) return;
+    document.getElementById("serviceId").value = s.id;
+    document.getElementById("serviceName").value = s.name;
+    document.getElementById("serviceDescription").value = s.description || "";
+    document.getElementById("servicePrice").value = s.price_idr;
+    document.getElementById("serviceActive").checked = !!s.is_active;
+    document.getElementById("serviceFormTitle").textContent = "Edit layanan";
+    document.getElementById("saveService").textContent = "Simpan perubahan";
+    setAdminMessage("Mode edit: " + s.name);
+    document.getElementById("serviceForm").scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+  box.querySelectorAll("[data-toggle-service]").forEach(b => b.addEventListener("click", async () => {
+    const next = b.dataset.active !== "true";
+    const {error} = await client.from("services").update({is_active:next}).eq("id",b.dataset.toggleService);
+    if(error) setAdminMessage("Gagal mengubah status: " + error.message,true);
+    else { setAdminMessage("Status layanan berhasil diperbarui."); await loadAdminServices(); await loadDashboard(); }
+  }));
+  box.querySelectorAll("[data-delete-service]").forEach(b => b.addEventListener("click", async () => {
+    if(!confirm("Hapus layanan ini? Tindakan ini tidak dapat dibatalkan.")) return;
+    const {error} = await client.from("services").delete().eq("id",b.dataset.deleteService);
+    if(error) setAdminMessage("Gagal menghapus layanan: " + error.message,true);
+    else { setAdminMessage("Layanan berhasil dihapus."); await loadAdminServices(); await loadDashboard(); }
+  }));
+}
+
+async function loadAdminServices(){
+  if(!client || !isCurrentAdmin) return;
+  const box = document.getElementById("adminServiceList");
+  box.innerHTML = '<p class="loadState">Memuat daftar layanan...</p>';
+  const {data,error} = await fetchAllServicesRows(false);
+  if(error){
+    box.innerHTML = empty("Gagal memuat layanan: " + error.message);
+    return;
+  }
+  adminServicesCache = data || [];
+  populateCategorySelect(document.getElementById("adminCategoryFilter"), adminServicesCache);
+  renderAdminServicesFiltered();
+}
+
+document.getElementById("adminServiceSearch").addEventListener("input",renderAdminServicesFiltered);
+document.getElementById("adminCategoryFilter").addEventListener("change",renderAdminServicesFiltered);
+
+document.getElementById("serviceForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if(!isCurrentAdmin){setAdminMessage("Akses Admin tidak tersedia.",true);return;}
+  const id = document.getElementById("serviceId").value;
+  const payload = {
+    name: document.getElementById("serviceName").value.trim(),
+    description: document.getElementById("serviceDescription").value.trim() || null,
+    price_idr: Number(document.getElementById("servicePrice").value),
+    is_active: document.getElementById("serviceActive").checked
+  };
+  if(!payload.name || !Number.isSafeInteger(payload.price_idr) || payload.price_idr < 0){
+    setAdminMessage("Periksa nama dan harga. Harga harus berupa angka Rupiah bulat dan tidak negatif.",true);return;
+  }
+  const button = document.getElementById("saveService");
+  button.disabled = true; setAdminMessage("Menyimpan...");
+  const result = id
+    ? await client.from("services").update(payload).eq("id",id)
+    : await client.from("services").insert(payload);
+  button.disabled = false;
+  if(result.error){setAdminMessage("Gagal menyimpan: " + result.error.message,true);return;}
+  setAdminMessage(id ? "Perubahan layanan berhasil disimpan." : "Layanan baru berhasil ditambahkan.");
+  resetServiceForm();
+  await loadAdminServices();
+  await loadDashboard();
+});
+document.getElementById("resetServiceForm").addEventListener("click",resetServiceForm);
+document.getElementById("reloadAdminServices").addEventListener("click",loadAdminServices);
+document.getElementById("adminToggle").addEventListener("click",()=>showAdminPanel(true));
+document.getElementById("backToCustomer").addEventListener("click",()=>showAdminPanel(false));
+
+// Sinkronisasi katalog PRM4U
+document.getElementById("syncPrm4uCatalog").addEventListener("click", async () => {
+  const button = document.getElementById("syncPrm4uCatalog");
+  const message = document.getElementById("syncPrm4uMessage");
+
+  if (!client || !isCurrentAdmin) {
+    message.textContent = "Akses hanya tersedia untuk admin.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Sedang menghubungkan ke PRM4U...";
+
+  try {
+    const { data, error } = await client.functions.invoke(
+      "prm4u-sync-catalog",
+      { body: {} }
+    );
+
+    if (error) throw error;
+
+    if (!data?.success) {
+      throw new Error(data?.message || "Sinkronisasi gagal.");
+    }
+
+    message.textContent =
+      "Berhasil! " + data.synced + " layanan berhasil disinkronkan.";
+    await loadAdminServices();
+    await loadDashboard();
+  } catch (error) {
+    message.textContent = "Gagal: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body></html>
