@@ -10,7 +10,7 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{max-
 header{height:72px;border-bottom:1px solid #1b2a3e;display:flex;align-items:center;justify-content:space-between}
 body.loggedIn header > .btn{display:none}
 .logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo b{color:var(--cyan)}.nav{display:flex;gap:22px;color:#a9bad0;font-size:13px}.nav a:hover{color:white}
-.btn{border:1px solid #315277;background:#11253d;color:#eaf6ff;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.primary{background:linear-gradient(100deg,#328cff,#2868db);border:0}.btn.active{background:linear-gradient(100deg,#328cff,#2868db);border:0}.btn.wa{border-color:#1f8a5b;background:#0e3324;color:#b9ffdf}.btn.sm{padding:6px 11px;font-size:11px;border-radius:8px}
+.btn{border:1px solid #315277;background:#11253d;color:#eaf6ff;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.primary{background:linear-gradient(100deg,#328cff,#2868db);border:0}.btn.active{background:linear-gradient(100deg,#328cff,#2868db);border:0}.btn.wa{border-color:#1f8a5b;background:#0e3324;color:#b9ffdf}.btn.sm{padding:7px 12px;font-size:11px;border-radius:8px}
 .hero{padding:55px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
 .kicker{font-size:11px;letter-spacing:2px;color:#8db8e9}.kicker i{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:8px}
 h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:17px 0}h1 span{color:var(--cyan)}
@@ -30,7 +30,7 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:
 .auth{border-top:1px solid #1b2a3e;padding:38px 0 45px}.authInner{max-width:470px;margin:auto;border:1px solid #2a405d;background:linear-gradient(145deg,#14243a,#0b1421);border-radius:18px;padding:24px}
 .auth h2{margin:0 0 6px}.muted{color:var(--muted);font-size:12px;margin:0 0 17px}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#091321;border:1px solid var(--line);border-radius:9px;margin-bottom:15px}.tabs button{background:transparent;color:var(--muted);border:0;padding:9px;border-radius:7px;cursor:pointer}.tabs .on{background:#17365a;color:white}
 label{display:block;color:#b9c9dc;font-size:11px;margin:12px 0}input.field{width:100%;display:block;margin-top:6px;padding:12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}
-.submit{width:100%;margin-top:8px}.msg{font-size:12px;color:#c5e4ff;line-height:1.5;margin-top:12px;min-height:18px}
+.submit{width:100%;margin-top:8px}.msg{font-size:12px;color:#c5e4ff;line-height:1.55;margin-top:12px;min-height:18px}
 footer{border-top:1px solid #1b2a3e;padding:18px 0;color:#71849c;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:760px){.wrap{padding:0 15px}.nav{gap:10px;font-size:11px}.hero{grid-template-columns:1fr;padding:38px 0 25px;gap:18px}.heroBox{padding:18px}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.sectionHead{align-items:start;flex-direction:column}.search{width:100%}.card p{min-height:0}h1{font-size:40px}}
 
@@ -43,6 +43,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 .dashCard{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:15px;padding:18px;min-height:135px}
 .dashCard small{color:var(--muted);font-size:11px}.dashCard h3{margin:10px 0 7px;font-size:18px}.dashCard p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .dashNotice{margin-top:18px;border:1px solid #28577f;background:#102b43;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7}
+.dashNotice.warn{border-color:#9e731c;background:#2b2009;color:#ffe7b0}
 @media(max-width:760px){.dashGrid{grid-template-columns:1fr}.dashHead{align-items:flex-start;flex-direction:column}}
 
 .dashActions{display:flex;gap:8px;flex-wrap:wrap}.dashCard .amount{font-size:25px;color:var(--cyan);font-weight:900}
@@ -52,16 +53,11 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 .dataValue{color:var(--cyan);font-weight:800;text-align:right;white-space:nowrap}.emptyState,.loadState{color:var(--muted);font-size:12px;line-height:1.7}
 .statusTag{display:inline-block;border:1px solid #315277;border-radius:20px;padding:4px 8px;color:#b9dcff;font-size:10px}
 
-.paymentGuide{border:1px solid #2a4c72;background:linear-gradient(145deg,#102238,#0a1524);border-radius:12px;padding:14px;margin-bottom:14px}
-.paymentMethods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.payCard{border:1px solid #263d5a;background:#091321;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:5px;cursor:pointer}
-.payCard.active{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(82,213,255,.35)}
-.payCard small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.payCard strong{font-size:13px;color:var(--text)}
-.payCard .num{font-size:13px;color:var(--cyan);font-weight:800;word-break:break-all}
-.qrisPanel{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px solid #1e344e;padding-top:12px}
-.qrisImg{width:215px;max-width:100%;border-radius:10px;border:1px solid #315277;background:#fff;padding:6px}
-.qrisMeta{font-size:12px;color:#c5e4ff;line-height:1.65;max-width:540px}
-@media(max-width:760px){.paymentMethods{grid-template-columns:1fr}}
+.paymentGuide{border:1px solid #2f618c;background:linear-gradient(145deg,#11263e,#0a1626);border-radius:12px;padding:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.paymentGuide small{display:block;color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.paymentGuide .title{font-size:15px;font-weight:800;color:var(--text);margin-top:3px}
+.paymentGuide .number{font-size:20px;font-weight:900;color:var(--cyan);margin-top:4px;letter-spacing:.4px}
+.paymentGuide .holder{font-size:12px;color:#c5e4ff;margin-top:3px}
 
 .depositFormGrid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px;align-items:end}
 .depositFormGrid label{margin:0;font-size:11px;color:#b9c9dc}
@@ -131,27 +127,32 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 
   <div class="dashSection">
     <h3>Input deposit manual &amp; notifikasi WhatsApp Admin</h3>
-    <p class="muted">Semua metode pembayaran aktif ditampilkan di bawah. Transfer sesuai nominal, lalu klik <strong>Simpan &amp; Kirim WA Admin</strong> agar saldo diverifikasi manual oleh Admin.</p>
-    <div class="paymentGuide">
-      <div class="paymentMethods">
-        <div class="payCard active" data-pay-card="QRIS"><small>Metode 1</small><strong>QRIS (DESI BRIDAL)</strong><div class="num">NMID: ID1023291323294</div></div>
-        <div class="payCard" data-pay-card="BCA Transfer"><small>Metode 2 · A.N DENY ALVIANTO</small><strong>Bank BCA</strong><div class="num">7410945791</div><button class="btn sm" type="button" id="copyBcaBtn">Salin Rekening</button></div>
-        <div class="payCard" data-pay-card="DANA"><small>Metode 3 · A.N DENY ALVIANTO</small><strong>E-Wallet DANA</strong><div class="num">081391707904</div><button class="btn sm" type="button" id="copyDanaBtn">Salin Nomor DANA</button></div>
-      </div>
-      <div class="qrisPanel" id="qrisPanel">
-        <img id="qrisImage" class="qrisImg" src="/qris.png" alt="QRIS DESI BRIDAL">
-        <div class="qrisMeta">
-          <strong>QRIS Standar Pembayaran Nasional</strong><br>
-          Merchant: <b>DESI BRIDAL</b> · NMID: <code>ID1023291323294</code> · A01<br>
-          BCA: <b>7410945791</b> (A.N DENY ALVIANTO) · DANA: <b>081391707904</b> (A.N DENY ALVIANTO)
-          <div id="qrisFallback" style="display:none;color:#ffd09b;margin-top:6px">Gambar <code>/qris.png</code> belum terbaca di domain ini. Pastikan file <code>qris.png</code> ada di root repository lalu redeploy Vercel.</div>
-        </div>
-      </div>
+    <p class="muted">Pilih metode pembayaran (<strong>BCA Transfer</strong> atau <strong>DANA</strong>) untuk melihat nomor tujuan transfer.</p>
+
+    <div class="dashNotice warn" style="margin-top:0;margin-bottom:14px">
+      <b>Peringatan Wajib Transfer Terlebih Dahulu:</b> Lakukan transfer terlebih dahulu dengan <b>nominal yang diinginkan</b> ke <b>nomor rekening/e-wallet sesuai metode pembayaran yang dipilih</b> sebelum menekan <b>Simpan &amp; Kirim WA Admin</b>.
     </div>
+
+    <div class="paymentGuide" id="selectedPaymentBox" style="display:none">
+      <div>
+        <small>Nomor Tujuan Pembayaran</small>
+        <div class="title" id="selectedPaymentTitle">—</div>
+        <div class="number" id="selectedPaymentNumber">—</div>
+        <div class="holder" id="selectedPaymentHolder">—</div>
+      </div>
+      <button class="btn sm" type="button" id="copySelectedPayBtn">Salin Nomor</button>
+    </div>
+
     <form id="depositForm">
       <div class="depositFormGrid">
         <label>Nominal (Rp)<input id="depositAmount" type="number" min="5000" step="100" required placeholder="Contoh: 50000"></label>
-        <label>Metode Pembayaran<select id="depositProvider"><option value="QRIS">QRIS</option><option value="BCA Transfer">BCA Transfer</option><option value="DANA">DANA</option></select></label>
+        <label>Metode Pembayaran
+          <select id="depositProvider" required>
+            <option value="" selected disabled>-- Pilih Metode Pembayaran --</option>
+            <option value="BCA Transfer">BCA Transfer</option>
+            <option value="DANA">DANA</option>
+          </select>
+        </label>
         <label>Nama Pengirim / No. Referensi<input id="depositRef" maxlength="120" required placeholder="Contoh: A/N Budi / INV-01"></label>
       </div>
       <div class="depositActions">
@@ -192,7 +193,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
   <div class="dashSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashSection"><h3>Riwayat pesanan</h3><div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
-  <div class="dashNotice"><b>Deposit Manual &amp; Support:</b> Setelah transfer via QRIS, BCA, atau DANA, ajukan deposit agar notifikasi terkirim ke WhatsApp Admin. Saldo akan bertambah setelah disetujui Admin.</div>
+  <div class="dashNotice"><b>Deposit Manual &amp; Support:</b> Setelah transfer ke BCA atau DANA, ajukan deposit agar notifikasi terkirim ke WhatsApp Admin. Saldo akan bertambah setelah disetujui Admin.</div>
 </section>
 
 <section class="adminPanel" id="adminPanel">
@@ -215,7 +216,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     <h3>Pengelolaan transaksi &amp; verifikasi deposit manual</h3>
     <div class="adminMenu"><button class="btn active" type="button" id="showDeposits">Manajemen Deposit</button><button class="btn" type="button" id="showOrders">Manajemen Pesanan</button></div>
     <section class="adminSection active" id="adminDepositsSection">
-      <p class="muted">Pastikan dana sudah masuk ke <strong>QRIS DESI BRIDAL</strong>, <strong>BCA 7410945791</strong>, atau <strong>DANA 081391707904</strong> sebelum menekan <strong>Setujui &amp; Tambah Saldo</strong>.</p>
+      <p class="muted">Pastikan dana sudah masuk ke <strong>BCA 7410945791</strong> atau <strong>DANA 081391707904</strong> (A.N DENY ALVIANTO) sebelum menekan <strong>Setujui &amp; Tambah Saldo</strong>.</p>
       <input class="adminFilter" id="depositSearch" placeholder="Cari nama, status, metode, atau referensi deposit...">
       <div class="adminSubActions"><button class="btn" type="button" id="reloadAdminDeposits">Muat ulang deposit</button></div>
       <div id="adminDepositList" class="dataList"><p class="emptyState">Tekan muat ulang untuk melihat deposit.</p></div>
@@ -299,7 +300,11 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 const SUPABASE_URL="https://dlshoadpiaivlnuuxrsk.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_yTrRQ6L47CdhV-ZA-pff5g_Zi0c1YK1";
 const ADMIN_WHATSAPP_NUMBER="6289671206291";
-const QRIS_IMAGE_PATH="/qris.png";
+
+const PAYMENT_METHODS={
+  "BCA Transfer":{label:"Bank BCA",number:"7410945791",holder:"A.N DENY ALVIANTO"},
+  "DANA":{label:"E-Wallet DANA",number:"081391707904",holder:"A.N DENY ALVIANTO"}
+};
 
 const money=v=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -312,7 +317,7 @@ let customerServicesCache=[],adminServicesCache=[],adminDepositRows=[],adminOrde
 let dashSelectedPlatform="ALL",selectedOrderService=null;
 window.__sosServices={};
 
-function setAuthMessage(text, isError=false){
+function setAuthMessage(text,isError=false){
   const el=document.getElementById("message");
   if(!el)return;
   el.textContent=text;
@@ -333,16 +338,20 @@ function setMode(m){
   document.getElementById("authDesc").textContent=(m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA.");
 }
 
-function copyText(val,label){
-  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(val).then(()=>alert(label+": "+val)).catch(()=>alert(label+": "+val));
-  else alert(label+": "+val);
+function renderSelectedPaymentMethod(){
+  const provider=document.getElementById("depositProvider")?.value||"";
+  const box=document.getElementById("selectedPaymentBox");
+  const info=PAYMENT_METHODS[provider];
+  if(!box||!info){if(box)box.style.display="none";return;}
+  box.style.display="flex";
+  document.getElementById("selectedPaymentTitle").textContent=info.label;
+  document.getElementById("selectedPaymentNumber").textContent=info.number;
+  document.getElementById("selectedPaymentHolder").textContent=info.holder;
 }
 
-function syncPaymentSelection(provider){
-  const select=document.getElementById("depositProvider");
-  if(select && provider) select.value=provider;
-  const activeVal=select?.value||"QRIS";
-  document.querySelectorAll("[data-pay-card]").forEach(card=>card.classList.toggle("active",card.dataset.payCard===activeVal));
+function copyText(val,label){
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(val).then(()=>alert(label+": "+val)).catch(()=>alert(label+": "+val));
+  else alert(label+": "+val);
 }
 
 function showSession(session){
@@ -502,7 +511,6 @@ async function loadDashboard(){
   setList("ledgerList",l.error?empty("Riwayat saldo gagal dimuat."):(lRows.length?lRows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo.")));
 }
 
-// Admin helpers
 function showAdminPanel(show){
   if(!isCurrentAdmin)return;
   document.getElementById("adminPanel").classList.toggle("visible",!!show);
@@ -550,14 +558,29 @@ async function loadAdminDeposits(){
   if(d.error){setList("adminDepositList",empty(d.error.message));return;}
   const names=new Map((p.data||[]).map(x=>[x.id,x.display_name]));
   adminDepositRows=(d.data||[]).map(x=>({...x,customer:names.get(x.user_id)||"Pelanggan"}));
-  renderAdminDeposits(adminDepositRows);
+  const q=(document.getElementById("depositSearch")?.value||"").trim().toLowerCase();
+  renderAdminDeposits(adminDepositRows.filter(x=>[x.customer,x.status,x.payment_provider,x.provider_reference,x.amount_idr].join(" ").toLowerCase().includes(q)));
+}
+function renderAdminOrders(rows){
+  const box=document.getElementById("adminOrderList");
+  if(!rows.length){box.innerHTML=empty("Belum ada pesanan.");return;}
+  box.innerHTML=rows.map(x=>'<div class="adminService"><div><strong>'+esc(x.service)+' · '+money(x.total_price_idr)+'</strong><small>'+esc(x.customer)+' · '+esc(x.target_url)+' · '+esc(x.quantity)+' unit · '+esc(x.status)+'</small></div></div>').join("");
 }
 async function loadAdminOrders(){
   const [o,p,s]=await Promise.all([client.from("orders").select("id,user_id,service_id,target_url,quantity,total_price_idr,status,created_at").order("created_at",{ascending:false}).limit(200),client.from("profiles").select("id,display_name"),client.from("services").select("id,name")]);
   if(o.error){setList("adminOrderList",empty(o.error.message));return;}
   const names=new Map((p.data||[]).map(x=>[x.id,x.display_name])),svcs=new Map((s.data||[]).map(x=>[x.id,x.name]));
   adminOrderRows=(o.data||[]).map(x=>({...x,customer:names.get(x.user_id)||"Pelanggan",service:svcs.get(x.service_id)||"Layanan"}));
-  setList("adminOrderList",adminOrderRows.length?adminOrderRows.map(x=>'<div class="adminService"><div><strong>'+esc(x.service)+' · '+money(x.total_price_idr)+'</strong><small>'+esc(x.customer)+' · '+esc(x.target_url)+' · '+esc(x.status)+'</small></div></div>').join(""):empty("Belum ada pesanan."));
+  const q=(document.getElementById("orderSearch")?.value||"").trim().toLowerCase();
+  renderAdminOrders(adminOrderRows.filter(x=>[x.customer,x.service,x.status,x.target_url,x.quantity,x.total_price_idr].join(" ").toLowerCase().includes(q)));
+}
+function resetServiceForm(){
+  document.getElementById("serviceForm").reset();
+  document.getElementById("serviceId").value="";
+  document.getElementById("serviceActive").checked=true;
+  document.getElementById("serviceFormTitle").textContent="Tambah layanan baru";
+  document.getElementById("saveService").textContent="Simpan layanan";
+  document.getElementById("adminMessage").textContent="";
 }
 async function loadAdminServices(){
   const res=await fetchAllServicesRows(false);
@@ -565,30 +588,47 @@ async function loadAdminServices(){
   adminServicesCache=res.data||[];
   populateCategorySelect(document.getElementById("adminCategoryFilter"),adminServicesCache);
   const {groups}=groupAndSortServices(adminServicesCache,"ALL",document.getElementById("adminCategoryFilter").value,document.getElementById("adminServiceSearch").value);
-  setList("adminServiceList",groups.map(([cat,items])=>'<div class="categoryGroup"><div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div><div style="padding:0 14px">'+items.map(s=>'<div class="adminService"><div><strong>'+esc(s.name)+'</strong><small>'+money(s.price_idr)+' · '+(s.is_active?"Aktif":"Nonaktif")+'</small></div><div class="adminServiceActions"><button class="btn" type="button" data-toggle-s="'+esc(s.id)+'" data-a="'+s.is_active+'">'+(s.is_active?"Nonaktifkan":"Aktifkan")+'</button></div></div>').join("")+'</div></div>').join(""));
+  setList("adminServiceList",groups.map(([cat,items])=>
+    '<div class="categoryGroup"><div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div><div style="padding:0 14px">'+
+    items.map(s=>'<div class="adminService"><div><strong>'+esc(s.name)+'</strong><small>'+money(s.price_idr)+' · '+(s.is_active?"Aktif":"Nonaktif")+'</small></div><div class="adminServiceActions"><button class="btn" type="button" data-edit-s="'+esc(s.id)+'">Edit</button><button class="btn" type="button" data-toggle-s="'+esc(s.id)+'" data-a="'+s.is_active+'">'+(s.is_active?"Nonaktifkan":"Aktifkan")+'</button><button class="btn" type="button" data-del-s="'+esc(s.id)+'">Hapus</button></div></div>').join("")+
+    '</div></div>'
+  ).join(""));
+
+  document.querySelectorAll("[data-edit-s]").forEach(b=>b.addEventListener("click",()=>{
+    const s=adminServicesCache.find(x=>String(x.id)===String(b.dataset.editS));
+    if(!s)return;
+    document.getElementById("serviceId").value=s.id;
+    document.getElementById("serviceName").value=s.name;
+    document.getElementById("serviceDescription").value=s.description||"";
+    document.getElementById("servicePrice").value=s.price_idr;
+    document.getElementById("serviceActive").checked=!!s.is_active;
+    document.getElementById("serviceFormTitle").textContent="Edit layanan";
+    document.getElementById("saveService").textContent="Simpan perubahan";
+    document.getElementById("serviceForm").scrollIntoView({behavior:"smooth",block:"start"});
+  }));
   document.querySelectorAll("[data-toggle-s]").forEach(b=>b.addEventListener("click",async()=>{
     await client.from("services").update({is_active:b.dataset.a!=="true"}).eq("id",b.dataset.toggleS);
     await loadAdminServices();await loadDashboard();
   }));
+  document.querySelectorAll("[data-del-s]").forEach(b=>b.addEventListener("click",async()=>{
+    if(!confirm("Hapus layanan ini?"))return;
+    await client.from("services").delete().eq("id",b.dataset.delS);
+    await loadAdminServices();await loadDashboard();
+  }));
 }
 
-// Init aman
 document.addEventListener("DOMContentLoaded",()=>{
   setMode("login");
+  renderSelectedPaymentMethod();
+
   const waUrl=buildWaUrl("Halo Admin SOSMEDIA, saya butuh bantuan terkait akun / deposit / pesanan.");
   ["waSupportHeroBtn","waSupportDashBtn","waSupportDepositBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waUrl;});
 
-  const qImg=document.getElementById("qrisImage");
-  if(qImg){
-    qImg.addEventListener("error",()=>{qImg.style.display="none";document.getElementById("qrisFallback").style.display="block";});
-    qImg.src=QRIS_IMAGE_PATH;
-  }
-
-  document.getElementById("copyBcaBtn")?.addEventListener("click",e=>{e.stopPropagation();copyText("7410945791","No. rekening BCA disalin");});
-  document.getElementById("copyDanaBtn")?.addEventListener("click",e=>{e.stopPropagation();copyText("081391707904","Nomor DANA disalin");});
-  document.querySelectorAll("[data-pay-card]").forEach(c=>c.addEventListener("click",()=>syncPaymentSelection(c.dataset.payCard)));
-  document.getElementById("depositProvider")?.addEventListener("change",e=>syncPaymentSelection(e.target.value));
-  syncPaymentSelection("QRIS");
+  document.getElementById("depositProvider")?.addEventListener("change",renderSelectedPaymentMethod);
+  document.getElementById("copySelectedPayBtn")?.addEventListener("click",()=>{
+    const info=PAYMENT_METHODS[document.getElementById("depositProvider")?.value||""];
+    if(info)copyText(info.number,info.label+" ("+info.holder+")");
+  });
 
   document.getElementById("loginTab")?.addEventListener("click",()=>setMode("login"));
   document.getElementById("signupTab")?.addEventListener("click",()=>setMode("signup"));
@@ -646,15 +686,19 @@ document.addEventListener("DOMContentLoaded",()=>{
     const amount=Number(document.getElementById("depositAmount").value);
     const provider=document.getElementById("depositProvider").value;
     const ref=document.getElementById("depositRef").value.trim();
+    const info=PAYMENT_METHODS[provider];
+    if(!info){msgEl.textContent="Pilih metode pembayaran (BCA Transfer atau DANA) terlebih dahulu.";return;}
     if(!Number.isFinite(amount)||amount<5000){msgEl.textContent="Minimal deposit Rp 5.000.";return;}
+    if(!confirm("Pastikan kamu sudah transfer "+money(amount)+" ke "+info.label+" ("+info.number+" "+info.holder+") sebelum lanjut. Kirim notifikasi ke Admin?"))return;
+
     btn.disabled=true;msgEl.textContent="Menyimpan deposit...";
     try{
       const {data,error}=await client.from("deposits").insert({user_id:currentUser.id,amount_idr:Math.round(amount),payment_provider:provider,provider_reference:ref,status:"pending"}).select("id,amount_idr,payment_provider,provider_reference").single();
       if(error)throw error;
-      const waText=["Halo Admin SOSMEDIA, ada pengajuan deposit manual:","ID Deposit: "+data.id,"Email: "+(currentUser.email||"-"),"Nominal: "+money(data.amount_idr),"Metode: "+data.payment_provider,"Referensi: "+data.provider_reference].join("\n");
+      const waText=["Halo Admin SOSMEDIA, ada pengajuan deposit manual:","ID Deposit: "+data.id,"Email: "+(currentUser.email||"-"),"Nominal: "+money(data.amount_idr),"Metode: "+data.payment_provider+" ("+info.number+")","Referensi: "+data.provider_reference].join("\n");
       msgEl.innerHTML='Deposit tercatat (<strong>pending</strong>). <a class="btn wa" style="padding:5px 10px;font-size:11px;margin-left:6px" href="'+esc(buildWaUrl(waText))+'" target="_blank" rel="noopener">Buka WhatsApp Admin</a>';
       window.open(buildWaUrl(waText),"_blank","noopener");
-      document.getElementById("depositForm").reset();syncPaymentSelection("QRIS");await loadDashboard();
+      document.getElementById("depositForm").reset();renderSelectedPaymentMethod();await loadDashboard();
     }catch(err){msgEl.textContent="Gagal menyimpan deposit: "+err.message;}finally{btn.disabled=false;}
   });
 
@@ -690,16 +734,18 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("reloadAdminServices")?.addEventListener("click",loadAdminServices);
   document.getElementById("showDeposits")?.addEventListener("click",()=>{document.getElementById("adminDepositsSection").classList.add("active");document.getElementById("adminOrdersSection").classList.remove("active");document.getElementById("showDeposits").classList.add("active");document.getElementById("showOrders").classList.remove("active");loadAdminDeposits();});
   document.getElementById("showOrders")?.addEventListener("click",()=>{document.getElementById("adminOrdersSection").classList.add("active");document.getElementById("adminDepositsSection").classList.remove("active");document.getElementById("showOrders").classList.add("active");document.getElementById("showDeposits").classList.remove("active");loadAdminOrders();});
-  document.getElementById("depositSearch")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();renderAdminDeposits(adminDepositRows.filter(x=>[x.customer,x.status,x.payment_provider,x.provider_reference].join(" ").toLowerCase().includes(q)));});
+  document.getElementById("depositSearch")?.addEventListener("input",()=>loadAdminDeposits());
+  document.getElementById("orderSearch")?.addEventListener("input",()=>loadAdminOrders());
   document.getElementById("adminServiceSearch")?.addEventListener("input",loadAdminServices);
   document.getElementById("adminCategoryFilter")?.addEventListener("change",loadAdminServices);
-  document.getElementById("resetServiceForm")?.addEventListener("click",()=>{document.getElementById("serviceForm").reset();document.getElementById("serviceId").value="";});
+  document.getElementById("resetServiceForm")?.addEventListener("click",resetServiceForm);
   document.getElementById("serviceForm")?.addEventListener("submit",async e=>{
     e.preventDefault();
+    const id=document.getElementById("serviceId").value;
     const payload={name:document.getElementById("serviceName").value.trim(),description:document.getElementById("serviceDescription").value.trim()||null,price_idr:Number(document.getElementById("servicePrice").value),is_active:document.getElementById("serviceActive").checked};
-    const {error}=await client.from("services").insert(payload);
-    document.getElementById("adminMessage").textContent=error?error.message:"Layanan disimpan.";
-    if(!error){document.getElementById("serviceForm").reset();await loadAdminServices();await loadDashboard();}
+    const res=id?await client.from("services").update(payload).eq("id",id):await client.from("services").insert(payload);
+    document.getElementById("adminMessage").textContent=res.error?res.error.message:(id?"Layanan diperbarui.":"Layanan disimpan.");
+    if(!res.error){resetServiceForm();await loadAdminServices();await loadDashboard();}
   });
   document.getElementById("syncPrm4uCatalog")?.addEventListener("click",async()=>{
     const msg=document.getElementById("syncPrm4uMessage");msg.textContent="Menyinkronkan...";
