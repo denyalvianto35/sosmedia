@@ -28,48 +28,35 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:
 .card h3{margin:15px 0 6px;font-size:17px}.card p{color:var(--muted);font-size:12px;line-height:1.6;min-height:38px}.cardBottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}.price{font-size:11px;color:#9fb2c8}.card button{font-size:11px;padding:9px 12px}
 .notice{border:1px solid #28577f;background:#102b43;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7;margin:0 0 48px}
 .auth{border-top:1px solid #1b2a3e;padding:38px 0 45px}.authInner{max-width:470px;margin:auto;border:1px solid #2a405d;background:linear-gradient(145deg,#14243a,#0b1421);border-radius:18px;padding:24px}
-.auth h2{margin:0 0 6px}.muted{color:var(--muted);font-size:12px;margin:0 0 17px}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#091321;border:1px solid var(--line);border-radius:9px;margin-bottom:15px}.tabs button{background:transparent;color:var(--muted);border:0;padding:9px;border-radius:7px}.tabs .on{background:#17365a;color:white}
+.auth h2{margin:0 0 6px}.muted{color:var(--muted);font-size:12px;margin:0 0 17px}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#091321;border:1px solid var(--line);border-radius:9px;margin-bottom:15px}.tabs button{background:transparent;color:var(--muted);border:0;padding:9px;border-radius:7px;cursor:pointer}.tabs .on{background:#17365a;color:white}
 label{display:block;color:#b9c9dc;font-size:11px;margin:12px 0}input.field{width:100%;display:block;margin-top:6px;padding:12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}
-.submit{width:100%;margin-top:8px}.msg{font-size:11px;color:#c5e4ff;line-height:1.5;margin-top:12px}
+.submit{width:100%;margin-top:8px}.msg{font-size:12px;color:#c5e4ff;line-height:1.5;margin-top:12px;min-height:18px}
 footer{border-top:1px solid #1b2a3e;padding:18px 0;color:#71849c;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:760px){.wrap{padding:0 15px}.nav{gap:10px;font-size:11px}.hero{grid-template-columns:1fr;padding:38px 0 25px;gap:18px}.heroBox{padding:18px}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.sectionHead{align-items:start;flex-direction:column}.search{width:100%}.card p{min-height:0}h1{font-size:40px}}
 
-/* Dashboard pelanggan */
 .dashboard{display:none;padding:34px 0 48px}
 body.loggedIn .dashboard{display:block}
 body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 .dashHead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
-.dashHead h2{margin:0 0 6px;font-size:26px}
-.dashHead p{margin:0;color:var(--muted);font-size:13px}
+.dashHead h2{margin:0 0 6px;font-size:26px}.dashHead p{margin:0;color:var(--muted);font-size:13px}
 .dashGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .dashCard{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:15px;padding:18px;min-height:135px}
-.dashCard small{color:var(--muted);font-size:11px}
-.dashCard h3{margin:10px 0 7px;font-size:18px}
-.dashCard p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.dashCard small{color:var(--muted);font-size:11px}.dashCard h3{margin:10px 0 7px;font-size:18px}.dashCard p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .dashNotice{margin-top:18px;border:1px solid #28577f;background:#102b43;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7}
 @media(max-width:760px){.dashGrid{grid-template-columns:1fr}.dashHead{align-items:flex-start;flex-direction:column}}
 
-/* SOSMEDIA Dashboard V2 & Deposit WA */
-.dashActions{display:flex;gap:8px;flex-wrap:wrap}
-.dashCard .amount{font-size:25px;color:var(--cyan);font-weight:900}
-.dashSection{margin-top:22px;border:1px solid var(--line);background:#0c1421;border-radius:14px;padding:18px}
-.dashSection h3{margin:0 0 12px;font-size:17px}
-.dataList{display:grid;gap:9px}
-.dataRow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #1b2a3e;font-size:12px}
-.dataRow:last-child{border-bottom:0}
-.dataRow strong{display:block;color:var(--text);font-size:12px}
-.dataRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
-.dataValue{color:var(--cyan);font-weight:800;text-align:right;white-space:nowrap}
-.emptyState,.loadState{color:var(--muted);font-size:12px;line-height:1.7}
+.dashActions{display:flex;gap:8px;flex-wrap:wrap}.dashCard .amount{font-size:25px;color:var(--cyan);font-weight:900}
+.dashSection{margin-top:22px;border:1px solid var(--line);background:#0c1421;border-radius:14px;padding:18px}.dashSection h3{margin:0 0 12px;font-size:17px}
+.dataList{display:grid;gap:9px}.dataRow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #1b2a3e;font-size:12px}
+.dataRow:last-child{border-bottom:0}.dataRow strong{display:block;color:var(--text);font-size:12px}.dataRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
+.dataValue{color:var(--cyan);font-weight:800;text-align:right;white-space:nowrap}.emptyState,.loadState{color:var(--muted);font-size:12px;line-height:1.7}
 .statusTag{display:inline-block;border:1px solid #315277;border-radius:20px;padding:4px 8px;color:#b9dcff;font-size:10px}
 
-/* Metode pembayaran manual - selalu tampil */
 .paymentGuide{border:1px solid #2a4c72;background:linear-gradient(145deg,#102238,#0a1524);border-radius:12px;padding:14px;margin-bottom:14px}
 .paymentMethods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .payCard{border:1px solid #263d5a;background:#091321;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:5px;cursor:pointer}
 .payCard.active{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(82,213,255,.35)}
-.payCard small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
-.payCard strong{font-size:13px;color:var(--text)}
+.payCard small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.payCard strong{font-size:13px;color:var(--text)}
 .payCard .num{font-size:13px;color:var(--cyan);font-weight:800;word-break:break-all}
 .qrisPanel{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px solid #1e344e;padding-top:12px}
 .qrisImg{width:215px;max-width:100%;border-radius:10px;border:1px solid #315277;background:#fff;padding:6px}
@@ -84,66 +71,41 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 
 .orderBox{margin-top:14px;border:1px solid #2b4c70;background:#0b1728;border-radius:12px;padding:14px;display:grid;gap:10px}
 .orderGrid{display:grid;grid-template-columns:1.4fr .8fr auto;gap:10px;align-items:end}
-.orderBox label{margin:0;font-size:11px;color:#b9c9dc}
-.orderBox input{width:100%;margin-top:5px;padding:10px 12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}
+.orderBox label{margin:0;font-size:11px;color:#b9c9dc}.orderBox input{width:100%;margin-top:5px;padding:10px 12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}
 .orderSummary{font-size:12px;color:var(--cyan)}
 @media(max-width:760px){.orderGrid{grid-template-columns:1fr}}
 
-.catalogToolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-.platformBar{display:flex;gap:8px;flex-wrap:wrap}
-.filterRow{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
-.filterInput,.filterSelect{width:100%;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;font-size:12px}
+.catalogToolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.platformBar{display:flex;gap:8px;flex-wrap:wrap}
+.filterRow{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}.filterInput,.filterSelect{width:100%;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;font-size:12px}
 .catalogMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:12px}
 .categoryGroup{border:1px solid #1e3048;background:#09111d;border-radius:12px;margin-bottom:14px;overflow:hidden}
 .categoryHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:#112036;border-bottom:1px solid #1e3048}
-.categoryHeader b{font-size:13px;color:#eaf5ff}
-.categoryCount{font-size:11px;color:var(--cyan);background:#0b1728;border:1px solid #294569;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.categoryHeader b{font-size:13px;color:#eaf5ff}.categoryCount{font-size:11px;color:var(--cyan);background:#0b1728;border:1px solid #294569;padding:3px 9px;border-radius:20px;white-space:nowrap}
 .serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
 .serviceItem{border:1px solid var(--line);background:#0c1421;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.serviceItem strong{font-size:13px;line-height:1.4}
-.serviceItem p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 0}
-.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
-.serviceFootRight{display:flex;align-items:center;gap:8px}
-.serviceId{font-size:10px;color:#7f95b0}
-.serviceItem .dataValue{text-align:right;font-size:12px}
+.serviceItem strong{font-size:13px;line-height:1.4}.serviceItem p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 0}
+.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.serviceFootRight{display:flex;align-items:center;gap:8px}
+.serviceId{font-size:10px;color:#7f95b0}.serviceItem .dataValue{text-align:right;font-size:12px}
 @media(max-width:760px){.serviceGrid,.filterRow{grid-template-columns:1fr}.dataRow{gap:8px}}
 
-/* SOSMEDIA Admin Panel */
-.adminPanel{display:none;padding:8px 0 48px}
-.adminPanel.visible{display:block}
-.adminPanel .adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0}
-.adminPanel h2{margin:0 0 6px}
-.adminPanel .adminForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.adminPanel .adminForm label{margin:0}
-.adminPanel .adminForm .wide{grid-column:1/-1}
-.adminPanel input,.adminPanel textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}
-.adminPanel textarea{min-height:76px;resize:vertical}
-.adminPanel .adminActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.adminPanel .adminService{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #1b2a3e}
-.adminPanel .adminService:last-child{border-bottom:0}
-.adminPanel .adminService small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
-.adminPanel .adminServiceActions{display:flex;gap:7px;flex-wrap:wrap}
-.adminPanel .adminStatus{font-size:11px;color:var(--cyan)}
+.adminPanel{display:none;padding:8px 0 48px}.adminPanel.visible{display:block}.adminPanel .adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0}
+.adminPanel h2{margin:0 0 6px}.adminPanel .adminForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adminPanel .adminForm label{margin:0}.adminPanel .adminForm .wide{grid-column:1/-1}
+.adminPanel input,.adminPanel textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}.adminPanel textarea{min-height:76px;resize:vertical}
+.adminPanel .adminActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.adminPanel .adminService{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #1b2a3e}
+.adminPanel .adminService:last-child{border-bottom:0}.adminPanel .adminService small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+.adminPanel .adminServiceActions{display:flex;gap:7px;flex-wrap:wrap}.adminPanel .adminStatus{font-size:11px;color:var(--cyan)}
 @media(max-width:760px){.adminPanel .adminForm{grid-template-columns:1fr}.adminPanel .adminForm .wide{grid-column:auto}.adminPanel .adminService{align-items:flex-start;flex-direction:column}}
 
 .adminStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 .adminStat{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:13px;padding:15px}
-.adminStat small{display:block;color:var(--muted);font-size:10px}
-.adminStat strong{display:block;color:var(--cyan);font-size:22px;margin-top:8px}
-.adminTableWrap{overflow-x:auto}
-.adminTable{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
-.adminTable th,.adminTable td{padding:11px 9px;text-align:left;border-bottom:1px solid #1b2a3e;vertical-align:top}
-.adminTable th{color:#9fb2c8;font-weight:700}
-.adminTable td{color:var(--text)}
+.adminStat small{display:block;color:var(--muted);font-size:10px}.adminStat strong{display:block;color:var(--cyan);font-size:22px;margin-top:8px}
+.adminTableWrap{overflow-x:auto}.adminTable{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
+.adminTable th,.adminTable td{padding:11px 9px;text-align:left;border-bottom:1px solid #1b2a3e;vertical-align:top}.adminTable th{color:#9fb2c8;font-weight:700}
 .adminSubActions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 @media(max-width:760px){.adminStats{grid-template-columns:1fr 1fr}}
-
-.adminMenu{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.adminMenu button.active{background:linear-gradient(100deg,#328cff,#2868db);border:0}
+.adminMenu{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.adminMenu button.active{background:linear-gradient(100deg,#328cff,#2868db);border:0}
 .adminFilter{width:100%;max-width:340px;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;margin:4px 0 14px}
-.adminTxnMeta{color:var(--muted);font-size:11px;line-height:1.6}
-.adminSection{display:none}
-.adminSection.active{display:block}
+.adminTxnMeta{color:var(--muted);font-size:11px;line-height:1.6}.adminSection{display:none}.adminSection.active{display:block}
 </style>
 </head>
 <body>
@@ -152,8 +114,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 
 <section class="dashboard" id="dashboard">
   <div class="dashHead">
-    <div><div class="kicker"><i></i> AREA PELANGGAN</div><h2>Dashboard SOSMEDIA</h2>
-    <p>Selamat datang, <strong id="dashName">Pelanggan</strong>.</p></div>
+    <div><div class="kicker"><i></i> AREA PELANGGAN</div><h2>Dashboard SOSMEDIA</h2><p>Selamat datang, <strong id="dashName">Pelanggan</strong>.</p></div>
     <div class="dashActions">
       <a class="btn wa" id="waSupportDashBtn" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
       <button class="btn" type="button" id="adminToggle" hidden>Admin Panel</button>
@@ -171,51 +132,26 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
   <div class="dashSection">
     <h3>Input deposit manual &amp; notifikasi WhatsApp Admin</h3>
     <p class="muted">Semua metode pembayaran aktif ditampilkan di bawah. Transfer sesuai nominal, lalu klik <strong>Simpan &amp; Kirim WA Admin</strong> agar saldo diverifikasi manual oleh Admin.</p>
-
     <div class="paymentGuide">
       <div class="paymentMethods">
-        <div class="payCard active" data-pay-card="QRIS">
-          <small>Metode 1</small>
-          <strong>QRIS (DESI BRIDAL)</strong>
-          <div class="num">NMID: ID1023291323294</div>
-        </div>
-        <div class="payCard" data-pay-card="BCA Transfer">
-          <small>Metode 2 · A.N DENY ALVIANTO</small>
-          <strong>Bank BCA</strong>
-          <div class="num">7410945791</div>
-          <button class="btn sm" type="button" onclick="event.stopPropagation();copyText('7410945791','No. rekening BCA disalin')">Salin Rekening</button>
-        </div>
-        <div class="payCard" data-pay-card="DANA">
-          <small>Metode 3 · A.N DENY ALVIANTO</small>
-          <strong>E-Wallet DANA</strong>
-          <div class="num">081391707904</div>
-          <button class="btn sm" type="button" onclick="event.stopPropagation();copyText('081391707904','Nomor DANA disalin')">Salin Nomor DANA</button>
-        </div>
+        <div class="payCard active" data-pay-card="QRIS"><small>Metode 1</small><strong>QRIS (DESI BRIDAL)</strong><div class="num">NMID: ID1023291323294</div></div>
+        <div class="payCard" data-pay-card="BCA Transfer"><small>Metode 2 · A.N DENY ALVIANTO</small><strong>Bank BCA</strong><div class="num">7410945791</div><button class="btn sm" type="button" id="copyBcaBtn">Salin Rekening</button></div>
+        <div class="payCard" data-pay-card="DANA"><small>Metode 3 · A.N DENY ALVIANTO</small><strong>E-Wallet DANA</strong><div class="num">081391707904</div><button class="btn sm" type="button" id="copyDanaBtn">Salin Nomor DANA</button></div>
       </div>
       <div class="qrisPanel" id="qrisPanel">
-        <img id="qrisImage" class="qrisImg" src="/qris.png" alt="QRIS DESI BRIDAL" onerror="this.style.display='none';document.getElementById('qrisFallback').style.display='block';">
+        <img id="qrisImage" class="qrisImg" src="/qris.png" alt="QRIS DESI BRIDAL">
         <div class="qrisMeta">
           <strong>QRIS Standar Pembayaran Nasional</strong><br>
           Merchant: <b>DESI BRIDAL</b> · NMID: <code>ID1023291323294</code> · A01<br>
-          BCA: <b>7410945791</b> (A.N DENY ALVIANTO) · DANA: <b>081391707904</b> (A.N DENY ALVIANTO)<br>
-          <span style="color:var(--muted)">Setelah bayar, isi nama pengirim atau nomor referensi unik pada form di bawah.</span>
-          <div id="qrisFallback" style="display:none;color:#ffd09b;margin-top:6px">
-            Gambar <code>/qris.png</code> belum terbaca di domain ini. Pastikan file <code>qris.png</code> ada di root repository lalu redeploy Vercel.
-          </div>
+          BCA: <b>7410945791</b> (A.N DENY ALVIANTO) · DANA: <b>081391707904</b> (A.N DENY ALVIANTO)
+          <div id="qrisFallback" style="display:none;color:#ffd09b;margin-top:6px">Gambar <code>/qris.png</code> belum terbaca di domain ini. Pastikan file <code>qris.png</code> ada di root repository lalu redeploy Vercel.</div>
         </div>
       </div>
     </div>
-
     <form id="depositForm">
       <div class="depositFormGrid">
         <label>Nominal (Rp)<input id="depositAmount" type="number" min="5000" step="100" required placeholder="Contoh: 50000"></label>
-        <label>Metode Pembayaran
-          <select id="depositProvider">
-            <option value="QRIS">QRIS</option>
-            <option value="BCA Transfer">BCA Transfer</option>
-            <option value="DANA">DANA</option>
-          </select>
-        </label>
+        <label>Metode Pembayaran<select id="depositProvider"><option value="QRIS">QRIS</option><option value="BCA Transfer">BCA Transfer</option><option value="DANA">DANA</option></select></label>
         <label>Nama Pengirim / No. Referensi<input id="depositRef" maxlength="120" required placeholder="Contoh: A/N Budi / INV-01"></label>
       </div>
       <div class="depositActions">
@@ -236,13 +172,10 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
         <button class="btn" type="button" data-platform="TIKTOK">TikTok</button>
       </div>
       <div class="filterRow">
-        <input class="filterInput" id="dashServiceSearch" type="search" placeholder="Cari layanan, kategori, ID, atau kata kunci (followers, likes, views)...">
-        <select class="filterSelect" id="dashCategoryFilter">
-          <option value="ALL">Semua Kategori</option>
-        </select>
+        <input class="filterInput" id="dashServiceSearch" type="search" placeholder="Cari layanan, kategori, ID, atau kata kunci...">
+        <select class="filterSelect" id="dashCategoryFilter"><option value="ALL">Semua Kategori</option></select>
       </div>
     </div>
-
     <div class="orderBox" id="orderBox">
       <div><strong>Form Pemesanan Cepat</strong> · <span id="selectedServiceLabel" class="muted">Pilih salah satu layanan di bawah</span></div>
       <div class="orderGrid">
@@ -253,14 +186,9 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
       <div class="orderSummary" id="orderEstimate">Estimasi total: Rp 0</div>
       <div class="msg" id="orderMessage" aria-live="polite"></div>
     </div>
-
-    <div class="catalogMeta" style="margin-top:12px">
-      <span id="dashCatalogCount">Memuat katalog...</span>
-      <button class="btn" type="button" id="dashResetFilter" style="padding:6px 11px;font-size:11px">Reset filter</button>
-    </div>
+    <div class="catalogMeta" style="margin-top:12px"><span id="dashCatalogCount">Memuat katalog...</span><button class="btn" type="button" id="dashResetFilter" style="padding:6px 11px;font-size:11px">Reset filter</button></div>
     <div id="serviceList"><p class="loadState">Memuat...</p></div>
   </div>
-
   <div class="dashSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashSection"><h3>Riwayat pesanan</h3><div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
@@ -268,11 +196,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 </section>
 
 <section class="adminPanel" id="adminPanel">
-  <div class="adminTop">
-    <div><div class="kicker"><i></i> AREA ADMIN</div><h2>Manajemen Layanan &amp; Verifikasi</h2><p class="muted">Atur katalog, harga jual, dan verifikasi deposit manual SOSMEDIA.</p></div>
-    <button class="btn" type="button" id="backToCustomer">Kembali ke Dashboard</button>
-  </div>
-
+  <div class="adminTop"><div><div class="kicker"><i></i> AREA ADMIN</div><h2>Manajemen Layanan &amp; Verifikasi</h2><p class="muted">Atur katalog, harga jual, dan verifikasi deposit manual SOSMEDIA.</p></div><button class="btn" type="button" id="backToCustomer">Kembali ke Dashboard</button></div>
   <div class="dashSection">
     <h3>Ringkasan operasional</h3>
     <div class="adminStats">
@@ -283,23 +207,13 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
       <div class="adminStat"><small>NILAI PESANAN TERCATAT</small><strong id="adminOrderValue">—</strong></div>
       <div class="adminStat"><small>LAYANAN AKTIF</small><strong id="adminActiveServices">—</strong></div>
     </div>
-    <div class="adminSubActions">
-      <button class="btn" type="button" id="refreshAdminOverview">Perbarui statistik</button>
-      <button class="btn" type="button" id="loadAdminCustomers">Muat daftar pelanggan</button>
-    </div>
+    <div class="adminSubActions"><button class="btn" type="button" id="refreshAdminOverview">Perbarui statistik</button><button class="btn" type="button" id="loadAdminCustomers">Muat daftar pelanggan</button></div>
     <p class="adminStatus" id="adminOverviewMessage">Statistik dibaca langsung dari database.</p>
   </div>
-  <div class="dashSection">
-    <h3>Daftar pelanggan</h3>
-    <div id="adminCustomerList" class="dataList"><p class="emptyState">Tekan “Muat daftar pelanggan” untuk melihat data.</p></div>
-  </div>
-
+  <div class="dashSection"><h3>Daftar pelanggan</h3><div id="adminCustomerList" class="dataList"><p class="emptyState">Tekan “Muat daftar pelanggan” untuk melihat data.</p></div></div>
   <div class="dashSection">
     <h3>Pengelolaan transaksi &amp; verifikasi deposit manual</h3>
-    <div class="adminMenu">
-      <button class="btn active" type="button" id="showDeposits">Manajemen Deposit</button>
-      <button class="btn" type="button" id="showOrders">Manajemen Pesanan</button>
-    </div>
+    <div class="adminMenu"><button class="btn active" type="button" id="showDeposits">Manajemen Deposit</button><button class="btn" type="button" id="showOrders">Manajemen Pesanan</button></div>
     <section class="adminSection active" id="adminDepositsSection">
       <p class="muted">Pastikan dana sudah masuk ke <strong>QRIS DESI BRIDAL</strong>, <strong>BCA 7410945791</strong>, atau <strong>DANA 081391707904</strong> sebelum menekan <strong>Setujui &amp; Tambah Saldo</strong>.</p>
       <input class="adminFilter" id="depositSearch" placeholder="Cari nama, status, metode, atau referensi deposit...">
@@ -313,7 +227,6 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
       <div id="adminOrderList" class="dataList"><p class="emptyState">Tekan muat ulang untuk melihat pesanan.</p></div>
     </section>
   </div>
-
   <div class="dashSection">
     <h3 id="serviceFormTitle">Tambah layanan baru</h3>
     <form id="serviceForm">
@@ -325,37 +238,23 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
         <label class="wide"><span><input id="serviceActive" type="checkbox" checked style="width:auto;margin-right:8px">Tampilkan di katalog pelanggan</span></label>
       </div>
       <div class="adminActions"><button class="btn primary" type="submit" id="saveService">Simpan layanan</button><button class="btn" type="button" id="resetServiceForm">Kosongkan formulir</button><button class="btn" type="button" id="reloadAdminServices">Muat ulang daftar</button></div>
-      <p class="adminStatus" id="adminMessage" aria-live="polite"></p><p class="muted">Mode Katalog: centang opsi tampil agar layanan terlihat oleh pelanggan.</p>
+      <p class="adminStatus" id="adminMessage" aria-live="polite"></p>
     </form>
   </div>
-
   <div class="dashSection">
     <h3>Semua layanan</h3>
-    <div class="adminSubActions">
-      <button class="btn primary" type="button" id="syncPrm4uCatalog">Sinkronisasi Katalog PRM4U</button>
-    </div>
+    <div class="adminSubActions"><button class="btn primary" type="button" id="syncPrm4uCatalog">Sinkronisasi Katalog PRM4U</button></div>
     <p class="adminStatus" id="syncPrm4uMessage">Katalog belum disinkronkan.</p>
-    <div class="filterRow" style="margin:10px 0 12px">
-      <input class="filterInput" id="adminServiceSearch" type="search" placeholder="Cari layanan di daftar admin...">
-      <select class="filterSelect" id="adminCategoryFilter">
-        <option value="ALL">Semua Kategori</option>
-      </select>
-    </div>
+    <div class="filterRow" style="margin:10px 0 12px"><input class="filterInput" id="adminServiceSearch" type="search" placeholder="Cari layanan di daftar admin..."><select class="filterSelect" id="adminCategoryFilter"><option value="ALL">Semua Kategori</option></select></div>
     <div id="adminServiceList" class="dataList"><p class="loadState">Memuat daftar layanan...</p></div>
   </div>
-  <div class="dashNotice">Harga yang disimpan di sini adalah harga jual yang ditampilkan kepada pelanggan.</div>
 </section>
 
 <section class="hero">
-<div><div class="kicker"><i></i> SATU PLATFORM UNTUK SOSIAL MEDIA</div>
-<h1>Semua kebutuhan<br><span>sosial media kamu.</span></h1>
-<p>Jelajahi katalog untuk Instagram, Facebook, TikTok, dan Twitter/X. Temukan kategori followers, likes, views, dan comments dalam satu tempat.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-  <a class="btn primary" href="#layanan">Jelajahi layanan</a>
-  <a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener">WhatsApp Admin Support</a>
-</div></div>
+<div><div class="kicker"><i></i> SATU PLATFORM UNTUK SOSIAL MEDIA</div><h1>Semua kebutuhan<br><span>sosial media kamu.</span></h1><p>Jelajahi katalog untuk Instagram, Facebook, TikTok, dan Twitter/X.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="#layanan">Jelajahi layanan</a><a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener">WhatsApp Admin Support</a></div></div>
 <div class="heroBox"><div class="big">SOSMEDIA</div><p>Platform layanan digital dengan katalog yang terus dikembangkan.</p><div class="pillrow"><span class="pill">Followers</span><span class="pill">Likes</span><span class="pill">Views</span><span class="pill">Comments</span></div></div>
 </section>
+
 <section id="layanan">
 <div class="sectionHead"><div><h2>Pilih platform</h2><p>Jelajahi kebutuhan sosial media berdasarkan platform.</p></div></div>
 <div class="categories">
@@ -364,33 +263,37 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 <div class="category"><div class="icon">♪</div><b>TikTok</b><small>Followers · Likes · Views · Comments</small></div>
 <div class="category"><div class="icon">𝕏</div><b>Twitter / X</b><small>Followers · Likes · Views · Comments</small></div>
 </div>
-<div class="sectionHead"><div><h2>Kategori layanan</h2><p>Pilih jenis layanan yang kamu butuhkan.</p></div><input class="search" id="search" placeholder="Cari layanan..." oninput="filterCards()"></div>
+<div class="sectionHead"><div><h2>Kategori layanan</h2><p>Pilih jenis layanan yang kamu butuhkan.</p></div><input class="search" id="search" placeholder="Cari layanan..."></div>
 <div class="grid" id="cards">
-<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Followers</h3><p>Kategori layanan followers Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Likes</h3><p>Kategori layanan likes Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Views &amp; Comments</h3><p>Kategori views dan komentar Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Followers</h3><p>Kategori layanan followers Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Likes</h3><p>Kategori layanan likes Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Views &amp; Comments</h3><p>Kategori views dan komentar Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Followers</h3><p>Kategori layanan followers TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Likes</h3><p>Kategori layanan likes TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Views &amp; Comments</h3><p>Kategori views dan komentar TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Followers</h3><p>Kategori layanan followers Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Likes</h3><p>Kategori layanan likes Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
-<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Views &amp; Comments</h3><p>Kategori views dan komentar Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" onclick="comingSoon()">Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Followers</h3><p>Kategori layanan followers Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Likes</h3><p>Kategori layanan likes Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Views &amp; Comments</h3><p>Kategori views dan komentar Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Followers</h3><p>Kategori layanan followers Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Likes</h3><p>Kategori layanan likes Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">f FACEBOOK</span><span class="badge">KATALOG</span></div><h3>Facebook Views &amp; Comments</h3><p>Kategori views dan komentar Facebook.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Followers</h3><p>Kategori layanan followers TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Likes</h3><p>Kategori layanan likes TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Views &amp; Comments</h3><p>Kategori views dan komentar TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Followers</h3><p>Kategori layanan followers Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Likes</h3><p>Kategori layanan likes Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
+<article class="card"><div class="cardTop"><span class="network">𝕏 TWITTER / X</span><span class="badge">KATALOG</span></div><h3>Twitter/X Views &amp; Comments</h3><p>Kategori views dan komentar Twitter/X.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Segera hadir</button></div></article>
 </div>
 <div class="notice"><b>Informasi Layanan:</b> SOSMEDIA menyediakan katalog Instagram, Facebook, TikTok, dan Twitter/X. Layanan dapat dipesan setelah login dan saldo wallet mencukupi.</div>
 </section>
+
 <section class="auth" id="akun"><div class="authInner"><h2 id="authTitle">Masuk ke SOSMEDIA</h2><p class="muted" id="authDesc">Login atau buat akun untuk mengakses platform.</p>
-<div class="tabs">
-<button type="button" id="loginTab" class="on"
-onclick="setMode('login')">Masuk</button>
-<button type="button" id="signupTab"
-onclick="setMode('signup')">Daftar</button>
-</div>
-<form id="authForm"><label id="nameWrap" hidden>Nama lengkap<input class="field" id="name" placeholder="Nama kamu"></label><label>Email<input class="field" id="email" type="email" placeholder="nama@email.com" required></label><label>Password<input class="field" id="password" type="password" minlength="8" placeholder="Minimal 8 karakter" required></label><button class="btn primary submit" type="submit" id="submit">Masuk</button></form><div id="message" class="msg" aria-live="polite"></div><button id="logoutBtn" class="btn" type="button" hidden style="margin-top:12px;width:100%">Keluar</button></div></section>
+<div class="tabs"><button type="button" id="loginTab" class="on">Masuk</button><button type="button" id="signupTab">Daftar</button></div>
+<form id="authForm">
+  <label id="nameWrap" hidden>Nama lengkap<input class="field" id="name" placeholder="Nama kamu"></label>
+  <label>Email<input class="field" id="email" type="email" placeholder="nama@email.com" required></label>
+  <label>Password<input class="field" id="password" type="password" minlength="8" placeholder="Minimal 8 karakter" required></label>
+  <button class="btn primary submit" type="submit" id="submit">Masuk</button>
+</form>
+<div id="message" class="msg" aria-live="polite"></div>
+<button id="logoutBtn" class="btn" type="button" hidden style="margin-top:12px;width:100%">Keluar</button></div></section>
 <footer><span>© 2026 SOSMEDIA</span><span>Dark Premium · Indonesia</span></footer>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://dlshoadpiaivlnuuxrsk.supabase.co";
@@ -398,666 +301,411 @@ const SUPABASE_ANON_KEY="sb_publishable_yTrRQ6L47CdhV-ZA-pff5g_Zi0c1YK1";
 const ADMIN_WHATSAPP_NUMBER="6289671206291";
 const QRIS_IMAGE_PATH="/qris.png";
 
-const adminToggle=document.getElementById("adminToggle");
-const adminPanel=document.getElementById("adminPanel");
-const adminMessage=document.getElementById("adminMessage");
-const adminOverviewMessage=document.getElementById("adminOverviewMessage");
-
-let client=null,mode="login",currentUser=null,isCurrentAdmin=false;
-let customerServicesCache=[];
-let adminServicesCache=[];
-let adminDepositRows=[];
-let adminOrderRows=[];
-let dashSelectedPlatform="ALL";
-let selectedOrderService=null;
-window.__sosServices=window.__sosServices||{};
-
-const messageEl=()=>document.getElementById("message");
-const logoutBtn=()=>document.getElementById("logoutBtn");
 const money=v=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const empty=t=>'<p class="emptyState">'+esc(t)+'</p>';
-const setList=(id,content)=>document.getElementById(id).innerHTML=content;
+const setList=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
+const buildWaUrl=t=>"https://wa.me/"+String(ADMIN_WHATSAPP_NUMBER).replace(/\D/g,"")+"?text="+encodeURIComponent(t);
 
-function copyText(val, label){
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(val).then(()=>alert(label+": "+val)).catch(()=>alert(label+": "+val));
-  }else{
-    alert(label+": "+val);
-  }
+let client=null,mode="login",currentUser=null,isCurrentAdmin=false;
+let customerServicesCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
+let dashSelectedPlatform="ALL",selectedOrderService=null;
+window.__sosServices={};
+
+function setAuthMessage(text, isError=false){
+  const el=document.getElementById("message");
+  if(!el)return;
+  el.textContent=text;
+  el.style.color=isError?"#ff9b9b":"#c5e4ff";
+}
+
+function setMode(m){
+  mode=m;
+  setAuthMessage("");
+  document.getElementById("loginTab")?.classList.toggle("on",m==="login");
+  document.getElementById("signupTab")?.classList.toggle("on",m==="signup");
+  const nw=document.getElementById("nameWrap"),ni=document.getElementById("name");
+  if(nw)nw.hidden=(m==="login");
+  if(ni)ni.required=(m==="signup");
+  const sub=document.getElementById("submit");
+  if(sub)sub.textContent=(m==="login"?"Masuk":"Daftar");
+  document.getElementById("authTitle").textContent=(m==="login"?"Masuk ke SOSMEDIA":"Buat akun SOSMEDIA");
+  document.getElementById("authDesc").textContent=(m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA.");
+}
+
+function copyText(val,label){
+  if(navigator.clipboard?.writeText) navigator.clipboard.writeText(val).then(()=>alert(label+": "+val)).catch(()=>alert(label+": "+val));
+  else alert(label+": "+val);
 }
 
 function syncPaymentSelection(provider){
   const select=document.getElementById("depositProvider");
   if(select && provider) select.value=provider;
   const activeVal=select?.value||"QRIS";
-  document.querySelectorAll("[data-pay-card]").forEach(card=>{
-    card.classList.toggle("active",card.dataset.payCard===activeVal);
-  });
+  document.querySelectorAll("[data-pay-card]").forEach(card=>card.classList.toggle("active",card.dataset.payCard===activeVal));
 }
 
-document.querySelectorAll("[data-pay-card]").forEach(card=>{
-  card.addEventListener("click",()=>syncPaymentSelection(card.dataset.payCard));
-});
-document.getElementById("depositProvider").addEventListener("change",e=>syncPaymentSelection(e.target.value));
-document.getElementById("qrisImage").src=QRIS_IMAGE_PATH;
-syncPaymentSelection("QRIS");
+function showSession(session){
+  currentUser=session?.user||null;
+  document.body.classList.toggle("loggedIn",!!session);
+  isCurrentAdmin=false;
+  const adminToggle=document.getElementById("adminToggle");
+  if(adminToggle)adminToggle.hidden=true;
+  document.getElementById("adminPanel")?.classList.remove("visible");
+  const dash=document.getElementById("dashboard");
+  if(dash)dash.style.display=session?"block":"none";
+  const logout=document.getElementById("logoutBtn");
+  if(logout)logout.hidden=!session;
 
-function buildWaUrl(text){
-  const cleanPhone=String(ADMIN_WHATSAPP_NUMBER||"").replace(/\D/g,"");
-  return "https://wa.me/"+cleanPhone+"?text="+encodeURIComponent(text);
+  if(session){
+    const n=session.user.user_metadata?.display_name||session.user.email||"Pelanggan";
+    document.getElementById("dashName").textContent=n;
+    document.getElementById("dashProfileName").textContent=n;
+    document.getElementById("dashEmail").textContent=session.user.email||"—";
+    setAuthMessage("Berhasil masuk sebagai "+session.user.email+".");
+    loadDashboard();
+  }else{
+    setMode("login");
+  }
 }
-
-function initSupportLinks(){
-  const defaultMsg="Halo Admin SOSMEDIA, saya butuh bantuan terkait akun / deposit / pesanan.";
-  const url=buildWaUrl(defaultMsg);
-  ["waSupportHeroBtn","waSupportDashBtn","waSupportDepositBtn"].forEach(id=>{
-    const el=document.getElementById(id);
-    if(el) el.href=url;
-  });
-}
-initSupportLinks();
 
 function platformRank(text){
   const t=String(text||"").toLowerCase();
-  if(t.includes("instagram")) return 1;
-  if(t.includes("facebook")) return 2;
-  if(t.includes("tiktok")) return 3;
+  if(t.includes("instagram"))return 1;
+  if(t.includes("facebook"))return 2;
+  if(t.includes("tiktok"))return 3;
   return 99;
 }
-
-function getCategoryLabel(item){
-  const c=(item.category||"").trim();
-  return c || "Lainnya";
-}
-
+function getCategoryLabel(item){return (item.category||"").trim()||"Lainnya";}
 function getTargetPlaceholder(service){
-  const text=((service?.category||"")+" "+(service?.name||"")).toLowerCase();
-  if(text.includes("tiktok")) return "https://www.tiktok.com/@username";
-  if(text.includes("facebook")) return "https://www.facebook.com/username";
-  if(text.includes("twitter") || /\bx\b/.test(text)) return "https://x.com/username";
-  if(text.includes("youtube")) return "https://www.youtube.com/@channel";
+  const t=((service?.category||"")+" "+(service?.name||"")).toLowerCase();
+  if(t.includes("tiktok"))return "https://www.tiktok.com/@username";
+  if(t.includes("facebook"))return "https://www.facebook.com/username";
+  if(t.includes("twitter")||/\bx\b/.test(t))return "https://x.com/username";
+  if(t.includes("youtube"))return "https://www.youtube.com/@channel";
   return "https://www.instagram.com/username";
 }
 
-// Deposit manual + notifikasi WA Admin
-document.getElementById("depositForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const msgEl=document.getElementById("depositMessage");
-  const btn=document.getElementById("submitDepositBtn");
-  if(!client||!currentUser){msgEl.textContent="Silakan login terlebih dahulu.";return;}
-
-  const amount=Number(document.getElementById("depositAmount").value);
-  const provider=document.getElementById("depositProvider").value;
-  const ref=document.getElementById("depositRef").value.trim();
-  if(!Number.isFinite(amount)||amount<5000){msgEl.textContent="Minimal deposit Rp 5.000.";return;}
-  if(!ref){msgEl.textContent="Isi nama pengirim atau nomor referensi.";return;}
-
-  btn.disabled=true;
-  msgEl.textContent="Menyimpan permintaan deposit...";
-  try{
-    const {data,error}=await client.from("deposits").insert({
-      user_id:currentUser.id,
-      amount_idr:Math.round(amount),
-      payment_provider:provider,
-      provider_reference:ref,
-      status:"pending"
-    }).select("id,amount_idr,payment_provider,provider_reference").single();
-    if(error) throw error;
-
-    const waText=[
-      "Halo Admin SOSMEDIA, ada pengajuan deposit manual:",
-      "ID Deposit: "+data.id,
-      "Email: "+(currentUser.email||"-"),
-      "Nominal: "+money(data.amount_idr),
-      "Metode: "+data.payment_provider,
-      "Referensi: "+data.provider_reference,
-      "Mohon dicek dan disetujui."
-    ].join("\n");
-
-    msgEl.innerHTML='Deposit tercatat (<strong>pending</strong>). <a class="btn wa" style="padding:5px 10px;font-size:11px;margin-left:6px" href="'+esc(buildWaUrl(waText))+'" target="_blank" rel="noopener">Buka WhatsApp Admin</a>';
-    window.open(buildWaUrl(waText),"_blank","noopener");
-    document.getElementById("depositForm").reset();
-    syncPaymentSelection("QRIS");
-    await loadDashboard();
-  }catch(err){
-    msgEl.textContent="Gagal menyimpan deposit: "+(err.message||"Terjadi kesalahan.");
-  }finally{
-    btn.disabled=false;
-  }
-});
-
 async function fetchAllServicesRows(activeOnly=false){
-  const pageSize=1000;
-  let from=0;
-  let all=[];
+  const pageSize=1000;let from=0;let all=[];
   while(true){
-    let q=client.from("services")
-      .select("id,supplier_service_id,name,category,description,price_idr,min_qty,max_qty,is_active,created_at")
-      .order("id",{ascending:true})
-      .range(from,from+pageSize-1);
-    if(activeOnly) q=q.eq("is_active",true);
+    let q=client.from("services").select("id,supplier_service_id,name,category,description,price_idr,min_qty,max_qty,is_active,created_at").order("id",{ascending:true}).range(from,from+pageSize-1);
+    if(activeOnly)q=q.eq("is_active",true);
     const {data,error}=await q;
-    if(error) return {data:null,error};
-    if(!data || !data.length) break;
+    if(error)return{data:null,error};
+    if(!data?.length)break;
     all=all.concat(data);
-    if(data.length<pageSize) break;
+    if(data.length<pageSize)break;
     from+=pageSize;
   }
-  return {data:all,error:null};
+  return{data:all,error:null};
 }
 
-function populateCategorySelect(selectEl, rows){
+function populateCategorySelect(selectEl,rows){
+  if(!selectEl)return;
   const currentVal=selectEl.value;
   const cats=Array.from(new Set(rows.map(getCategoryLabel))).sort((a,b)=>{
-    const ra=platformRank(a), rb=platformRank(b);
-    if(ra!==rb) return ra-rb;
-    return a.localeCompare(b,"id");
+    const ra=platformRank(a),rb=platformRank(b);
+    return ra!==rb?ra-rb:a.localeCompare(b,"id");
   });
-  selectEl.innerHTML='<option value="ALL">Semua Kategori ('+cats.length+')</option>'+
-    cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
-  if(cats.includes(currentVal)) selectEl.value=currentVal;
+  selectEl.innerHTML='<option value="ALL">Semua Kategori ('+cats.length+')</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+  if(cats.includes(currentVal))selectEl.value=currentVal;
 }
 
-function groupAndSortServices(rows, platformFilter, categoryFilter, searchText){
+function groupAndSortServices(rows,platformFilter,categoryFilter,searchText){
   const q=(searchText||"").trim().toLowerCase();
   const filtered=rows.filter(item=>{
     const cat=getCategoryLabel(item);
     const hay=(cat+" "+(item.name||"")+" "+(item.description||"")+" "+(item.supplier_service_id||"")).toLowerCase();
-    if(platformFilter && platformFilter!=="ALL" && !hay.includes(platformFilter.toLowerCase())) return false;
-    if(categoryFilter && categoryFilter!=="ALL" && cat!==categoryFilter) return false;
-    if(q && !hay.includes(q)) return false;
+    if(platformFilter&&platformFilter!=="ALL"&&!hay.includes(platformFilter.toLowerCase()))return false;
+    if(categoryFilter&&categoryFilter!=="ALL"&&cat!==categoryFilter)return false;
+    if(q&&!hay.includes(q))return false;
     return true;
   }).sort((a,b)=>{
-    const catA=getCategoryLabel(a), catB=getCategoryLabel(b);
-    const ra=platformRank(catA+" "+(a.name||""));
-    const rb=platformRank(catB+" "+(b.name||""));
-    if(ra!==rb) return ra-rb;
+    const catA=getCategoryLabel(a),catB=getCategoryLabel(b);
+    const ra=platformRank(catA+" "+(a.name||"")),rb=platformRank(catB+" "+(b.name||""));
+    if(ra!==rb)return ra-rb;
     const cc=catA.localeCompare(catB,"id");
-    if(cc!==0) return cc;
-    return Number(a.price_idr||0)-Number(b.price_idr||0);
+    return cc!==0?cc:Number(a.price_idr||0)-Number(b.price_idr||0);
   });
-
   const groups=new Map();
-  for(const item of filtered){
-    const cat=getCategoryLabel(item);
-    if(!groups.has(cat)) groups.set(cat,[]);
-    groups.get(cat).push(item);
-  }
-  return {filtered, groups:Array.from(groups.entries())};
+  for(const item of filtered){const cat=getCategoryLabel(item);if(!groups.has(cat))groups.set(cat,[]);groups.get(cat).push(item);}
+  return{filtered,groups:Array.from(groups.entries())};
 }
 
 function updateOrderEstimate(){
   const qty=Math.max(0,Number(document.getElementById("orderQuantity").value||0));
-  const pricePer1k=Number(selectedOrderService?.price_idr||0);
-  const total=selectedOrderService ? Math.ceil((pricePer1k*qty)/1000) : 0;
-  document.getElementById("orderEstimate").textContent=
-    "Estimasi total: "+money(total)+
-    (selectedOrderService ? " (Min "+(selectedOrderService.min_qty||10)+" · Max "+(selectedOrderService.max_qty||100000)+")" : "");
+  const price=Number(selectedOrderService?.price_idr||0);
+  const total=selectedOrderService?Math.ceil((price*qty)/1000):0;
+  document.getElementById("orderEstimate").textContent="Estimasi total: "+money(total)+(selectedOrderService?" (Min "+(selectedOrderService.min_qty||10)+" · Max "+(selectedOrderService.max_qty||100000)+")":"");
 }
 
-function selectServiceById(id){
+window.selectServiceById=function(id){
   const service=window.__sosServices[String(id)];
-  if(!service) return;
+  if(!service)return;
   selectedOrderService=service;
-  document.getElementById("selectedServiceLabel").textContent=
-    "#"+(service.supplier_service_id??service.id)+" — "+service.name;
+  document.getElementById("selectedServiceLabel").textContent="#"+(service.supplier_service_id??service.id)+" — "+service.name;
   document.getElementById("orderTargetUrl").placeholder=getTargetPlaceholder(service);
   document.getElementById("orderQuantity").value=service.min_qty||100;
   document.getElementById("orderMessage").textContent="";
   updateOrderEstimate();
   document.getElementById("orderBox").scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-
-document.getElementById("orderQuantity").addEventListener("input",updateOrderEstimate);
-
-document.getElementById("submitOrderBtn").addEventListener("click",async()=>{
-  const msgEl=document.getElementById("orderMessage");
-  const btn=document.getElementById("submitOrderBtn");
-  const targetUrl=document.getElementById("orderTargetUrl").value.trim();
-  const quantity=Number(document.getElementById("orderQuantity").value);
-
-  if(!client||!currentUser){msgEl.textContent="Silakan login terlebih dahulu.";return;}
-  if(!selectedOrderService){msgEl.textContent="Pilih layanan terlebih dahulu dari katalog.";return;}
-  if(!targetUrl){msgEl.textContent="Masukkan link target pesanan.";return;}
-  if(!Number.isInteger(quantity)||quantity<=0){msgEl.textContent="Jumlah pesanan tidak valid.";return;}
-
-  btn.disabled=true;
-  msgEl.textContent="Mengirim pesanan ke server & PRM4U...";
-  try{
-    const {data,error}=await client.functions.invoke("prm4u-create-order",{
-      body:{service_id:selectedOrderService.id,target_url:targetUrl,quantity}
-    });
-    if(error) throw error;
-    if(!data?.success) throw new Error(data?.message||"Pesanan gagal diproses.");
-    msgEl.textContent="Pesanan berhasil! ID Supplier: #"+data.supplier_order_id+". Sisa saldo: "+money(data.remaining_balance);
-    document.getElementById("orderTargetUrl").value="";
-    await loadDashboard();
-  }catch(err){
-    msgEl.textContent="Gagal: "+(err.message||"Terjadi kesalahan.");
-  }finally{
-    btn.disabled=false;
-  }
-});
+};
 
 function renderCustomerCatalog(){
   const searchVal=document.getElementById("dashServiceSearch").value;
   const catVal=document.getElementById("dashCategoryFilter").value;
-  const {filtered, groups}=groupAndSortServices(customerServicesCache, dashSelectedPlatform, catVal, searchVal);
-  const countEl=document.getElementById("dashCatalogCount");
-  countEl.innerHTML='Menampilkan <strong>'+filtered.length.toLocaleString("id-ID")+'</strong> layanan dalam <strong>'+groups.length.toLocaleString("id-ID")+'</strong> kategori (dari '+customerServicesCache.length.toLocaleString("id-ID")+' layanan aktif)';
-
-  if(!groups.length){
-    setList("serviceList",empty("Tidak ada layanan yang cocok dengan pencarian atau filter."));
-    return;
-  }
-
-  setList("serviceList", groups.map(([cat, items])=>
-    '<div class="categoryGroup">'+
-      '<div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div>'+
-      '<div class="serviceGrid">'+
-        items.map(x=>{
-          window.__sosServices[String(x.id)]=x;
-          return '<article class="serviceItem">'+
-            '<div>'+
-              '<strong>'+esc(x.name)+'</strong>'+
-              (x.description?'<p>'+esc(x.description)+'</p>':'')+
-            '</div>'+
-            '<div class="serviceFoot">'+
-              '<span class="serviceId">ID: '+esc(x.supplier_service_id??x.id)+'</span>'+
-              '<div class="serviceFootRight">'+
-                '<span class="dataValue">'+money(x.price_idr)+'</span>'+
-                '<button class="btn" type="button" style="padding:5px 10px;font-size:11px" onclick="selectServiceById(\''+esc(x.id)+'\')">Pilih</button>'+
-              '</div>'+
-            '</div>'+
-          '</article>';
-        }).join("")+
-      '</div>'+
-    '</div>'
+  const {filtered,groups}=groupAndSortServices(customerServicesCache,dashSelectedPlatform,catVal,searchVal);
+  document.getElementById("dashCatalogCount").innerHTML='Menampilkan <strong>'+filtered.length.toLocaleString("id-ID")+'</strong> layanan dalam <strong>'+groups.length.toLocaleString("id-ID")+'</strong> kategori';
+  if(!groups.length){setList("serviceList",empty("Tidak ada layanan yang cocok."));return;}
+  setList("serviceList",groups.map(([cat,items])=>
+    '<div class="categoryGroup"><div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div><div class="serviceGrid">'+
+    items.map(x=>{window.__sosServices[String(x.id)]=x;return '<article class="serviceItem"><div><strong>'+esc(x.name)+'</strong>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'</div><div class="serviceFoot"><span class="serviceId">ID: '+esc(x.supplier_service_id??x.id)+'</span><div class="serviceFootRight"><span class="dataValue">'+money(x.price_idr)+'</span><button class="btn" type="button" style="padding:5px 10px;font-size:11px" onclick="selectServiceById(\''+esc(x.id)+'\')">Pilih</button></div></div></article>';}).join("")+
+    '</div></div>'
   ).join(""));
 }
 
 async function loadDashboard(){
- if(!client||!currentUser)return;
- const u=currentUser;
- ["depositList","orderList","serviceList","ledgerList"].forEach(id=>setList(id,'<p class="loadState">Memuat data...</p>'));
- document.getElementById("walletBalance").textContent="Memuat...";
- const [p,w,d,o,sRes,l]=await Promise.all([
-  client.from("profiles").select("display_name,role").eq("id",u.id).maybeSingle(),
-  client.from("wallets").select("balance").eq("user_id",u.id).maybeSingle(),
-  client.from("deposits").select("id,amount_idr,status,payment_provider,provider_reference,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
-  client.from("orders").select("target_url,quantity,total_price_idr,status,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
-  fetchAllServicesRows(true),
-  client.from("wallet_ledger").select("amount_idr,entry_type,description,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(8)
- ]);
- const name=p.data?.display_name||u.user_metadata?.display_name||u.email||"Pelanggan";
- isCurrentAdmin = p.data?.role === "admin";
- adminToggle.hidden = !isCurrentAdmin;
- if(!isCurrentAdmin){adminPanel.classList.remove("visible");document.getElementById("dashboard").style.display="block";}
- document.getElementById("dashName").textContent=name;
- document.getElementById("dashProfileName").textContent=name;
- document.getElementById("dashEmail").textContent=u.email||"—";
- document.getElementById("walletBalance").textContent=w.error?"Tidak dapat dimuat":money(w.data?.balance||0);
-
- if(d.error){document.getElementById("depositSummary").textContent="Error";setList("depositList",empty("Riwayat deposit tidak dapat dibaca."));}
- else {const rows=d.data||[];document.getElementById("depositSummary").textContent=rows.length?money(rows[0].amount_idr):"Belum ada";
- setList("depositList",rows.length?rows.map(x=>{
-   const waMsg="Halo Admin SOSMEDIA, konfirmasi deposit ID "+x.id+" sebesar "+money(x.amount_idr)+" ("+(x.payment_provider||"-")+", ref: "+(x.provider_reference||"-")+").";
-   return '<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"Metode belum ditentukan")+' · Ref: '+esc(x.provider_reference||"-")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><a class="btn wa" style="padding:4px 8px;font-size:10px" href="'+esc(buildWaUrl(waMsg))+'" target="_blank" rel="noopener">WA Admin</a><span class="statusTag">'+esc(x.status)+'</span></div></div>';
- }).join(""):empty("Belum ada riwayat deposit."));}
-
- if(o.error){document.getElementById("orderSummary").textContent="Error";setList("orderList",empty("Riwayat pesanan tidak dapat dibaca."));}
- else {const rows=o.data||[];document.getElementById("orderSummary").textContent=String(rows.length);
- setList("orderList",rows.length?rows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.target_url)+'</strong><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="statusTag">'+esc(x.status)+'</span></div>').join(""):empty("Belum ada riwayat pesanan."));}
-
- if(sRes.error){
-  customerServicesCache=[];
-  document.getElementById("dashCatalogCount").textContent="Gagal memuat katalog.";
-  setList("serviceList",empty("Katalog layanan tidak dapat dibaca."));
- }else{
-  customerServicesCache=sRes.data||[];
-  populateCategorySelect(document.getElementById("dashCategoryFilter"),customerServicesCache);
-  renderCustomerCatalog();
- }
-
- if(l.error)setList("ledgerList",empty("Riwayat saldo tidak dapat dibaca."));
- else {const rows=l.data||[];setList("ledgerList",rows.length?rows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo."));}
-}
-
-document.querySelectorAll("#dashPlatformBar button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    dashSelectedPlatform=btn.dataset.platform||"ALL";
-    document.querySelectorAll("#dashPlatformBar button").forEach(b=>b.classList.toggle("active",b===btn));
-    renderCustomerCatalog();
-  });
-});
-document.getElementById("dashServiceSearch").addEventListener("input",renderCustomerCatalog);
-document.getElementById("dashCategoryFilter").addEventListener("change",renderCustomerCatalog);
-document.getElementById("dashResetFilter").addEventListener("click",()=>{
-  dashSelectedPlatform="ALL";
-  document.querySelectorAll("#dashPlatformBar button").forEach(b=>b.classList.toggle("active",b.dataset.platform==="ALL"));
-  document.getElementById("dashServiceSearch").value="";
-  document.getElementById("dashCategoryFilter").value="ALL";
-  renderCustomerCatalog();
-});
-
-function showSession(session){
- currentUser=session?.user||null;document.body.classList.toggle("loggedIn",!!session);isCurrentAdmin=false;adminToggle.hidden=true;adminPanel.classList.remove("visible");document.getElementById("dashboard").style.display="block";
- if(session){const n=session.user.user_metadata?.display_name||session.user.email||"Pelanggan";
-  document.getElementById("dashName").textContent=n;document.getElementById("dashProfileName").textContent=n;
-  document.getElementById("dashEmail").textContent=session.user.email||"—";
-  messageEl().textContent="Berhasil masuk sebagai "+session.user.email+". Akun SOSMEDIA kamu sudah terhubung.";
-  logoutBtn().hidden=false;loadDashboard();
- }else{logoutBtn().hidden=true;currentUser=null;}
-}
-
-if(SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("ISI_")&&!SUPABASE_ANON_KEY.includes("ISI_")&&window.supabase){
- client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- client.auth.getSession().then(({data,error})=>{if(error)messageEl().textContent=error.message;showSession(data.session);});
- client.auth.onAuthStateChange((_event,session)=>showSession(session));
-}else{
- messageEl().textContent="SDK Supabase belum termuat. Coba refresh halaman.";
-}
-
-document.getElementById("refreshDashboard").addEventListener("click",loadDashboard);
-async function performLogout(){if(!client)return;const {error}=await client.auth.signOut();if(error)alert("Gagal keluar: "+error.message);else{document.body.classList.remove("loggedIn");logoutBtn().hidden=true;currentUser=null;isCurrentAdmin=false;adminToggle.hidden=true;adminPanel.classList.remove("visible");messageEl().textContent="Kamu sudah keluar dari SOSMEDIA.";}}
-document.getElementById("dashboardLogout").addEventListener("click",performLogout);
-logoutBtn().addEventListener("click",performLogout);
-function comingSoon(){alert("Silakan login ke akun SOSMEDIA untuk memesan layanan.");}
-function filterCards(){const q=document.getElementById("search").value.toLowerCase();document.querySelectorAll("#cards .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none");}
-function setMode(m){mode=m;messageEl().textContent="";document.getElementById("loginTab").classList.toggle("on",m==="login");document.getElementById("signupTab").classList.toggle("on",m==="signup");const nw=document.getElementById("nameWrap"),ni=document.getElementById("name");nw.hidden=m==="login";ni.required=m==="signup";document.getElementById("submit").textContent=m==="login"?"Masuk":"Daftar";document.getElementById("authTitle").textContent=m==="login"?"Masuk ke SOSMEDIA":"Buat akun SOSMEDIA";document.getElementById("authDesc").textContent=m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA.";}
-
-document.getElementById("authForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const msg=messageEl(),email=document.getElementById("email").value.trim(),password=document.getElementById("password").value;
-  if(!client){msg.textContent="Supabase belum terhubung.";return;}
-  msg.textContent="Memproses...";
-  let r;
-  if(mode==="login")r=await client.auth.signInWithPassword({email,password});
-  else r=await client.auth.signUp({email,password,options:{data:{display_name:document.getElementById("name").value.trim()},emailRedirectTo:"https://sosmedia-one.vercel.app/"}});
-  if(r.error)msg.textContent=r.error.message;
-  else if(mode==="signup")msg.textContent="Pendaftaran berhasil. Silakan periksa email untuk konfirmasi.";
-  else msg.textContent="Berhasil masuk ke SOSMEDIA.";
-});
-
-// Admin Panel: verifikasi deposit + monitoring
-function setAdminTxnMessage(containerId, message){
-  document.getElementById(containerId).innerHTML = empty(message);
-}
-function showAdminTxn(which){
-  const deposits = which === "deposits";
-  document.getElementById("adminDepositsSection").classList.toggle("active",deposits);
-  document.getElementById("adminOrdersSection").classList.toggle("active",!deposits);
-  document.getElementById("showDeposits").classList.toggle("active",deposits);
-  document.getElementById("showOrders").classList.toggle("active",!deposits);
-  if(deposits) loadAdminDeposits();
-  else loadAdminOrders();
-}
-function filterAdminDeposits(){
-  const q=document.getElementById("depositSearch").value.trim().toLowerCase();
-  const rows=adminDepositRows.filter(x => [x.customer,x.status,x.payment_provider,x.provider_reference,x.amount_idr].join(" ").toLowerCase().includes(q));
-  renderAdminDeposits(rows);
-}
-function renderAdminDeposits(rows){
-  const box=document.getElementById("adminDepositList");
-  if(!rows.length){box.innerHTML=empty(adminDepositRows.length?"Tidak ada deposit yang cocok dengan pencarian.":"Belum ada deposit tercatat.");return;}
-  box.innerHTML=rows.map(x=>`
-    <div class="adminService">
-      <div>
-        <strong>${esc(x.customer || "Pelanggan tidak ditemukan")} · ${money(x.amount_idr)}</strong>
-        <small>${esc(x.status || "Status tidak tersedia")} · ${esc(x.payment_provider || "Metode belum ditentukan")}<br>
-        Referensi: ${esc(x.provider_reference || "—")}<br>
-        ${esc(x.created_at ? new Date(x.created_at).toLocaleString("id-ID") : "Tanggal tidak tersedia")}</small>
-      </div>
-      <div class="adminServiceActions">
-        ${x.status === "pending" ? `
-          <button class="btn primary" type="button" data-approve-deposit="${esc(x.id)}">Setujui &amp; Tambah Saldo</button>
-          <button class="btn" type="button" data-reject-deposit="${esc(x.id)}">Tolak</button>
-        ` : `<span class="statusTag">${esc(x.status)}</span>`}
-      </div>
-    </div>`).join("");
-
-  box.querySelectorAll("[data-approve-deposit]").forEach(btn=>btn.addEventListener("click",async()=>{
-    const id=btn.dataset.approveDeposit;
-    if(!confirm("Setujui deposit ini dan tambahkan saldo ke wallet pelanggan?")) return;
-    btn.disabled=true;
-    const {error}=await client.rpc("approve_deposit",{p_deposit_id:id});
-    btn.disabled=false;
-    if(error){alert("Gagal menyetujui deposit: "+error.message);return;}
-    alert("Deposit disetujui dan saldo wallet sudah ditambahkan.");
-    await Promise.all([loadAdminDeposits(),loadAdminOverview(),loadDashboard()]);
-  }));
-
-  box.querySelectorAll("[data-reject-deposit]").forEach(btn=>btn.addEventListener("click",async()=>{
-    const id=btn.dataset.rejectDeposit;
-    if(!confirm("Tolak deposit ini?")) return;
-    btn.disabled=true;
-    const {error}=await client.from("deposits").update({status:"rejected"}).eq("id",id).eq("status","pending");
-    btn.disabled=false;
-    if(error){alert("Gagal menolak deposit: "+error.message);return;}
-    await Promise.all([loadAdminDeposits(),loadAdminOverview(),loadDashboard()]);
-  }));
-}
-async function loadAdminDeposits(){
-  if(!client || !isCurrentAdmin) return;
-  const box=document.getElementById("adminDepositList");
-  box.innerHTML='<p class="loadState">Memuat deposit...</p>';
-  const [d,p]=await Promise.all([
-    client.from("deposits").select("id,user_id,amount_idr,status,payment_provider,provider_reference,created_at").order("created_at",{ascending:false}).limit(200),
-    client.from("profiles").select("id,display_name")
+  if(!client||!currentUser)return;
+  const u=currentUser;
+  const [p,w,d,o,sRes,l]=await Promise.all([
+    client.from("profiles").select("display_name,role").eq("id",u.id).maybeSingle(),
+    client.from("wallets").select("balance").eq("user_id",u.id).maybeSingle(),
+    client.from("deposits").select("id,amount_idr,status,payment_provider,provider_reference,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
+    client.from("orders").select("target_url,quantity,total_price_idr,status,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(5),
+    fetchAllServicesRows(true),
+    client.from("wallet_ledger").select("amount_idr,entry_type,description,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(8)
   ]);
-  if(d.error){setAdminTxnMessage("adminDepositList","Gagal membaca deposit: "+d.error.message);return;}
-  if(p.error){setAdminTxnMessage("adminDepositList","Deposit terbaca, tetapi nama pelanggan gagal dimuat: "+p.error.message);return;}
-  const names=new Map((p.data||[]).map(x=>[x.id,x.display_name]));
-  adminDepositRows=(d.data||[]).map(x=>({...x,customer:names.get(x.user_id)||"Pelanggan"}));
-  filterAdminDeposits();
-}
-function filterAdminOrders(){
-  const q=document.getElementById("orderSearch").value.trim().toLowerCase();
-  const rows=adminOrderRows.filter(x => [x.customer,x.service,x.status,x.target_url,x.quantity,x.total_price_idr].join(" ").toLowerCase().includes(q));
-  renderAdminOrders(rows);
-}
-function renderAdminOrders(rows){
-  const box=document.getElementById("adminOrderList");
-  if(!rows.length){box.innerHTML=empty(adminOrderRows.length?"Tidak ada pesanan yang cocok dengan pencarian.":"Belum ada pesanan tercatat.");return;}
-  box.innerHTML=rows.map(x=>`
-    <div class="adminService">
-      <div>
-        <strong>${esc(x.service || "Layanan tidak ditemukan")} · ${money(x.total_price_idr)}</strong>
-        <small>Pelanggan: ${esc(x.customer || "Pelanggan")}<br>
-        Target: ${esc(x.target_url || "—")}<br>
-        Jumlah: ${esc(x.quantity)} · Status: ${esc(x.status || "—")}<br>
-        ${esc(x.created_at ? new Date(x.created_at).toLocaleString("id-ID") : "Tanggal tidak tersedia")}</small>
-      </div>
-      <div class="adminTxnMeta">${esc(String(x.id).slice(0,8))}</div>
-    </div>`).join("");
-}
-async function loadAdminOrders(){
-  if(!client || !isCurrentAdmin) return;
-  const box=document.getElementById("adminOrderList");
-  box.innerHTML='<p class="loadState">Memuat pesanan...</p>';
-  const [o,p,s]=await Promise.all([
-    client.from("orders").select("id,user_id,service_id,target_url,quantity,total_price_idr,status,created_at").order("created_at",{ascending:false}).limit(200),
-    client.from("profiles").select("id,display_name"),
-    client.from("services").select("id,name")
-  ]);
-  if(o.error){setAdminTxnMessage("adminOrderList","Gagal membaca pesanan: "+o.error.message);return;}
-  if(p.error || s.error){setAdminTxnMessage("adminOrderList","Pesanan terbaca, tetapi data nama pelanggan atau layanan gagal dimuat.");return;}
-  const names=new Map((p.data||[]).map(x=>[x.id,x.display_name]));
-  const services=new Map((s.data||[]).map(x=>[x.id,x.name]));
-  adminOrderRows=(o.data||[]).map(x=>({...x,customer:names.get(x.user_id)||"Pelanggan",service:services.get(x.service_id)||"Layanan"}));
-  filterAdminOrders();
-}
-document.getElementById("showDeposits").addEventListener("click",()=>showAdminTxn("deposits"));
-document.getElementById("showOrders").addEventListener("click",()=>showAdminTxn("orders"));
-document.getElementById("reloadAdminDeposits").addEventListener("click",loadAdminDeposits);
-document.getElementById("reloadAdminOrders").addEventListener("click",loadAdminOrders);
-document.getElementById("depositSearch").addEventListener("input",filterAdminDeposits);
-document.getElementById("orderSearch").addEventListener("input",filterAdminOrders);
+  const name=p.data?.display_name||u.user_metadata?.display_name||u.email||"Pelanggan";
+  isCurrentAdmin=(p.data?.role==="admin");
+  document.getElementById("adminToggle").hidden=!isCurrentAdmin;
+  document.getElementById("dashName").textContent=name;
+  document.getElementById("dashProfileName").textContent=name;
+  document.getElementById("dashEmail").textContent=u.email||"—";
+  document.getElementById("walletBalance").textContent=w.error?"Error":money(w.data?.balance||0);
 
-function adminOverviewStatus(t, bad=false){
-  adminOverviewMessage.textContent=t;
-  adminOverviewMessage.style.color=bad ? "#ff9b9b" : "var(--cyan)";
+  const dRows=d.data||[];
+  document.getElementById("depositSummary").textContent=d.error?"Error":(dRows.length?money(dRows[0].amount_idr):"Belum ada");
+  setList("depositList",d.error?empty("Riwayat deposit gagal dimuat."):(dRows.length?dRows.map(x=>{
+    const waMsg="Halo Admin SOSMEDIA, konfirmasi deposit ID "+x.id+" sebesar "+money(x.amount_idr)+" ("+(x.payment_provider||"-")+", ref: "+(x.provider_reference||"-")+").";
+    return '<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><a class="btn wa" style="padding:4px 8px;font-size:10px" href="'+esc(buildWaUrl(waMsg))+'" target="_blank" rel="noopener">WA Admin</a><span class="statusTag">'+esc(x.status)+'</span></div></div>';
+  }).join(""):empty("Belum ada riwayat deposit.")));
+
+  const oRows=o.data||[];
+  document.getElementById("orderSummary").textContent=o.error?"Error":String(oRows.length);
+  setList("orderList",o.error?empty("Riwayat pesanan gagal dimuat."):(oRows.length?oRows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.target_url)+'</strong><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="statusTag">'+esc(x.status)+'</span></div>').join(""):empty("Belum ada riwayat pesanan.")));
+
+  if(sRes.error){customerServicesCache=[];setList("serviceList",empty("Katalog gagal dimuat."));}
+  else{customerServicesCache=sRes.data||[];populateCategorySelect(document.getElementById("dashCategoryFilter"),customerServicesCache);renderCustomerCatalog();}
+
+  const lRows=l.data||[];
+  setList("ledgerList",l.error?empty("Riwayat saldo gagal dimuat."):(lRows.length?lRows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo.")));
+}
+
+// Admin helpers
+function showAdminPanel(show){
+  if(!isCurrentAdmin)return;
+  document.getElementById("adminPanel").classList.toggle("visible",!!show);
+  document.getElementById("dashboard").style.display=show?"none":"block";
+  if(show){loadAdminOverview();loadAdminServices();loadAdminDeposits();}
 }
 async function loadAdminOverview(){
-  if(!client || !isCurrentAdmin) return;
-  adminOverviewStatus("Memuat statistik...");
-  const [profiles,wallets,orders,deposits,services] = await Promise.all([
+  if(!client||!isCurrentAdmin)return;
+  const [profiles,wallets,orders,deposits,services]=await Promise.all([
     client.from("profiles").select("id",{count:"exact",head:true}).eq("role","customer"),
     client.from("wallets").select("balance"),
     client.from("orders").select("total_price_idr"),
     client.from("deposits").select("id",{count:"exact",head:true}),
     client.from("services").select("id",{count:"exact",head:true}).eq("is_active",true)
   ]);
-  const errors=[profiles,wallets,orders,deposits,services].filter(x=>x.error);
-  document.getElementById("adminCustomerCount").textContent=profiles.error?"Error":String(profiles.count ?? 0);
-  document.getElementById("adminWalletTotal").textContent=wallets.error?"Error":money((wallets.data||[]).reduce((a,x)=>a+Number(x.balance||0),0));
-  document.getElementById("adminOrderCount").textContent=orders.error?"Error":String(orders.data?.length||0);
-  document.getElementById("adminDepositCount").textContent=deposits.error?"Error":String(deposits.count ?? 0);
-  document.getElementById("adminOrderValue").textContent=orders.error?"Error":money((orders.data||[]).reduce((a,x)=>a+Number(x.total_price_idr||0),0));
-  document.getElementById("adminActiveServices").textContent=services.error?"Error":String(services.count ?? 0);
-  adminOverviewStatus(errors.length ? "Sebagian statistik gagal dimuat." : "Statistik berhasil diperbarui.");
+  document.getElementById("adminCustomerCount").textContent=String(profiles.count??0);
+  document.getElementById("adminWalletTotal").textContent=money((wallets.data||[]).reduce((a,x)=>a+Number(x.balance||0),0));
+  document.getElementById("adminOrderCount").textContent=String(orders.data?.length||0);
+  document.getElementById("adminDepositCount").textContent=String(deposits.count??0);
+  document.getElementById("adminOrderValue").textContent=money((orders.data||[]).reduce((a,x)=>a+Number(x.total_price_idr||0),0));
+  document.getElementById("adminActiveServices").textContent=String(services.count??0);
 }
 async function loadAdminCustomers(){
-  if(!client || !isCurrentAdmin) return;
-  const box=document.getElementById("adminCustomerList");
-  box.innerHTML='<p class="loadState">Memuat pelanggan...</p>';
-  const {data,error}=await client.from("profiles")
-    .select("id,display_name,role,created_at")
-    .order("created_at",{ascending:false}).limit(100);
-  if(error){box.innerHTML=empty("Gagal memuat pelanggan: "+error.message);return;}
-  if(!data?.length){box.innerHTML=empty("Belum ada profil pelanggan.");return;}
-  box.innerHTML='<div class="adminTableWrap"><table class="adminTable"><thead><tr><th>Nama</th><th>Role</th><th>Tanggal daftar</th><th>ID akun</th></tr></thead><tbody>'+
-    data.map(x=>'<tr><td>'+esc(x.display_name||"Tanpa nama")+'</td><td>'+esc(x.role||"customer")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString("id-ID"):"—")+'</td><td>'+esc(x.id)+'</td></tr>').join("")+
-    '</tbody></table></div>';
+  const {data,error}=await client.from("profiles").select("id,display_name,role,created_at").order("created_at",{ascending:false}).limit(100);
+  if(error){setList("adminCustomerList",empty(error.message));return;}
+  setList("adminCustomerList",'<div class="adminTableWrap"><table class="adminTable"><thead><tr><th>Nama</th><th>Role</th><th>Tanggal</th><th>ID</th></tr></thead><tbody>'+(data||[]).map(x=>'<tr><td>'+esc(x.display_name||"-")+'</td><td>'+esc(x.role||"customer")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString("id-ID"):"-")+'</td><td>'+esc(x.id)+'</td></tr>').join("")+'</tbody></table></div>');
 }
-document.getElementById("refreshAdminOverview").addEventListener("click",loadAdminOverview);
-document.getElementById("loadAdminCustomers").addEventListener("click",loadAdminCustomers);
-
-function setAdminMessage(text, isError=false){
-  adminMessage.textContent = text;
-  adminMessage.style.color = isError ? "#ff9b9b" : "var(--cyan)";
-}
-function resetServiceForm(){
-  document.getElementById("serviceForm").reset();
-  document.getElementById("serviceId").value = "";
-  document.getElementById("serviceActive").checked = true;
-  document.getElementById("serviceFormTitle").textContent = "Tambah layanan baru";
-  document.getElementById("saveService").textContent = "Simpan layanan";
-  setAdminMessage("");
-}
-function showAdminPanel(show){
-  if(!isCurrentAdmin || !adminPanel) return;
-  adminPanel.classList.toggle("visible", !!show);
-  document.getElementById("dashboard").style.display = show ? "none" : "block";
-  if(show){ loadAdminOverview(); loadAdminServices(); loadAdminDeposits(); }
-}
-
-function renderAdminServicesFiltered(){
-  const box = document.getElementById("adminServiceList");
-  if(!adminServicesCache.length){
-    box.innerHTML = empty("Belum ada layanan.");
-    return;
-  }
-  const qVal = document.getElementById("adminServiceSearch").value;
-  const catVal = document.getElementById("adminCategoryFilter").value;
-  const {filtered, groups} = groupAndSortServices(adminServicesCache, "ALL", catVal, qVal);
-  if(!filtered.length){
-    box.innerHTML = empty("Tidak ada layanan yang cocok dengan pencarian.");
-    return;
-  }
-  box.innerHTML = groups.map(([cat, items])=>
-    '<div class="categoryGroup">'+
-      '<div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div>'+
-      '<div style="padding:0 14px">'+
-        items.map(s=>`
-          <div class="adminService">
-            <div>
-              <strong>${esc(s.name)}</strong>
-              <small>ID: ${esc(s.supplier_service_id??s.id)} · ${esc(s.description || "Tanpa deskripsi")} · ${money(s.price_idr)} · ${s.is_active ? "Tampil di katalog" : "Disembunyikan dari katalog"}</small>
-            </div>
-            <div class="adminServiceActions">
-              <button class="btn" type="button" data-edit-service="${esc(s.id)}">Edit</button>
-              <button class="btn" type="button" data-toggle-service="${esc(s.id)}" data-active="${s.is_active ? "true" : "false"}">${s.is_active ? "Nonaktifkan" : "Aktifkan"}</button>
-              <button class="btn" type="button" data-delete-service="${esc(s.id)}">Hapus</button>
-            </div>
-          </div>`).join("")+
-      '</div>'+
-    '</div>'
-  ).join("");
-
-  box.querySelectorAll("[data-edit-service]").forEach(b => b.addEventListener("click", () => {
-    const s = adminServicesCache.find(x => String(x.id) === String(b.dataset.editService));
-    if(!s) return;
-    document.getElementById("serviceId").value = s.id;
-    document.getElementById("serviceName").value = s.name;
-    document.getElementById("serviceDescription").value = s.description || "";
-    document.getElementById("servicePrice").value = s.price_idr;
-    document.getElementById("serviceActive").checked = !!s.is_active;
-    document.getElementById("serviceFormTitle").textContent = "Edit layanan";
-    document.getElementById("saveService").textContent = "Simpan perubahan";
-    setAdminMessage("Mode edit: " + s.name);
-    document.getElementById("serviceForm").scrollIntoView({behavior:"smooth",block:"start"});
+function renderAdminDeposits(rows){
+  const box=document.getElementById("adminDepositList");
+  if(!rows.length){box.innerHTML=empty("Belum ada deposit.");return;}
+  box.innerHTML=rows.map(x=>'<div class="adminService"><div><strong>'+esc(x.customer)+' · '+money(x.amount_idr)+'</strong><small>'+esc(x.status)+' · '+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+'</small></div><div class="adminServiceActions">'+(x.status==="pending"?'<button class="btn primary" type="button" data-approve="'+esc(x.id)+'">Setujui &amp; Tambah Saldo</button><button class="btn" type="button" data-reject="'+esc(x.id)+'">Tolak</button>':'<span class="statusTag">'+esc(x.status)+'</span>')+'</div></div>').join("");
+  box.querySelectorAll("[data-approve]").forEach(btn=>btn.addEventListener("click",async()=>{
+    if(!confirm("Setujui deposit ini?"))return;
+    const {error}=await client.rpc("approve_deposit",{p_deposit_id:btn.dataset.approve});
+    if(error)alert(error.message);else{await Promise.all([loadAdminDeposits(),loadAdminOverview(),loadDashboard()]);}
   }));
-  box.querySelectorAll("[data-toggle-service]").forEach(b => b.addEventListener("click", async () => {
-    const next = b.dataset.active !== "true";
-    const {error} = await client.from("services").update({is_active:next}).eq("id",b.dataset.toggleService);
-    if(error) setAdminMessage("Gagal mengubah status: " + error.message,true);
-    else { setAdminMessage("Status layanan berhasil diperbarui."); await loadAdminServices(); await loadDashboard(); }
-  }));
-  box.querySelectorAll("[data-delete-service]").forEach(b => b.addEventListener("click", async () => {
-    if(!confirm("Hapus layanan ini? Tindakan ini tidak dapat dibatalkan.")) return;
-    const {error} = await client.from("services").delete().eq("id",b.dataset.deleteService);
-    if(error) setAdminMessage("Gagal menghapus layanan: " + error.message,true);
-    else { setAdminMessage("Layanan berhasil dihapus."); await loadAdminServices(); await loadDashboard(); }
+  box.querySelectorAll("[data-reject]").forEach(btn=>btn.addEventListener("click",async()=>{
+    if(!confirm("Tolak deposit ini?"))return;
+    const {error}=await client.from("deposits").update({status:"rejected"}).eq("id",btn.dataset.reject).eq("status","pending");
+    if(error)alert(error.message);else{await Promise.all([loadAdminDeposits(),loadAdminOverview(),loadDashboard()]);}
   }));
 }
-
+async function loadAdminDeposits(){
+  const [d,p]=await Promise.all([client.from("deposits").select("id,user_id,amount_idr,status,payment_provider,provider_reference,created_at").order("created_at",{ascending:false}).limit(200),client.from("profiles").select("id,display_name")]);
+  if(d.error){setList("adminDepositList",empty(d.error.message));return;}
+  const names=new Map((p.data||[]).map(x=>[x.id,x.display_name]));
+  adminDepositRows=(d.data||[]).map(x=>({...x,customer:names.get(x.user_id)||"Pelanggan"}));
+  renderAdminDeposits(adminDepositRows);
+}
+async function loadAdminOrders(){
+  const [o,p,s]=await Promise.all([client.from("orders").select("id,user_id,service_id,target_url,quantity,total_price_idr,status,created_at").order("created_at",{ascending:false}).limit(200),client.from("profiles").select("id,display_name"),client.from("services").select("id,name")]);
+  if(o.error){setList("adminOrderList",empty(o.error.message));return;}
+  const names=new Map((p.data||[]).map(x=>[x.id,x.display_name])),svcs=new Map((s.data||[]).map(x=>[x.id,x.name]));
+  adminOrderRows=(o.data||[]).map(x=>({...x,customer:names.get(x.user_id)||"Pelanggan",service:svcs.get(x.service_id)||"Layanan"}));
+  setList("adminOrderList",adminOrderRows.length?adminOrderRows.map(x=>'<div class="adminService"><div><strong>'+esc(x.service)+' · '+money(x.total_price_idr)+'</strong><small>'+esc(x.customer)+' · '+esc(x.target_url)+' · '+esc(x.status)+'</small></div></div>').join(""):empty("Belum ada pesanan."));
+}
 async function loadAdminServices(){
-  if(!client || !isCurrentAdmin) return;
-  const box = document.getElementById("adminServiceList");
-  box.innerHTML = '<p class="loadState">Memuat daftar layanan...</p>';
-  const {data,error} = await fetchAllServicesRows(false);
-  if(error){box.innerHTML = empty("Gagal memuat layanan: " + error.message);return;}
-  adminServicesCache = data || [];
-  populateCategorySelect(document.getElementById("adminCategoryFilter"), adminServicesCache);
-  renderAdminServicesFiltered();
+  const res=await fetchAllServicesRows(false);
+  if(res.error){setList("adminServiceList",empty(res.error.message));return;}
+  adminServicesCache=res.data||[];
+  populateCategorySelect(document.getElementById("adminCategoryFilter"),adminServicesCache);
+  const {groups}=groupAndSortServices(adminServicesCache,"ALL",document.getElementById("adminCategoryFilter").value,document.getElementById("adminServiceSearch").value);
+  setList("adminServiceList",groups.map(([cat,items])=>'<div class="categoryGroup"><div class="categoryHeader"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div><div style="padding:0 14px">'+items.map(s=>'<div class="adminService"><div><strong>'+esc(s.name)+'</strong><small>'+money(s.price_idr)+' · '+(s.is_active?"Aktif":"Nonaktif")+'</small></div><div class="adminServiceActions"><button class="btn" type="button" data-toggle-s="'+esc(s.id)+'" data-a="'+s.is_active+'">'+(s.is_active?"Nonaktifkan":"Aktifkan")+'</button></div></div>').join("")+'</div></div>').join(""));
+  document.querySelectorAll("[data-toggle-s]").forEach(b=>b.addEventListener("click",async()=>{
+    await client.from("services").update({is_active:b.dataset.a!=="true"}).eq("id",b.dataset.toggleS);
+    await loadAdminServices();await loadDashboard();
+  }));
 }
 
-document.getElementById("adminServiceSearch").addEventListener("input",renderAdminServicesFiltered);
-document.getElementById("adminCategoryFilter").addEventListener("change",renderAdminServicesFiltered);
+// Init aman
+document.addEventListener("DOMContentLoaded",()=>{
+  setMode("login");
+  const waUrl=buildWaUrl("Halo Admin SOSMEDIA, saya butuh bantuan terkait akun / deposit / pesanan.");
+  ["waSupportHeroBtn","waSupportDashBtn","waSupportDepositBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waUrl;});
 
-document.getElementById("serviceForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  if(!isCurrentAdmin){setAdminMessage("Akses Admin tidak tersedia.",true);return;}
-  const id = document.getElementById("serviceId").value;
-  const payload = {
-    name: document.getElementById("serviceName").value.trim(),
-    description: document.getElementById("serviceDescription").value.trim() || null,
-    price_idr: Number(document.getElementById("servicePrice").value),
-    is_active: document.getElementById("serviceActive").checked
-  };
-  if(!payload.name || !Number.isSafeInteger(payload.price_idr) || payload.price_idr < 0){
-    setAdminMessage("Periksa nama dan harga.",true);return;
+  const qImg=document.getElementById("qrisImage");
+  if(qImg){
+    qImg.addEventListener("error",()=>{qImg.style.display="none";document.getElementById("qrisFallback").style.display="block";});
+    qImg.src=QRIS_IMAGE_PATH;
   }
-  const button = document.getElementById("saveService");
-  button.disabled = true; setAdminMessage("Menyimpan...");
-  const result = id
-    ? await client.from("services").update(payload).eq("id",id)
-    : await client.from("services").insert(payload);
-  button.disabled = false;
-  if(result.error){setAdminMessage("Gagal menyimpan: " + result.error.message,true);return;}
-  setAdminMessage(id ? "Perubahan layanan berhasil disimpan." : "Layanan baru berhasil ditambahkan.");
-  resetServiceForm();
-  await loadAdminServices();
-  await loadDashboard();
-});
-document.getElementById("resetServiceForm").addEventListener("click",resetServiceForm);
-document.getElementById("reloadAdminServices").addEventListener("click",loadAdminServices);
-document.getElementById("adminToggle").addEventListener("click",()=>showAdminPanel(true));
-document.getElementById("backToCustomer").addEventListener("click",()=>showAdminPanel(false));
 
-document.getElementById("syncPrm4uCatalog").addEventListener("click", async () => {
-  const button = document.getElementById("syncPrm4uCatalog");
-  const message = document.getElementById("syncPrm4uMessage");
-  if (!client || !isCurrentAdmin) {message.textContent = "Akses hanya
+  document.getElementById("copyBcaBtn")?.addEventListener("click",e=>{e.stopPropagation();copyText("7410945791","No. rekening BCA disalin");});
+  document.getElementById("copyDanaBtn")?.addEventListener("click",e=>{e.stopPropagation();copyText("081391707904","Nomor DANA disalin");});
+  document.querySelectorAll("[data-pay-card]").forEach(c=>c.addEventListener("click",()=>syncPaymentSelection(c.dataset.payCard)));
+  document.getElementById("depositProvider")?.addEventListener("change",e=>syncPaymentSelection(e.target.value));
+  syncPaymentSelection("QRIS");
+
+  document.getElementById("loginTab")?.addEventListener("click",()=>setMode("login"));
+  document.getElementById("signupTab")?.addEventListener("click",()=>setMode("signup"));
+  document.querySelectorAll("[data-coming-soon]").forEach(b=>b.addEventListener("click",()=>alert("Silakan login ke akun SOSMEDIA untuk memesan layanan.")));
+  document.getElementById("search")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#cards .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none");});
+
+  try{
+    if(window.supabase?.createClient){
+      client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+      client.auth.getSession().then(({data,error})=>{if(error)setAuthMessage(error.message,true);showSession(data?.session||null);});
+      client.auth.onAuthStateChange((_ev,session)=>showSession(session));
+    }else{
+      setAuthMessage("SDK Supabase belum termuat. Cek koneksi internet atau adblocker.",true);
+    }
+  }catch(err){
+    setAuthMessage("Gagal inisialisasi Supabase: "+err.message,true);
+  }
+
+  document.getElementById("authForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const email=document.getElementById("email").value.trim();
+    const password=document.getElementById("password").value;
+    const btn=document.getElementById("submit");
+    if(!client){setAuthMessage("Supabase belum terhubung. Coba refresh halaman.",true);return;}
+    btn.disabled=true;
+    setAuthMessage("Memproses...");
+    try{
+      const r=mode==="login"
+        ?await client.auth.signInWithPassword({email,password})
+        :await client.auth.signUp({email,password,options:{data:{display_name:document.getElementById("name").value.trim()},emailRedirectTo:window.location.origin+"/"}});
+      if(r.error)setAuthMessage(r.error.message,true);
+      else if(mode==="signup")setAuthMessage("Pendaftaran berhasil. Silakan periksa email untuk konfirmasi.");
+      else{setAuthMessage("Berhasil masuk ke SOSMEDIA.");showSession(r.data?.session||null);}
+    }catch(err){
+      setAuthMessage("Error login: "+(err.message||"Terjadi kesalahan."),true);
+    }finally{
+      btn.disabled=false;
+    }
+  });
+
+  const logoutAction=async()=>{
+    if(!client)return;
+    await client.auth.signOut();
+    showSession(null);
+    setAuthMessage("Kamu sudah keluar dari SOSMEDIA.");
+  };
+  document.getElementById("logoutBtn")?.addEventListener("click",logoutAction);
+  document.getElementById("dashboardLogout")?.addEventListener("click",logoutAction);
+  document.getElementById("refreshDashboard")?.addEventListener("click",loadDashboard);
+
+  document.getElementById("depositForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const msgEl=document.getElementById("depositMessage"),btn=document.getElementById("submitDepositBtn");
+    if(!client||!currentUser){msgEl.textContent="Silakan login terlebih dahulu.";return;}
+    const amount=Number(document.getElementById("depositAmount").value);
+    const provider=document.getElementById("depositProvider").value;
+    const ref=document.getElementById("depositRef").value.trim();
+    if(!Number.isFinite(amount)||amount<5000){msgEl.textContent="Minimal deposit Rp 5.000.";return;}
+    btn.disabled=true;msgEl.textContent="Menyimpan deposit...";
+    try{
+      const {data,error}=await client.from("deposits").insert({user_id:currentUser.id,amount_idr:Math.round(amount),payment_provider:provider,provider_reference:ref,status:"pending"}).select("id,amount_idr,payment_provider,provider_reference").single();
+      if(error)throw error;
+      const waText=["Halo Admin SOSMEDIA, ada pengajuan deposit manual:","ID Deposit: "+data.id,"Email: "+(currentUser.email||"-"),"Nominal: "+money(data.amount_idr),"Metode: "+data.payment_provider,"Referensi: "+data.provider_reference].join("\n");
+      msgEl.innerHTML='Deposit tercatat (<strong>pending</strong>). <a class="btn wa" style="padding:5px 10px;font-size:11px;margin-left:6px" href="'+esc(buildWaUrl(waText))+'" target="_blank" rel="noopener">Buka WhatsApp Admin</a>';
+      window.open(buildWaUrl(waText),"_blank","noopener");
+      document.getElementById("depositForm").reset();syncPaymentSelection("QRIS");await loadDashboard();
+    }catch(err){msgEl.textContent="Gagal menyimpan deposit: "+err.message;}finally{btn.disabled=false;}
+  });
+
+  document.getElementById("orderQuantity")?.addEventListener("input",updateOrderEstimate);
+  document.getElementById("submitOrderBtn")?.addEventListener("click",async()=>{
+    const msgEl=document.getElementById("orderMessage"),btn=document.getElementById("submitOrderBtn");
+    const targetUrl=document.getElementById("orderTargetUrl").value.trim(),quantity=Number(document.getElementById("orderQuantity").value);
+    if(!selectedOrderService||!targetUrl){msgEl.textContent="Pilih layanan dan isi link target.";return;}
+    btn.disabled=true;msgEl.textContent="Memproses pesanan...";
+    try{
+      const {data,error}=await client.functions.invoke("prm4u-create-order",{body:{service_id:selectedOrderService.id,target_url:targetUrl,quantity}});
+      if(error)throw error;if(!data?.success)throw new Error(data?.message||"Gagal");
+      msgEl.textContent="Pesanan berhasil! ID Supplier: #"+data.supplier_order_id;
+      document.getElementById("orderTargetUrl").value="";await loadDashboard();
+    }catch(err){msgEl.textContent="Gagal: "+err.message;}finally{btn.disabled=false;}
+  });
+
+  document.querySelectorAll("#dashPlatformBar button").forEach(btn=>btn.addEventListener("click",()=>{
+    dashSelectedPlatform=btn.dataset.platform||"ALL";
+    document.querySelectorAll("#dashPlatformBar button").forEach(b=>b.classList.toggle("active",b===btn));
+    renderCustomerCatalog();
+  }));
+  document.getElementById("dashServiceSearch")?.addEventListener("input",renderCustomerCatalog);
+  document.getElementById("dashCategoryFilter")?.addEventListener("change",renderCustomerCatalog);
+  document.getElementById("dashResetFilter")?.addEventListener("click",()=>{dashSelectedPlatform="ALL";document.getElementById("dashServiceSearch").value="";document.getElementById("dashCategoryFilter").value="ALL";renderCustomerCatalog();});
+
+  document.getElementById("adminToggle")?.addEventListener("click",()=>showAdminPanel(true));
+  document.getElementById("backToCustomer")?.addEventListener("click",()=>showAdminPanel(false));
+  document.getElementById("refreshAdminOverview")?.addEventListener("click",loadAdminOverview);
+  document.getElementById("loadAdminCustomers")?.addEventListener("click",loadAdminCustomers);
+  document.getElementById("reloadAdminDeposits")?.addEventListener("click",loadAdminDeposits);
+  document.getElementById("reloadAdminOrders")?.addEventListener("click",loadAdminOrders);
+  document.getElementById("reloadAdminServices")?.addEventListener("click",loadAdminServices);
+  document.getElementById("showDeposits")?.addEventListener("click",()=>{document.getElementById("adminDepositsSection").classList.add("active");document.getElementById("adminOrdersSection").classList.remove("active");document.getElementById("showDeposits").classList.add("active");document.getElementById("showOrders").classList.remove("active");loadAdminDeposits();});
+  document.getElementById("showOrders")?.addEventListener("click",()=>{document.getElementById("adminOrdersSection").classList.add("active");document.getElementById("adminDepositsSection").classList.remove("active");document.getElementById("showOrders").classList.add("active");document.getElementById("showDeposits").classList.remove("active");loadAdminOrders();});
+  document.getElementById("depositSearch")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();renderAdminDeposits(adminDepositRows.filter(x=>[x.customer,x.status,x.payment_provider,x.provider_reference].join(" ").toLowerCase().includes(q)));});
+  document.getElementById("adminServiceSearch")?.addEventListener("input",loadAdminServices);
+  document.getElementById("adminCategoryFilter")?.addEventListener("change",loadAdminServices);
+  document.getElementById("resetServiceForm")?.addEventListener("click",()=>{document.getElementById("serviceForm").reset();document.getElementById("serviceId").value="";});
+  document.getElementById("serviceForm")?.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const payload={name:document.getElementById("serviceName").value.trim(),description:document.getElementById("serviceDescription").value.trim()||null,price_idr:Number(document.getElementById("servicePrice").value),is_active:document.getElementById("serviceActive").checked};
+    const {error}=await client.from("services").insert(payload);
+    document.getElementById("adminMessage").textContent=error?error.message:"Layanan disimpan.";
+    if(!error){document.getElementById("serviceForm").reset();await loadAdminServices();await loadDashboard();}
+  });
+  document.getElementById("syncPrm4uCatalog")?.addEventListener("click",async()=>{
+    const msg=document.getElementById("syncPrm4uMessage");msg.textContent="Menyinkronkan...";
+    try{const {data,error}=await client.functions.invoke("prm4u-sync-catalog",{body:{}});if(error)throw error;msg.textContent="Berhasil: "+(data?.synced||0)+" layanan.";await loadAdminServices();await loadDashboard();}
+    catch(err){msg.textContent="Gagal: "+err.message;}
+  });
+});
+</script>
+</body></html>
