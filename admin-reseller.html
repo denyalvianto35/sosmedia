@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Reseller & Markup PRM4U — SOSMEDIA</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-text: #052e16;
+      --amber: #f59e0b;
+      --amber-text: #1c1917;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 22px; margin: 0; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    input, button {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    input {
+      background: var(--bg);
+      color: var(--text);
+      width: 100%;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+      background: var(--green);
+      color: var(--green-text);
+    }
+    button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    button.warn { background: var(--amber); color: var(--amber-text); }
+    button.danger { background: var(--red); color: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat .k { font-size: 12px; color: var(--muted); }
+    .stat .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .b-admin { background: rgba(245, 158, 11, .18); color: #fcd34d; }
+    .b-reseller { background: rgba(16, 185, 129, .18); color: #6ee7b7; }
+    .b-expired { background: rgba(239, 68, 68, .18); color: #fca5a5; }
+    .b-customer { background: rgba(148, 163, 184, .18); color: #cbd5e1; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--card-2);
+      font-size: 13px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #e2e8f0;
+      margin: 8px 0 0;
+    }
+    a { color: #6ee7b7; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Panel Admin Reseller &amp; Markup PRM4U</h1>
+        <div class="sub">Reseller aktif: <strong>1.2x (+20%)</strong> &bull; Customer / Expired: <strong>1.5x (+50%)</strong> &bull; Role <strong>admin</strong> dikunci</div>
+      </div>
+      <a href="./index.html">&larr; Kembali ke Beranda</a>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <input id="sbUrl" placeholder="Supabase Project URL (https://xxx.supabase.co)" />
+        <input id="sbKey" placeholder="Supabase Anon Key" />
+      </div>
+      <div class="row">
+        <button class="secondary" type="button" onclick="connectSb()">Simpan Koneksi</button>
+        <button class="secondary" type="button" onclick="clearSaved()">Hapus Simpanan Lokal</button>
+      </div>
+
+      <div class="grid" style="margin-top: 12px;">
+        <input id="email" type="email" placeholder="Email Admin" autocomplete="username" />
+        <input id="password" type="password" placeholder="Password Admin" autocomplete="current-password" />
+      </div>
+      <div class="row">
+        <button type="button" onclick="loginAdmin()">Login Admin</button>
+        <button class="secondary" type="button" onclick="loadUsers()">Refresh User</button>
+        <button class="danger" type="button" onclick="logoutAdmin()">Logout</button>
+      </div>
+
+      <div id="status" class="status">Siap. Masukkan URL &amp; Anon Key Supabase, lalu login admin.</div>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <input id="searchInput" placeholder="Cari nama atau ID user..." oninput="renderTable()" />
+        <input id="modalPrm4u" type="number" min="0" step="100" placeholder="Simulasi Modal PRM4U (misal: 10000)" oninput="renderTable()" />
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="k">Total User</div><div class="v" id="stTotal">0</div></div>
+        <div class="stat"><div class="k">Admin (Terkunci)</div><div class="v" id="stAdmin">0</div></div>
+        <div class="stat"><div class="k">Reseller Aktif</div><div class="v" id="stReseller">0</div></div>
+        <div class="stat"><div class="k">Customer</div><div class="v" id="stCustomer">0</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Masa Aktif Reseller</th>
+              <th>Simulasi Jual</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="5" class="muted">Belum ada data user. Silakan login admin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Catatan Keamanan RLS Supabase (Jalankan di SQL Editor)</strong>
+      <div class="sub">Karena file HTML ini memakai Anon Key di browser, pastikan RLS aktif dan akun <code>admin</code> tidak bisa mengubah baris <code>admin</code>.</div>
+      <pre>ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "admin_update_profiles_non_admin" ON public.profiles;
+CREATE POLICY "admin_update_profiles_non_admin"
+ON public.profiles
+FOR UPDATE
+TO authenticated
+USING (
+  EXISTS (
+    SELECT 1 FROM public.profiles p
+    WHERE p.id = auth.uid() AND p.role = 'admin'
+  )
+  AND role &lt;&gt; 'admin'
+)
+WITH CHECK (
+  role IN ('customer', 'reseller')
+);</pre>
+    </div>
+  </div>
+
+  <script>
+    let sb = null;
+    let users = [];
+    let currentAdminId = null;
+
+    function setStatus(text) {
+      document.getElementById('status').textContent = text;
+    }
+
+    function connectSb() {
+      const url = document.getElementById('sbUrl').value.trim();
+      const key = document.getElementById('sbKey').value.trim();
+      if (!url || !key) {
+        setStatus('Isi Supabase Project URL dan Anon Key terlebih dahulu.');
+        return false;
+      }
+      localStorage.setItem('sosmedia_sb_url', url);
+      localStorage.setItem('sosmedia_sb_key', key);
+      sb = window.supabase.createClient(url, key);
+      setStatus('Koneksi Supabase tersimpan.');
+      return true;
+    }
+
+    function clearSaved() {
+      localStorage.removeItem('sosmedia_sb_url');
+      localStorage.removeItem('sosmedia_sb_key');
+      document.getElementById('sbUrl').value = '';
+      document.getElementById('sbKey').value = '';
+      sb = null;
+      setStatus('Koneksi lokal dihapus.');
+    }
+
+    async function loginAdmin() {
+      if (!sb && !connectSb()) return;
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!email || !password) {
+        setStatus('Masukkan email dan password admin.');
+        return;
+      }
+
+      setStatus('Memproses login...');
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        setStatus('Login gagal: ' + error.message);
+        return;
+      }
+
+      const { data: me, error: meErr } = await sb
+        .from('profiles')
+        .select('id, role')
+        .eq('id', data.user.id)
+        .single();
+
+      if (meErr || me?.role !== 'admin') {
+        currentAdminId = null;
+        setStatus('Akun ini bukan admin. Akses panel ditolak.');
+        return;
+      }
+
+      currentAdminId = me.id;
+      setStatus('Login admin berhasil (' + email + ').');
+      await loadUsers();
+    }
+
+    async function logoutAdmin() {
+      if (sb) await sb.auth.signOut();
+      currentAdminId = null;
+      users = [];
+      renderStats();
+      document.getElementById('tbody').innerHTML =
+        '<tr><td colspan="5" class="muted">Sudah logout.</td></tr>';
+      setStatus('Berhasil logout.');
+    }
+
+    function isActiveReseller(u) {
+      if (u.role !== 'reseller' || !u.reseller_expired_at) return false;
+      return new Date(u.reseller_expired_at).getTime() > Date.now();
+    }
+
+    function getMultiplier(u) {
+      if (u.role === 'admin') return 1.2;
+      return isActiveReseller(u) ? 1.2 : 1.5;
+    }
+
+    function remainingDays(expiredAt) {
+      if (!expiredAt) return null;
+      const diff = new Date(expiredAt).getTime() - Date.now();
+      if (diff <= 0) return 0;
+      return Math.ceil(diff / 86400000);
+    }
+
+    async function loadUsers() {
+      if (!sb && !connectSb()) return;
+      const { data, error } = await sb
+        .from('profiles')
+        .select('id, display_name, role, reseller_expired_at, created_at')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        setStatus('Gagal memuat user: ' + error.message);
+        return;
+      }
+
+      users = data || [];
+      renderStats();
+      renderTable();
+      setStatus('Berhasil memuat ' + users.length + ' user.');
+    }
+
+    async function setReseller(userId, currentExp) {
+      const target = users.find((u) => u.id === userId);
+      if (!target || target.role === 'admin') {
+        setStatus('Role admin dikunci dan tidak dapat diubah.');
+        return;
+      }
+
+      const now = Date.now();
+      const oldExp = currentExp ? new Date(currentExp).getTime() : 0;
+      const base = oldExp > now ? oldExp : now;
+      const nextExp = new Date(base + 30 * 86400000).toISOString();
+
+      const { error } = await sb
+        .from('profiles')
+        .update({ role: 'reseller', reseller_expired_at: nextExp })
+        .eq('id', userId)
+        .neq('role', 'admin');
+
+      if (error) {
+        setStatus('Gagal mengaktifkan/memperpanjang reseller: ' + error.message);
+        return;
+      }
+
+      setStatus('Reseller aktif/diperpanjang +30 hari untuk ' + (target.display_name || userId) + '.');
+      await loadUsers();
+    }
+
+    async function downgradeCustomer(userId) {
+      const target = users.find((u) => u.id === userId);
+      if (!target || target.role === 'admin') {
+        setStatus('Role admin dikunci dan tidak dapat diturunkan.');
+        return;
+      }
+
+      const { error } = await sb
+        .from('profiles')
+        .update({ role: 'customer', reseller_expired_at: null })
+        .eq('id', userId)
+        .neq('role', 'admin');
+
+      if (error) {
+        setStatus('Gagal menurunkan ke customer: ' + error.message);
+        return;
+      }
+
+      setStatus('User ' + (target.display_name || userId) + ' diturunkan ke customer.');
+      await loadUsers();
+    }
+
+    function renderStats() {
+      const adminCount = users.filter((u) => u.role === 'admin').length;
+      const resellerCount = users.filter((u) => isActiveReseller(u)).length;
+      const customerCount = users.filter((u) => u.role !== 'admin' && !isActiveReseller(u)).length;
+
+      document.getElementById('stTotal').textContent = users.length;
+      document.getElementById('stAdmin').textContent = adminCount;
+      document.getElementById('stReseller').textContent = resellerCount;
+      document.getElementById('stCustomer').textContent = customerCount;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('tbody');
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const modal = Number(document.getElementById('modalPrm4u').value || 0);
+
+      const filtered = users.filter((u) => {
+        if (!q) return true;
+        return (
+          (u.display_name || '').toLowerCase().includes(q) ||
+          (u.id || '').toLowerCase().includes(q) ||
+          (u.role || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="muted">Tidak ada user yang cocok.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((u) => {
+        const isAdmin = u.role === 'admin';
+        const activeRes = isActiveReseller(u);
+        const isExpiredRes = u.role === 'reseller' && !activeRes;
+        const mult = getMultiplier(u);
+
+        const badgeClass = isAdmin
+          ? 'b-admin'
+          : activeRes
+          ? 'b-reseller'
+          : isExpiredRes
+          ? 'b-expired'
+          : 'b-customer';
+
+        const badgeText = isAdmin
+          ? 'admin (terkunci)'
+          : activeRes
+          ? 'reseller aktif'
+          : isExpiredRes
+          ? 'reseller expired'
+          : 'customer';
+
+        const expText = isAdmin
+          ? '<span class="muted">Dikunci</span>'
+          : u.reseller_expired_at
+          ? `${escapeHtml(new Date(u.reseller_expired_at).toLocaleDateString('id-ID'))}<br><span class="muted">Sisa ${remainingDays(u.reseller_expired_at)} hari</span>`
+          : '<span class="muted">-</span>';
+
+        const sellText = modal > 0
+          ? `<strong>Rp ${Math.ceil(modal * mult).toLocaleString('id-ID')}</strong><br><span class="muted">(${mult}x)</span>`
+          : `${mult}x (${mult === 1.2 ? '+20%' : '+50%'})`;
+
+        const expParam = u.reseller_expired_at ? `'${escapeHtml(u.reseller_expired_at)}'` : 'null';
+        const actionHtml = isAdmin
+          ? '<span class="muted">Role admin tidak bisa diubah</span>'
+          : `
+            <div class="actions">
+              <button type="button" onclick="setReseller('${escapeHtml(u.id)}', ${expParam})">
+                ${u.role === 'reseller' ? 'Perpanjang +30 Hari' : 'Jadikan Reseller'}
+              </button>
+              ${u.role === 'reseller'
+                ? `<button type="button" class="warn" onclick="downgradeCustomer('${escapeHtml(u.id)}')">Turunkan ke Customer</button>`
+                : ''}
+            </div>
+          `;
+
+        return `
+          <tr>
+            <td>
+              <strong>${escapeHtml(u.display_name || 'Tanpa Nama')}</strong><br>
+              <span class="muted">${escapeHtml(u.id)}</span>
+            </td>
+            <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+            <td>${expText}</td>
+            <td>${sellText}</td>
+            <td>${actionHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const savedUrl = localStorage.getItem('sosmedia_sb_url') || '';
+      const savedKey = localStorage.getItem('sosmedia_sb_key') || '';
+      document.getElementById('sbUrl').value = savedUrl;
+      document.getElementById('sbKey').value = savedKey;
+      if (savedUrl && savedKey) {
+        sb = window.supabase.createClient(savedUrl, savedKey);
+        const { data } = await sb.auth.getSession();
+        if (data?.session?.user) {
+          const { data: me } = await sb
+            .from('profiles')
+            .select('id, role')
+            .eq('id', data.session.user.id)
+            .single();
+          if (me?.role === 'admin') {
+            currentAdminId = me.id;
+            setStatus('Sesi admin aktif (' + data.session.user.email + ').');
+            await loadUsers();
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
