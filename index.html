@@ -56,6 +56,8 @@ body.loggedIn header > .btn{display:none}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.primary{background:linear-gradient(135deg,#3892ff,#2263d8);border:0;box-shadow:0 8px 22px rgba(47,134,255,.28)}
 .btn.primary:hover:not(:disabled){box-shadow:0 12px 26px rgba(47,134,255,.38)}
+.btn.goldBtn{border-color:rgba(251,191,36,.55);background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(245,158,11,.14));color:#fde68a}
+.btn.goldBtn:hover:not(:disabled){border-color:var(--gold)}
 .btn.active{background:linear-gradient(135deg,#3892ff,#2263d8);border:0;color:#fff}
 .btn.wa{border-color:#1f8a5b;background:linear-gradient(180deg,#103b2a,#0b291d);color:#b9ffdf}
 .btn.wa:hover:not(:disabled){border-color:#34c483}
@@ -72,12 +74,13 @@ h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-1.6px;margin:
 h1 span{background:linear-gradient(90deg,#4fd4ff,#8ab8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero p{color:var(--muted);line-height:1.8;max-width:560px;font-size:15px;margin:0 0 22px}
 .heroBox{
-  border:1px solid var(--line);background:linear-gradient(155deg,rgba(20,38,62,.92),rgba(10,18,30,.96));
+  border:1px solid rgba(251,191,36,.34);background:linear-gradient(155deg,rgba(28,36,54,.94),rgba(10,18,30,.96));
   border-radius:20px;padding:24px;box-shadow:var(--shadow)
 }
-.heroBox .big{font-size:36px;font-weight:900;letter-spacing:.6px;color:var(--cyan)}
-.heroBox p{font-size:13px;margin:8px 0 18px;color:#a5b8d0}
-.pillrow{display:flex;flex-wrap:wrap;gap:8px}
+.heroBox .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.4);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.heroBox .big{font-size:28px;font-weight:900;letter-spacing:.2px;color:#fde68a}
+.heroBox p{font-size:13px;margin:8px 0 16px;color:#b8c8dc;line-height:1.65}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .pill{font-size:11px;font-weight:600;padding:7px 11px;border:1px solid #2b415d;background:rgba(9,17,29,.7);border-radius:999px;color:#cfe2f7}
 
 .sectionHead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 18px}
@@ -104,7 +107,7 @@ h1 span{background:linear-gradient(90deg,#4fd4ff,#8ab8ff);-webkit-background-cli
 .card h3{margin:14px 0 6px;font-size:17px}.card p{color:var(--muted);font-size:12px;line-height:1.65;min-height:38px;margin:0}
 .cardBottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)}.price{font-size:11px;color:#9fb2c8}.card button{font-size:11px;padding:8px 12px}
 
-.notice{border:1px solid #28577f;background:linear-gradient(90deg,rgba(16,43,67,.85),rgba(12,28,45,.85));color:#cde8ff;padding:14px 18px;border-radius:12px;font-size:12px;line-height:1.7;margin:0 0 48px}
+.notice{border:1px solid #28577f;background:linear-gradient(90deg,rgba(16,43,67,.85),rgba(12,28,45,.85));color:#cde8ff;padding:14px 18px;border-radius:12px;font-size:12px;line-height:1.7;margin:0 0 48px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
 .auth{border-top:1px solid var(--line-soft);padding:42px 0 50px}
 .authInner{max-width:460px;margin:auto;border:1px solid var(--line);background:linear-gradient(155deg,#14253c,#0b1422);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
@@ -140,6 +143,8 @@ body.role-reseller .dashCard::before{background:linear-gradient(90deg,var(--gold
 body.role-reseller .dashCard .amount{color:var(--gold)}
 .dashNotice{margin-top:18px;border:1px solid #28577f;background:#0e253a;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7}
 .dashNotice.warn{border-color:#9e731c;background:#291f09;color:#ffe7b0}
+.resellerBanner{margin-top:16px;border:1px solid rgba(251,191,36,.42);background:linear-gradient(135deg,rgba(46,35,12,.72),rgba(13,24,38,.95));border-radius:15px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.resellerBanner strong{display:block;font-size:15px;color:#fde68a}.resellerBanner p{margin:4px 0 0;font-size:12px;color:#cfe0f3;line-height:1.6}
 @media(max-width:760px){.dashGrid{grid-template-columns:1fr}}
 
 .dashSection{margin-top:20px;border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
@@ -272,11 +277,20 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     </div>
   </div>
   <div class="dashGrid">
-    <article class="dashCard"><small>SALDO WALLET</small><h3 class="amount mono" id="walletBalance">Memuat...</h3><p>Saldo akun dari database.</p></article>
-    <article class="dashCard"><small>TIER HARGA</small><h3 class="mono" id="pricingTierSummary">Member (+50% PRM4U)</h3><p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong></p></article>
+    <article class="dashCard"><small>SALDO WALLET</small><h3 class="amount mono" id="walletBalance">Memuat...</h3><p>Saldo akun siap digunakan untuk pemesanan.</p></article>
+    <article class="dashCard"><small>TIER AKUN</small><h3 class="mono" id="pricingTierSummary">Member</h3><p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong></p></article>
     <article class="dashCard"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat.</p></article>
   </div>
-  <div class="dashSection"><h3>Informasi akun</h3><p class="emptyState">Nama: <strong id="dashProfileName">—</strong></p><p class="emptyState">Username: <strong class="mono" id="dashProfileUsername">—</strong></p><p class="emptyState">Email: <strong id="dashEmail">—</strong></p><p class="emptyState">Role: <strong id="dashRoleText">customer</strong> · Status: <strong>Login aktif</strong></p></div>
+
+  <div class="resellerBanner" id="resellerUpgradeBanner">
+    <div>
+      <strong id="resellerBannerTitle">Upgrade ke Reseller — Harga Lebih Hemat</strong>
+      <p id="resellerBannerDesc">Dapatkan tarif khusus reseller yang lebih murah dibanding harga normal untuk kebutuhan rutin maupun jual kembali.</p>
+    </div>
+    <a class="btn goldBtn" id="waJoinResellerDashBtn" href="#" target="_blank" rel="noopener">Join Reseller</a>
+  </div>
+
+  <div class="dashSection"><h3>Informasi akun</h3><p class="emptyState">Nama: <strong id="dashProfileName">—</strong></p><p class="emptyState">Username: <strong class="mono" id="dashProfileUsername">—</strong></p><p class="emptyState">Email: <strong id="dashEmail">—</strong></p><p class="emptyState">Tier: <strong id="dashRoleText">Member</strong> · Status: <strong>Login aktif</strong></p></div>
 
   <div class="dashSection" id="pengaturanAkun">
     <h3>Pengaturan akun — Ubah kata sandi</h3>
@@ -295,7 +309,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
 
   <div class="dashSection">
     <h3>Input deposit manual &amp; notifikasi WhatsApp Admin</h3>
-    <p class="muted">Pilih metode pembayaran (<strong>BCA Transfer</strong> atau <strong>DANA</strong>) untuk melihat nomor tujuan transfer. Sistem otomatis menambahkan <strong>kode unik</strong> di ujung nominal (contoh: <code>10.350</code>) dan memakai <strong>username akun</strong> kamu.</p>
+    <p class="muted">Pilih metode pembayaran (<strong>BCA Transfer</strong> atau <strong>DANA</strong>) untuk melihat nomor tujuan transfer. Sistem otomatis menambahkan <strong>kode unik</strong> di ujung nominal dan memakai <strong>username akun</strong> kamu.</p>
 
     <div class="dashNotice warn" style="margin-top:0;margin-bottom:14px">
       <b>Peringatan Wajib Transfer Terlebih Dahulu:</b> Transfer sesuai <b>nominal unik yang ditampilkan</b> ke <b>nomor rekening/e-wallet sesuai metode pembayaran yang dipilih</b> sebelum menekan <b>Simpan &amp; Kirim WA Admin</b>.
@@ -346,7 +360,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   <div class="dashSection">
     <div class="sectionTopRow">
       <h3 id="catalogTitle">Katalog layanan aktif</h3>
-      <span class="statusTag" id="catalogPriceNote">Member +50% PRM4U</span>
+      <span class="statusTag" id="catalogPriceNote">Harga Member</span>
     </div>
     <div class="catalogToolbar">
       <div class="platformBar" id="dashPlatformBar">
@@ -407,7 +421,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
 </section>
 
 <section class="adminPanel" id="adminPanel">
-  <div class="adminTop"><div><div class="kicker"><i></i> AREA ADMIN</div><h2>Manajemen Layanan, Role &amp; Verifikasi</h2><p class="muted">Atur katalog, role member/reseller, dan verifikasi deposit manual SOSMEDIA.</p></div><button class="btn" type="button" id="backToCustomer">Kembali ke Dashboard</button></div>
+  <div class="adminTop"><div><div class="kicker"><i></i> AREA ADMIN</div><h2>Manajemen Layanan, Tier &amp; Verifikasi</h2><p class="muted">Atur katalog, tier akun, dan verifikasi deposit manual SOSMEDIA.</p></div><button class="btn" type="button" id="backToCustomer">Kembali ke Dashboard</button></div>
   <div class="dashSection">
     <h3>Ringkasan operasional</h3>
     <div class="adminStats">
@@ -418,10 +432,10 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
       <div class="adminStat"><small>DEPOSIT TERCATAT</small><strong class="mono" id="adminDepositCount">—</strong></div>
       <div class="adminStat"><small>LAYANAN AKTIF</small><strong class="mono" id="adminActiveServices">—</strong></div>
     </div>
-    <div class="adminSubActions"><button class="btn" type="button" id="refreshAdminOverview">Perbarui statistik</button><button class="btn primary" type="button" id="loadAdminCustomers">Muat &amp; Atur Role Pelanggan</button></div>
+    <div class="adminSubActions"><button class="btn" type="button" id="refreshAdminOverview">Perbarui statistik</button><button class="btn primary" type="button" id="loadAdminCustomers">Muat &amp; Atur Tier Pelanggan</button></div>
     <p class="adminStatus" id="adminOverviewMessage">Statistik dibaca langsung dari database.</p>
   </div>
-  <div class="dashSection"><h3>Daftar pelanggan &amp; pengaturan role (Member ↔ Reseller)</h3><div id="adminCustomerList" class="dataList"><p class="emptyState">Tekan “Muat &amp; Atur Role Pelanggan” untuk melihat data.</p></div></div>
+  <div class="dashSection"><h3>Daftar pelanggan &amp; pengaturan tier (Member ↔ Reseller)</h3><div id="adminCustomerList" class="dataList"><p class="emptyState">Tekan “Muat &amp; Atur Tier Pelanggan” untuk melihat data.</p></div></div>
   <div class="dashSection">
     <h3>Pengelolaan transaksi &amp; verifikasi deposit manual</h3>
     <div class="adminMenu"><button class="btn active" type="button" id="showDeposits">Manajemen Deposit</button><button class="btn" type="button" id="showOrders">Manajemen Pesanan</button></div>
@@ -444,7 +458,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
       <input type="hidden" id="serviceId">
       <div class="adminForm">
         <label>Nama layanan<input id="serviceName" maxlength="120" required placeholder="Contoh: Instagram Followers"></label>
-        <label>Harga Dasar / Referensi (Rupiah)<input id="servicePrice" type="number" min="0" step="1" required placeholder="Contoh: 15000"></label>
+        <label>Harga Referensi (Rupiah)<input id="servicePrice" type="number" min="0" step="1" required placeholder="Contoh: 15000"></label>
         <label class="wide">Deskripsi<textarea id="serviceDescription" maxlength="500" placeholder="Keterangan singkat layanan"></textarea></label>
         <label class="wide"><span><input id="serviceActive" type="checkbox" checked style="width:auto;margin-right:8px">Tampilkan di katalog pelanggan</span></label>
       </div>
@@ -454,7 +468,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   </div>
   <div class="dashSection">
     <h3>Semua layanan</h3>
-    <div class="adminSubActions"><button class="btn primary" type="button" id="syncPrm4uCatalog">Sinkronisasi Katalog PRM4U</button></div>
+    <div class="adminSubActions"><button class="btn primary" type="button" id="syncPrm4uCatalog">Sinkronisasi Katalog</button></div>
     <p class="adminStatus" id="syncPrm4uMessage">Katalog belum disinkronkan.</p>
     <div class="filterRow" style="margin:10px 0 12px"><input class="filterInput" id="adminServiceSearch" type="search" placeholder="Cari layanan di daftar admin..."><select class="filterSelect" id="adminCategoryFilter"><option value="ALL">Semua Kategori</option></select></div>
     <div id="adminServiceList" class="dataList"><p class="loadState">Memuat daftar layanan...</p></div>
@@ -468,13 +482,16 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   <p>Jelajahi katalog untuk Instagram, Facebook, TikTok, Twitter/X, dan YouTube dengan username otomatis, nominal unik deposit, serta pemesanan otomatis.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
     <a class="btn primary" href="#layanan">Jelajahi layanan</a>
+    <a class="btn goldBtn" id="waJoinResellerHeroBtn" href="#" target="_blank" rel="noopener">Join Reseller</a>
     <a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener">WhatsApp Admin Support</a>
   </div>
 </div>
 <div class="heroBox">
-  <div class="big">SOSMEDIA</div>
-  <p>Platform layanan digital dengan tier Member (+50%) &amp; Reseller (+20%).</p>
-  <div class="pillrow"><span class="pill">Member +50%</span><span class="pill">Reseller +20%</span><span class="pill">Otomatis PRM4U</span></div>
+  <div class="tag">Program Partner</div>
+  <div class="big">Join Reseller</div>
+  <p>Nikmati harga lebih murah dari harga normal untuk kebutuhan rutin maupun jual kembali dengan proses otomatis.</p>
+  <div class="pillrow"><span class="pill">Harga Lebih Murah</span><span class="pill">Proses Otomatis</span><span class="pill">Prioritas Support</span></div>
+  <a class="btn goldBtn" id="waJoinResellerCardBtn" href="#" target="_blank" rel="noopener" style="width:100%">Daftar Reseller via WhatsApp</a>
 </div>
 </section>
 
@@ -492,16 +509,19 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
 <article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Followers</h3><p>Kategori layanan followers TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
 <article class="card"><div class="cardTop"><span class="network">▶ YOUTUBE</span><span class="badge">KATALOG</span></div><h3>YouTube Views</h3><p>Kategori views YouTube.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
 </div>
-<div class="notice"><b>Informasi Layanan:</b> Member +50% dari PRM4U, Reseller +20% dari PRM4U. Harga otomatis menyesuaikan role akun setelah login.</div>
+<div class="notice">
+  <div><b>Program Reseller SOSMEDIA:</b> Ingin harga lebih murah dari harga normal? Ajukan upgrade akun Reseller ke Admin.</div>
+  <a class="btn goldBtn sm" id="waJoinResellerNoticeBtn" href="#" target="_blank" rel="noopener">Join Reseller</a>
+</div>
 </section>
 
 <section class="auth" id="akun"><div class="authInner">
   <h2 id="authTitle">Masuk ke SOSMEDIA</h2><p class="muted" id="authDesc">Login atau buat akun untuk mengakses platform.</p>
   <div class="tabs"><button type="button" id="loginTab" class="on">Masuk</button><button type="button" id="signupTab">Daftar</button></div>
-  <form id="authForm">
+  <form id="authForm" novalidate>
     <label id="nameWrap" hidden>Nama lengkap<input class="field" id="name" placeholder="Nama kamu"></label>
-    <label>Email<input class="field" id="email" type="email" placeholder="nama@email.com" required></label>
-    <label>Password<input class="field" id="password" type="password" minlength="8" placeholder="Minimal 8 karakter" required></label>
+    <label>Email<input class="field" id="email" type="email" placeholder="nama@email.com" autocomplete="email"></label>
+    <label>Password<input class="field" id="password" type="password" placeholder="Minimal 8 karakter" autocomplete="current-password"></label>
     <div class="authFooterRow" id="forgotRow">
       <button class="btn linkBtn" type="button" id="forgotPasswordBtn">Lupa kata sandi?</button>
     </div>
@@ -531,8 +551,8 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
 const SUPABASE_URL="https://dlshoadpiaivlnuuxrsk.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_yTrRQ6L47CdhV-ZA-pff5g_Zi0c1YK1";
 const ADMIN_WHATSAPP_NUMBER="6289671206291";
-const MEMBER_MARKUP_FROM_PRM4U=0.50;   // +50% dari harga PRM4U
-const RESELLER_MARKUP_FROM_PRM4U=0.20; // +20% dari harga PRM4U
+const MEMBER_MARKUP_FROM_PRM4U=0.50;
+const RESELLER_MARKUP_FROM_PRM4U=0.20;
 
 const PAYMENT_METHODS={
   "BCA Transfer":{label:"Bank BCA",number:"7410945791",holder:"A.N DENY ALVIANTO"},
@@ -544,6 +564,13 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const empty=t=>'<p class="emptyState">'+esc(t)+'</p>';
 const setList=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
 const buildWaUrl=t=>"https://wa.me/"+String(ADMIN_WHATSAPP_NUMBER).replace(/\D/g,"")+"?text="+encodeURIComponent(t);
+
+function withTimeout(promise,ms=15000){
+  return Promise.race([
+    promise,
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error("Koneksi melebihi batas waktu. Coba periksa jaringan lalu ulangi.")),ms))
+  ]);
+}
 
 function normalizeRole(role){
   const r=String(role||"customer").trim().toLowerCase();
@@ -576,12 +603,25 @@ function applyRoleDashboardUI(){
   const badge=document.getElementById("dashRoleBadge");
   badge.textContent=isReseller?"RESELLER":"MEMBER";
   badge.className="statusTag "+(isReseller?"gold":"");
-  document.getElementById("dashRoleText").textContent=currentRole;
-  document.getElementById("pricingTierSummary").textContent=isReseller?"Reseller (+20% PRM4U)":"Member (+50% PRM4U)";
+  document.getElementById("dashRoleText").textContent=isReseller?"Reseller":"Member";
+  document.getElementById("pricingTierSummary").textContent=isReseller?"Reseller":"Member";
   document.getElementById("catalogTitle").textContent=isReseller?"Katalog khusus reseller":"Katalog layanan aktif";
   const note=document.getElementById("catalogPriceNote");
-  note.textContent=isReseller?"Reseller +20% (Coret: Member +50%)":"Member +50% PRM4U";
+  note.textContent=isReseller?"Harga Reseller (Lebih Hemat)":"Harga Member";
   note.className="statusTag "+(isReseller?"gold":"");
+
+  const banner=document.getElementById("resellerUpgradeBanner");
+  if(banner){
+    if(isReseller){
+      document.getElementById("resellerBannerTitle").textContent="Status Reseller Aktif";
+      document.getElementById("resellerBannerDesc").textContent="Akun kamu sudah menikmati harga khusus reseller yang lebih hemat dibanding harga normal.";
+      document.getElementById("waJoinResellerDashBtn").style.display="none";
+    }else{
+      document.getElementById("resellerBannerTitle").textContent="Upgrade ke Reseller — Harga Lebih Hemat";
+      document.getElementById("resellerBannerDesc").textContent="Dapatkan tarif khusus reseller yang lebih murah dibanding harga normal untuk kebutuhan rutin maupun jual kembali.";
+      document.getElementById("waJoinResellerDashBtn").style.display="";
+    }
+  }
 }
 
 function statusBadgeClass(status){
@@ -669,6 +709,8 @@ function setMode(m){
   if(forgotRow)forgotRow.style.display=(m==="login"?"flex":"none");
   const sub=document.getElementById("submit");
   if(sub)sub.textContent=(m==="login"?"Masuk":"Daftar");
+  const pw=document.getElementById("password");
+  if(pw)pw.autocomplete=(m==="login"?"current-password":"new-password");
   document.getElementById("authTitle").textContent=(m==="login"?"Masuk ke SOSMEDIA":"Buat akun SOSMEDIA");
   document.getElementById("authDesc").textContent=(m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA (username dibuat otomatis).");
 }
@@ -861,14 +903,14 @@ function updateOrderEstimate(){
   const cmp=document.getElementById("orderCompare");
   const isReseller=currentRole==="reseller";
 
-  el.textContent="Estimasi total: "+money(effTotal)+(selectedOrderService?" (Min "+minQ+" · Max "+maxQ+")":"")+(isReseller?" · Reseller +20%":" · Member +50%");
+  el.textContent="Estimasi total: "+money(effTotal)+(selectedOrderService?" (Min "+minQ+" · Max "+maxQ+")":"")+(isReseller?" · Harga Reseller":" · Harga Member");
   el.style.color=outOfRange?"var(--warn)":(isReseller?"var(--gold)":"var(--cyan)");
 
   if(!selectedOrderService){cmp.innerHTML="";return;}
   if(isReseller){
-    cmp.innerHTML='<del>Member (+50%): '+money(memberTotal)+'</del> → <strong>Reseller (+20%): '+money(resellerTotal)+'</strong> (Hemat '+money(hemat)+')';
+    cmp.innerHTML='<del>Harga Normal: '+money(memberTotal)+'</del> → <strong>Harga Reseller: '+money(resellerTotal)+'</strong> (Hemat '+money(hemat)+')';
   }else{
-    cmp.innerHTML='Harga Reseller (+20%) untuk layanan ini: <strong>'+money(resellerTotal)+'</strong> (Member +50%: '+money(memberTotal)+')';
+    cmp.innerHTML='Harga Reseller untuk layanan ini: <strong>'+money(resellerTotal)+'</strong> (Lebih murah dari harga normal)';
   }
 }
 
@@ -892,7 +934,7 @@ function renderCustomerCatalog(){
   const sortVal=document.getElementById("dashSortOrder")?.value||"DEFAULT";
   const {filtered,groups}=groupAndSortServices(customerServicesCache,dashSelectedPlatform,catVal,searchVal,sortVal);
   const isReseller=currentRole==="reseller";
-  document.getElementById("dashCatalogCount").innerHTML='Menampilkan <strong>'+filtered.length.toLocaleString("id-ID")+'</strong> layanan dalam <strong>'+groups.length.toLocaleString("id-ID")+'</strong> kategori'+(isReseller?' · <strong style="color:var(--gold)">Mode Reseller +20% (Coret Member +50%)</strong>':'');
+  document.getElementById("dashCatalogCount").innerHTML='Menampilkan <strong>'+filtered.length.toLocaleString("id-ID")+'</strong> layanan dalam <strong>'+groups.length.toLocaleString("id-ID")+'</strong> kategori'+(isReseller?' · <strong style="color:var(--gold)">Mode Reseller Aktif</strong>':'');
   if(!groups.length){setList("serviceList",empty("Tidak ada layanan yang cocok."));return;}
 
   setList("serviceList",groups.map(([cat,items])=>{
@@ -909,17 +951,16 @@ function renderCustomerCatalog(){
         const memberPrice=getMemberPrice(x);
         const resellerPrice=getResellerPrice(x);
         const eff=getEffectivePrice(x);
-        const savingPct=memberPrice>0?Math.round(((memberPrice-resellerPrice)/memberPrice)*100):0;
         const isSel=selectedOrderService && String(selectedOrderService.id)===String(x.id);
         return '<article class="serviceItem'+(isSel?" selected":"")+'">'+
           '<div>'+
             '<div class="serviceTop"><span class="platformBadge '+b.cls+'">'+b.icon+' '+esc(b.label)+'</span><span class="serviceId mono">ID: '+esc(x.supplier_service_id??x.id)+'</span></div>'+
             '<strong>'+esc(x.name)+'</strong>'+
             (x.description?'<p>'+esc(x.description)+'</p>':'')+
-            '<div class="serviceSpec mono"><span>Min: '+esc(x.min_qty||10)+'</span><span>Max: '+esc(x.max_qty||100000)+'</span><span>/ 1K</span>'+(isReseller?'<span style="color:var(--gold);border-color:rgba(251,191,36,.4)">RESELLER +20% · HEMAT '+savingPct+'%</span>':'<span>MEMBER +50%</span>')+'</div>'+
+            '<div class="serviceSpec mono"><span>Min: '+esc(x.min_qty||10)+'</span><span>Max: '+esc(x.max_qty||100000)+'</span><span>/ 1K</span>'+(isReseller?'<span style="color:var(--gold);border-color:rgba(251,191,36,.4)">RESELLER</span>':'<span>MEMBER</span>')+'</div>'+
           '</div>'+
           '<div class="serviceFoot">'+
-            '<div class="dataValue mono">'+(isReseller?'<span class="strikePrice">Member: '+money(memberPrice)+'</span>':'')+money(eff)+'</div>'+
+            '<div class="dataValue mono">'+(isReseller?'<span class="strikePrice">Normal: '+money(memberPrice)+'</span>':'')+money(eff)+'</div>'+
             '<div class="serviceFootRight"><button class="btn '+(isSel?"primary":"")+'" type="button" style="padding:6px 12px;font-size:11px" onclick="selectServiceById(\''+esc(x.id)+'\')">'+(isSel?"Terpilih":"Pilih")+'</button></div>'+
           '</div>'+
         '</article>';
@@ -942,7 +983,7 @@ function renderCustomerOrders(){
   const rows=customerOrdersCache.filter(x=>statusVal==="ALL"||String(x.status||"").toLowerCase()===statusVal);
   if(!rows.length){setList("orderList",empty("Belum ada riwayat pesanan untuk filter ini."));return;}
   setList("orderList",rows.map(x=>{
-    const supId=x.supplier_order_id?(' · Supplier #'+x.supplier_order_id):'';
+    const supId=x.supplier_order_id?(' · Ref #'+x.supplier_order_id):'';
     return '<div class="dataRow"><div><strong>'+esc(x.target_url)+'</strong><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+esc(supId)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" type="button" data-copy-url="'+esc(x.target_url)+'">Salin</button><span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span></div></div>';
   }).join(""));
   document.querySelectorAll("[data-copy-url]").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.copyUrl,"Link Target")));
@@ -1023,9 +1064,9 @@ async function loadAdminCustomers(){
   const {data,error}=await client.from("profiles").select("id,display_name,role,created_at").order("created_at",{ascending:false}).limit(200);
   if(error){setList("adminCustomerList",empty(error.message));return;}
   const rows=data||[];
-  setList("adminCustomerList",'<div class="adminTableWrap"><table class="adminTable"><thead><tr><th>Nama</th><th>Role</th><th>Markup PRM4U</th><th>Ubah Role</th></tr></thead><tbody>'+rows.map(x=>{
+  setList("adminCustomerList",'<div class="adminTableWrap"><table class="adminTable"><thead><tr><th>Nama</th><th>Tier</th><th>Status Harga</th><th>Ubah Tier</th></tr></thead><tbody>'+rows.map(x=>{
     const nr=normalizeRole(x.role);
-    const sim=nr==="reseller"?"+20% PRM4U":"Member +50% PRM4U";
+    const sim=nr==="reseller"?"Harga Reseller":"Harga Member";
     return '<tr><td><strong>'+esc(x.display_name||"-")+'</strong><br><small class="mono" style="color:var(--muted)">'+esc(x.id)+'</small></td>'+
       '<td><span class="statusTag '+(nr==="reseller"?"gold":"")+'">'+esc(nr)+'</span></td>'+
       '<td class="mono">'+sim+'</td>'+
@@ -1042,9 +1083,9 @@ async function loadAdminCustomers(){
       const {error:rpcErr}=await client.rpc("admin_set_user_role",{p_user_id:uid,p_new_role:newRole});
       if(rpcErr){
         const {error:upErr}=await client.from("profiles").update({role:newRole}).eq("id",uid);
-        if(upErr){alert("Gagal ubah role: "+rpcErr.message);return;}
+        if(upErr){alert("Gagal ubah tier: "+rpcErr.message);return;}
       }
-      showToast("Role otomatis diubah menjadi "+newRole);
+      showToast("Tier otomatis diubah menjadi "+newRole);
       await Promise.all([loadAdminCustomers(),loadAdminOverview(),loadDashboard()]);
     });
   });
@@ -1101,7 +1142,7 @@ async function loadAdminServices(){
   const {groups}=groupAndSortServices(adminServicesCache,"ALL",document.getElementById("adminCategoryFilter").value,document.getElementById("adminServiceSearch").value,"DEFAULT");
   setList("adminServiceList",groups.map(([cat,items])=>
     '<div class="categoryGroup"><div class="categoryHeader"><div class="categoryLeft"><b>'+esc(cat)+'</b><span class="categoryCount mono">'+items.length+' layanan</span></div></div><div style="padding:0 14px">'+
-    items.map(s=>'<div class="adminService"><div><strong>'+esc(s.name)+'</strong><small>Member (+50%): '+money(getMemberPrice(s))+' · Reseller (+20%): '+money(getResellerPrice(s))+' · '+(s.is_active?"Aktif":"Nonaktif")+'</small></div><div class="adminServiceActions"><button class="btn" type="button" data-edit-s="'+esc(s.id)+'">Edit</button><button class="btn" type="button" data-toggle-s="'+esc(s.id)+'" data-a="'+s.is_active+'">'+(s.is_active?"Nonaktifkan":"Aktifkan")+'</button><button class="btn" type="button" data-del-s="'+esc(s.id)+'">Hapus</button></div></div>').join("")+
+    items.map(s=>'<div class="adminService"><div><strong>'+esc(s.name)+'</strong><small>Member: '+money(getMemberPrice(s))+' · Reseller: '+money(getResellerPrice(s))+' · '+(s.is_active?"Aktif":"Nonaktif")+'</small></div><div class="adminServiceActions"><button class="btn" type="button" data-edit-s="'+esc(s.id)+'">Edit</button><button class="btn" type="button" data-toggle-s="'+esc(s.id)+'" data-a="'+s.is_active+'">'+(s.is_active?"Nonaktifkan":"Aktifkan")+'</button><button class="btn" type="button" data-del-s="'+esc(s.id)+'">Hapus</button></div></div>').join("")+
     '</div></div>'
   ).join(""));
 
@@ -1129,12 +1170,18 @@ async function loadAdminServices(){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
+  }
+
   setMode("login");
   renderSelectedPaymentMethod();
   renderUniqueTransferPreview();
 
-  const waUrl=buildWaUrl("Halo Admin SOSMEDIA, saya butuh bantuan terkait akun / deposit / pesanan.");
-  ["waSupportHeroBtn","waSupportDashBtn","waSupportDepositBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waUrl;});
+  const waSupportUrl=buildWaUrl("Halo Admin SOSMEDIA, saya butuh bantuan terkait akun / deposit / pesanan.");
+  const waResellerUrl=buildWaUrl("Halo Admin SOSMEDIA, saya ingin bergabung sebagai Reseller untuk mendapatkan harga lebih murah dari harga normal.");
+  ["waSupportHeroBtn","waSupportDashBtn","waSupportDepositBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waSupportUrl;});
+  ["waJoinResellerHeroBtn","waJoinResellerCardBtn","waJoinResellerNoticeBtn","waJoinResellerDashBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waResellerUrl;});
 
   document.getElementById("depositProvider")?.addEventListener("change",renderSelectedPaymentMethod);
   document.getElementById("depositAmount")?.addEventListener("input",renderUniqueTransferPreview);
@@ -1155,108 +1202,4 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   document.getElementById("orderStatusFilter")?.addEventListener("change",renderCustomerOrders);
 
-  document.getElementById("loginTab")?.addEventListener("click",()=>setMode("login"));
-  document.getElementById("signupTab")?.addEventListener("click",()=>setMode("signup"));
-  document.querySelectorAll("[data-coming-soon]").forEach(b=>b.addEventListener("click",()=>{
-    document.getElementById("akun")?.scrollIntoView({behavior:"smooth",block:"center"});
-    showToast("Silakan login untuk memesan layanan.");
-  }));
-  document.getElementById("search")?.addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#cards .card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"":"none");});
-
-  try{
-    if(window.supabase?.createClient){
-      client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-      const hashType=new URLSearchParams(window.location.hash.replace(/^#/,"")).get("type");
-      if(hashType==="recovery")isPasswordRecovery=true;
-      client.auth.getSession().then(({data,error})=>{if(error)setAuthMessage(error.message,true);showSession(data?.session||null);});
-      client.auth.onAuthStateChange((ev,session)=>{
-        if(ev==="PASSWORD_RECOVERY")isPasswordRecovery=true;
-        if(ev==="SIGNED_OUT")isPasswordRecovery=false;
-        showSession(session);
-      });
-    }else{
-      setAuthMessage("SDK Supabase belum termuat. Cek koneksi internet atau adblocker.",true);
-    }
-  }catch(err){
-    setAuthMessage("Gagal inisialisasi Supabase: "+err.message,true);
-  }
-
-  document.getElementById("forgotPasswordBtn")?.addEventListener("click",async()=>{
-    if(!client){setAuthMessage("Supabase belum terhubung. Coba refresh halaman.",true);return;}
-    const emailInput=document.getElementById("email");
-    let email=(emailInput?.value||"").trim();
-    if(!email){
-      email=(prompt("Masukkan email akun SOSMEDIA yang terdaftar untuk reset kata sandi:")||"").trim();
-      if(emailInput&&email)emailInput.value=email;
-    }
-    if(!email){setAuthMessage("Masukkan email yang terdaftar terlebih dahulu.",true);return;}
-    const btn=document.getElementById("forgotPasswordBtn");
-    btn.disabled=true;
-    setAuthMessage("Mengirim tautan reset kata sandi ke "+email+"...");
-    try{
-      const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/"});
-      if(error)setAuthMessage(error.message,true);
-      else{setAuthMessage("Tautan reset kata sandi telah dikirim ke "+email+". Cek kotak masuk atau folder spam.");showToast("Email reset kata sandi terkirim.");}
-    }catch(err){
-      setAuthMessage("Gagal mengirim email reset: "+(err.message||"Terjadi kesalahan."),true);
-    }finally{
-      btn.disabled=false;
-    }
-  });
-
-  document.getElementById("recoveryPasswordForm")?.addEventListener("submit",async e=>{
-    e.preventDefault();
-    const msgEl=document.getElementById("recoveryMessage");
-    const btn=document.getElementById("recoverySubmitBtn");
-    const pass=document.getElementById("recoveryPasswordInput").value;
-    const conf=document.getElementById("recoveryConfirmInput").value;
-    if(!client){msgEl.textContent="Supabase belum terhubung.";return;}
-    if(pass.length<8){msgEl.textContent="Kata sandi minimal 8 karakter.";return;}
-    if(pass!==conf){msgEl.textContent="Konfirmasi kata sandi tidak sama.";return;}
-    btn.disabled=true;
-    msgEl.textContent="Memperbarui kata sandi...";
-    try{
-      const {data,error}=await client.auth.updateUser({password:pass});
-      if(error)throw error;
-      isPasswordRecovery=false;
-      document.getElementById("recoveryPasswordForm").reset();
-      msgEl.textContent="Kata sandi berhasil diperbarui.";
-      showToast("Kata sandi berhasil diperbarui.");
-      showSession(data?.session||(await client.auth.getSession()).data?.session||null);
-    }catch(err){
-      msgEl.textContent="Gagal memperbarui kata sandi: "+err.message;
-    }finally{
-      btn.disabled=false;
-    }
-  });
-
-  document.getElementById("changePasswordForm")?.addEventListener("submit",async e=>{
-    e.preventDefault();
-    const msgEl=document.getElementById("changePasswordMessage");
-    const btn=document.getElementById("savePasswordBtn");
-    const pass=document.getElementById("newPasswordInput").value;
-    const conf=document.getElementById("confirmPasswordInput").value;
-    if(!client||!currentUser){msgEl.textContent="Silakan login terlebih dahulu.";return;}
-    if(pass.length<8){msgEl.textContent="Kata sandi minimal 8 karakter.";return;}
-    if(pass!==conf){msgEl.textContent="Konfirmasi kata sandi tidak sama.";return;}
-    btn.disabled=true;
-    msgEl.textContent="Menyimpan kata sandi baru...";
-    try{
-      const {error}=await client.auth.updateUser({password:pass});
-      if(error)throw error;
-      document.getElementById("changePasswordForm").reset();
-      msgEl.textContent="Kata sandi akun berhasil diubah.";
-      showToast("Kata sandi akun berhasil diubah.");
-    }catch(err){
-      msgEl.textContent="Gagal mengubah kata sandi: "+err.message;
-    }finally{
-      btn.disabled=false;
-    }
-  });
-
-  document.getElementById("authForm")?.addEventListener("submit",async e=>{
-    e.preventDefault();
-    const email=document.getElementById("email").value.trim();
-    const password=document.getElementById("password").value;
-    const displayName=document.getElementById("name").value.trim();
-    const btn=document.getElementBy
+  document.get
