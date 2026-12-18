@@ -228,7 +228,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 
 <section class="dashboard" id="dashboard">
   <div class="dashHead">
-    <div><div class="kicker"><i></i> AREA PELANGGAN</div><h2>Dashboard SOSMEDIA</h2><p>Selamat datang, <strong id="dashName">Pelanggan</strong>.</p></div>
+    <div><div class="kicker"><i></i> AREA PELANGGAN</div><h2>Dashboard SOSMEDIA</h2><p>Selamat datang, <strong id="dashName">Pelanggan</strong> · Username: <strong class="mono" id="dashUsername">—</strong>.</p></div>
     <div class="dashActions">
       <a class="btn wa" id="waSupportDashBtn" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
       <button class="btn" type="button" id="adminToggle" hidden>Admin Panel</button>
@@ -241,14 +241,14 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     <article class="dashCard"><small>DEPOSIT TERAKHIR</small><h3 class="mono" id="depositSummary">Memuat...</h3><p>Permintaan deposit akun kamu.</p></article>
     <article class="dashCard"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat.</p></article>
   </div>
-  <div class="dashSection"><h3>Informasi akun</h3><p class="emptyState">Nama: <strong id="dashProfileName">—</strong></p><p class="emptyState">Email: <strong id="dashEmail">—</strong></p><p class="emptyState">Status: <strong>Login aktif</strong></p></div>
+  <div class="dashSection"><h3>Informasi akun</h3><p class="emptyState">Nama: <strong id="dashProfileName">—</strong></p><p class="emptyState">Username: <strong class="mono" id="dashProfileUsername">—</strong></p><p class="emptyState">Email: <strong id="dashEmail">—</strong></p><p class="emptyState">Status: <strong>Login aktif</strong></p></div>
 
   <div class="dashSection">
     <h3>Input deposit manual &amp; notifikasi WhatsApp Admin</h3>
-    <p class="muted">Pilih metode pembayaran (<strong>BCA Transfer</strong> atau <strong>DANA</strong>) untuk melihat nomor tujuan transfer.</p>
+    <p class="muted">Pilih metode pembayaran (<strong>BCA Transfer</strong> atau <strong>DANA</strong>) untuk melihat nomor tujuan transfer. Sistem otomatis menambahkan <strong>kode unik</strong> di ujung nominal (contoh: <code>10.350</code>) dan memakai <strong>username akun</strong> kamu.</p>
 
     <div class="dashNotice warn" style="margin-top:0;margin-bottom:14px">
-      <b>Peringatan Wajib Transfer Terlebih Dahulu:</b> Lakukan transfer terlebih dahulu dengan <b>nominal yang diinginkan</b> ke <b>nomor rekening/e-wallet sesuai metode pembayaran yang dipilih</b> sebelum menekan <b>Simpan &amp; Kirim WA Admin</b>.
+      <b>Peringatan Wajib Transfer Terlebih Dahulu:</b> Transfer sesuai <b>nominal unik yang ditampilkan</b> ke <b>nomor rekening/e-wallet sesuai metode pembayaran yang dipilih</b> sebelum menekan <b>Simpan &amp; Kirim WA Admin</b>.
     </div>
 
     <div class="paymentGuide" id="selectedPaymentBox" style="display:none">
@@ -261,9 +261,21 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
       <button class="btn sm" type="button" id="copySelectedPayBtn">Salin Nomor</button>
     </div>
 
+    <div class="paymentGuide" id="uniqueAmountBox" style="display:none">
+      <div>
+        <small>Nominal Unik Wajib Transfer</small>
+        <div class="number mono" id="uniqueAmountPreview">Rp 0</div>
+        <div class="holder" id="uniqueAmountBreakdown">Nominal dasar + kode unik</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm" type="button" id="copyUniqueAmountBtn">Salin Nominal</button>
+        <button class="btn sm" type="button" id="refreshUniqueCodeBtn">Acak Ulang Kode</button>
+      </div>
+    </div>
+
     <form id="depositForm">
       <div class="depositFormGrid">
-        <label>Nominal (Rp)<input id="depositAmount" type="number" min="5000" step="100" required placeholder="Contoh: 50000"></label>
+        <label>Nominal Dasar (Rp)<input id="depositAmount" type="number" min="5000" step="100" required placeholder="Contoh: 10000"></label>
         <label>Metode Pembayaran
           <select id="depositProvider" required>
             <option value="" selected disabled>-- Pilih Metode Pembayaran --</option>
@@ -271,7 +283,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
             <option value="DANA">DANA</option>
           </select>
         </label>
-        <label>Nama Pengirim / No. Referensi<input id="depositRef" maxlength="120" required placeholder="Contoh: A/N Budi / INV-01"></label>
+        <label>Username / Referensi Otomatis<input id="depositRef" maxlength="120" required placeholder="Otomatis terisi username"></label>
       </div>
       <div class="depositActions">
         <button class="btn primary" type="submit" id="submitDepositBtn">Simpan &amp; Kirim WA Admin</button>
@@ -324,7 +336,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
   <div class="dashSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashSection"><h3>Riwayat pesanan</h3><div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
-  <div class="dashNotice"><b>Deposit Manual &amp; Support:</b> Setelah transfer ke BCA atau DANA, ajukan deposit agar notifikasi terkirim ke WhatsApp Admin. Saldo akan bertambah setelah disetujui Admin.</div>
+  <div class="dashNotice"><b>Deposit Manual &amp; Support:</b> Setelah transfer nominal unik ke BCA atau DANA, ajukan deposit agar notifikasi terkirim ke WhatsApp Admin. Saldo akan bertambah setelah disetujui Admin.</div>
 </section>
 
 <section class="adminPanel" id="adminPanel">
@@ -347,7 +359,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     <h3>Pengelolaan transaksi &amp; verifikasi deposit manual</h3>
     <div class="adminMenu"><button class="btn active" type="button" id="showDeposits">Manajemen Deposit</button><button class="btn" type="button" id="showOrders">Manajemen Pesanan</button></div>
     <section class="adminSection active" id="adminDepositsSection">
-      <p class="muted">Pastikan dana sudah masuk ke <strong>BCA 7410945791</strong> atau <strong>DANA 081391707904</strong> (A.N DENY ALVIANTO) sebelum menekan <strong>Setujui &amp; Tambah Saldo</strong>.</p>
+      <p class="muted">Pastikan dana (termasuk kode unik) sudah masuk ke <strong>BCA 7410945791</strong> atau <strong>DANA 081391707904</strong> (A.N DENY ALVIANTO) sebelum menekan <strong>Setujui &amp; Tambah Saldo</strong>.</p>
       <input class="adminFilter" id="depositSearch" placeholder="Cari nama, status, metode, atau referensi deposit...">
       <div class="adminSubActions"><button class="btn" type="button" id="reloadAdminDeposits">Muat ulang deposit</button></div>
       <div id="adminDepositList" class="dataList"><p class="emptyState">Tekan muat ulang untuk melihat deposit.</p></div>
@@ -386,7 +398,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 <div>
   <div class="kicker"><i></i> SATU PLATFORM UNTUK SOSIAL MEDIA</div>
   <h1>Semua kebutuhan<br><span>sosial media kamu.</span></h1>
-  <p>Jelajahi katalog untuk Instagram, Facebook, TikTok, Twitter/X, dan YouTube dengan alur saldo wallet serta pemesanan otomatis.</p>
+  <p>Jelajahi katalog untuk Instagram, Facebook, TikTok, Twitter/X, dan YouTube dengan username otomatis, nominal unik deposit, serta pemesanan otomatis.</p>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
     <a class="btn primary" href="#layanan">Jelajahi layanan</a>
     <a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener">WhatsApp Admin Support</a>
@@ -457,6 +469,39 @@ const empty=t=>'<p class="emptyState">'+esc(t)+'</p>';
 const setList=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
 const buildWaUrl=t=>"https://wa.me/"+String(ADMIN_WHATSAPP_NUMBER).replace(/\D/g,"")+"?text="+encodeURIComponent(t);
 
+function generateUsernameFromInput(displayName,email){
+  const base=(displayName||email?.split("@")[0]||"user")
+    .toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,16)||"user";
+  const suffix=String(Math.floor(100+Math.random()*900));
+  return base+"_"+suffix;
+}
+
+function getFallbackUsername(user){
+  if(user?.user_metadata?.username)return String(user.user_metadata.username);
+  const raw=(user?.email||"user").split("@")[0].toLowerCase().replace(/[^a-z0-9]+/g,"_").slice(0,14)||"user";
+  let hash=0;
+  const s=String(user?.id||user?.email||"sos");
+  for(let i=0;i<s.length;i++)hash=(hash*31+s.charCodeAt(i))%900;
+  return raw+"_"+String(100+hash);
+}
+
+let currentUniqueCode=Math.floor(101+Math.random()*899);
+function getUniqueDepositAmount(baseAmount){
+  const n=Math.round(Number(baseAmount)||0);
+  if(!Number.isFinite(n)||n<5000)return 0;
+  return n+currentUniqueCode;
+}
+function renderUniqueTransferPreview(){
+  const raw=Number(document.getElementById("depositAmount")?.value||0);
+  const box=document.getElementById("uniqueAmountBox");
+  if(!box)return;
+  if(!Number.isFinite(raw)||raw<5000){box.style.display="none";return;}
+  const total=getUniqueDepositAmount(raw);
+  box.style.display="flex";
+  document.getElementById("uniqueAmountPreview").textContent=money(total);
+  document.getElementById("uniqueAmountBreakdown").textContent="Dasar "+money(raw)+" + kode unik "+currentUniqueCode;
+}
+
 let toastTimer=null;
 function showToast(text){
   const el=document.getElementById("toast");
@@ -467,7 +512,7 @@ function showToast(text){
   toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
 }
 
-let client=null,mode="login",currentUser=null,isCurrentAdmin=false;
+let client=null,mode="login",currentUser=null,currentUsername="",isCurrentAdmin=false;
 let customerServicesCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
 let dashSelectedPlatform="ALL",selectedOrderService=null,allCatsCollapsed=false;
 window.__sosServices={};
@@ -500,7 +545,7 @@ function setMode(m){
   const sub=document.getElementById("submit");
   if(sub)sub.textContent=(m==="login"?"Masuk":"Daftar");
   document.getElementById("authTitle").textContent=(m==="login"?"Masuk ke SOSMEDIA":"Buat akun SOSMEDIA");
-  document.getElementById("authDesc").textContent=(m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA.");
+  document.getElementById("authDesc").textContent=(m==="login"?"Login untuk mengakses akun kamu.":"Daftar untuk membuat akun SOSMEDIA (username dibuat otomatis).");
 }
 
 function renderSelectedPaymentMethod(){
@@ -519,6 +564,12 @@ function copyText(val,label){
   else alert(label+": "+val);
 }
 
+function syncUsernameToDepositRef(force=false){
+  const refEl=document.getElementById("depositRef");
+  if(!refEl||!currentUsername)return;
+  if(force||!refEl.value.trim())refEl.value=currentUsername;
+}
+
 function showSession(session){
   currentUser=session?.user||null;
   document.body.classList.toggle("loggedIn",!!session);
@@ -533,12 +584,17 @@ function showSession(session){
 
   if(session){
     const n=session.user.user_metadata?.display_name||session.user.email||"Pelanggan";
+    currentUsername=getFallbackUsername(session.user);
     document.getElementById("dashName").textContent=n;
+    document.getElementById("dashUsername").textContent=currentUsername;
     document.getElementById("dashProfileName").textContent=n;
+    document.getElementById("dashProfileUsername").textContent=currentUsername;
     document.getElementById("dashEmail").textContent=session.user.email||"—";
-    setAuthMessage("Berhasil masuk sebagai "+session.user.email+".");
+    syncUsernameToDepositRef(true);
+    setAuthMessage("Berhasil masuk sebagai "+session.user.email+" ("+currentUsername+").");
     loadDashboard();
   }else{
+    currentUsername="";
     setMode("login");
   }
 }
@@ -690,17 +746,21 @@ async function loadDashboard(){
     client.from("wallet_ledger").select("amount_idr,entry_type,description,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(8)
   ]);
   const name=p.data?.display_name||u.user_metadata?.display_name||u.email||"Pelanggan";
+  currentUsername=getFallbackUsername(u);
   isCurrentAdmin=(p.data?.role==="admin");
   document.getElementById("adminToggle").hidden=!isCurrentAdmin;
   document.getElementById("dashName").textContent=name;
+  document.getElementById("dashUsername").textContent=currentUsername;
   document.getElementById("dashProfileName").textContent=name;
+  document.getElementById("dashProfileUsername").textContent=currentUsername;
   document.getElementById("dashEmail").textContent=u.email||"—";
+  syncUsernameToDepositRef(false);
   document.getElementById("walletBalance").textContent=w.error?"Error":money(w.data?.balance||0);
 
   const dRows=d.data||[];
   document.getElementById("depositSummary").textContent=d.error?"Error":(dRows.length?money(dRows[0].amount_idr):"Belum ada");
   setList("depositList",d.error?empty("Riwayat deposit gagal dimuat."):(dRows.length?dRows.map(x=>{
-    const waMsg="Halo Admin SOSMEDIA, konfirmasi deposit ID "+x.id+" sebesar "+money(x.amount_idr)+" ("+(x.payment_provider||"-")+", ref: "+(x.provider_reference||"-")+").";
+    const waMsg="Halo Admin SOSMEDIA, konfirmasi deposit ID "+x.id+" ("+currentUsername+") sebesar "+money(x.amount_idr)+" ("+(x.payment_provider||"-")+", ref: "+(x.provider_reference||"-")+").";
     return '<div class="dataRow"><div><strong>'+money(x.amount_idr)+'</strong><small>'+esc(x.payment_provider||"-")+' · Ref: '+esc(x.provider_reference||"-")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><a class="btn wa" style="padding:4px 8px;font-size:10px" href="'+esc(buildWaUrl(waMsg))+'" target="_blank" rel="noopener">WA Admin</a><span class="statusTag">'+esc(x.status)+'</span></div></div>';
   }).join(""):empty("Belum ada riwayat deposit.")));
 
@@ -824,11 +884,23 @@ async function loadAdminServices(){
 document.addEventListener("DOMContentLoaded",()=>{
   setMode("login");
   renderSelectedPaymentMethod();
+  renderUniqueTransferPreview();
 
   const waUrl=buildWaUrl("Halo Admin SOSMEDIA, saya butuh bantuan terkait akun / deposit / pesanan.");
   ["waSupportHeroBtn","waSupportDashBtn","waSupportDepositBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=waUrl;});
 
   document.getElementById("depositProvider")?.addEventListener("change",renderSelectedPaymentMethod);
+  document.getElementById("depositAmount")?.addEventListener("input",renderUniqueTransferPreview);
+  document.getElementById("refreshUniqueCodeBtn")?.addEventListener("click",()=>{
+    currentUniqueCode=Math.floor(101+Math.random()*899);
+    renderUniqueTransferPreview();
+    showToast("Kode unik diperbarui: "+currentUniqueCode);
+  });
+  document.getElementById("copyUniqueAmountBtn")?.addEventListener("click",()=>{
+    const raw=Number(document.getElementById("depositAmount")?.value||0);
+    const total=getUniqueDepositAmount(raw);
+    if(total>=5000)copyText(String(total),"Nominal Unik");
+  });
   document.getElementById("copySelectedPayBtn")?.addEventListener("click",()=>{
     const info=PAYMENT_METHODS[document.getElementById("depositProvider")?.value||""];
     if(info)copyText(info.number,info.label+" ("+info.holder+")");
@@ -855,16 +927,18 @@ document.addEventListener("DOMContentLoaded",()=>{
     e.preventDefault();
     const email=document.getElementById("email").value.trim();
     const password=document.getElementById("password").value;
+    const displayName=document.getElementById("name").value.trim();
     const btn=document.getElementById("submit");
     if(!client){setAuthMessage("Supabase belum terhubung. Coba refresh halaman.",true);return;}
     btn.disabled=true;
     setAuthMessage("Memproses...");
     try{
+      const autoUsername=generateUsernameFromInput(displayName,email);
       const r=mode==="login"
         ?await client.auth.signInWithPassword({email,password})
-        :await client.auth.signUp({email,password,options:{data:{display_name:document.getElementById("name").value.trim()},emailRedirectTo:window.location.origin+"/"}});
+        :await client.auth.signUp({email,password,options:{data:{display_name:displayName,username:autoUsername},emailRedirectTo:window.location.origin+"/"}});
       if(r.error)setAuthMessage(r.error.message,true);
-      else if(mode==="signup")setAuthMessage("Pendaftaran berhasil. Silakan periksa email untuk konfirmasi.");
+      else if(mode==="signup")setAuthMessage("Pendaftaran berhasil. Username otomatis kamu: "+autoUsername+". Silakan periksa email untuk konfirmasi.");
       else{setAuthMessage("Berhasil masuk ke SOSMEDIA.");showSession(r.data?.session||null);}
     }catch(err){
       setAuthMessage("Error login: "+(err.message||"Terjadi kesalahan."),true);
@@ -887,22 +961,29 @@ document.addEventListener("DOMContentLoaded",()=>{
     e.preventDefault();
     const msgEl=document.getElementById("depositMessage"),btn=document.getElementById("submitDepositBtn");
     if(!client||!currentUser){msgEl.textContent="Silakan login terlebih dahulu.";return;}
-    const amount=Number(document.getElementById("depositAmount").value);
+    const baseAmount=Number(document.getElementById("depositAmount").value);
     const provider=document.getElementById("depositProvider").value;
-    const ref=document.getElementById("depositRef").value.trim();
+    const usernameRef=(document.getElementById("depositRef").value.trim()||currentUsername);
     const info=PAYMENT_METHODS[provider];
     if(!info){msgEl.textContent="Pilih metode pembayaran (BCA Transfer atau DANA) terlebih dahulu.";return;}
-    if(!Number.isFinite(amount)||amount<5000){msgEl.textContent="Minimal deposit Rp 5.000.";return;}
-    if(!confirm("Pastikan kamu sudah transfer "+money(amount)+" ke "+info.label+" ("+info.number+" "+info.holder+") sebelum lanjut. Kirim notifikasi ke Admin?"))return;
+    if(!Number.isFinite(baseAmount)||baseAmount<5000){msgEl.textContent="Minimal deposit Rp 5.000.";return;}
+    const uniqueAmount=getUniqueDepositAmount(baseAmount);
+    if(!confirm("Pastikan kamu sudah transfer nominal unik "+money(uniqueAmount)+" ke "+info.label+" ("+info.number+" "+info.holder+") atas username "+usernameRef+" sebelum lanjut. Kirim notifikasi ke Admin?"))return;
 
     btn.disabled=true;msgEl.textContent="Menyimpan deposit...";
     try{
-      const {data,error}=await client.from("deposits").insert({user_id:currentUser.id,amount_idr:Math.round(amount),payment_provider:provider,provider_reference:ref,status:"pending"}).select("id,amount_idr,payment_provider,provider_reference").single();
+      const fullRef=usernameRef.startsWith(currentUsername)?usernameRef:(currentUsername+" / "+usernameRef);
+      const {data,error}=await client.from("deposits").insert({user_id:currentUser.id,amount_idr:uniqueAmount,payment_provider:provider,provider_reference:fullRef,status:"pending"}).select("id,amount_idr,payment_provider,provider_reference").single();
       if(error)throw error;
-      const waText=["Halo Admin SOSMEDIA, ada pengajuan deposit manual:","ID Deposit: "+data.id,"Email: "+(currentUser.email||"-"),"Nominal: "+money(data.amount_idr),"Metode: "+data.payment_provider+" ("+info.number+")","Referensi: "+data.provider_reference].join("\n");
-      msgEl.innerHTML='Deposit tercatat (<strong>pending</strong>). <a class="btn wa" style="padding:5px 10px;font-size:11px;margin-left:6px" href="'+esc(buildWaUrl(waText))+'" target="_blank" rel="noopener">Buka WhatsApp Admin</a>';
+      const waText=["Halo Admin SOSMEDIA, ada pengajuan deposit manual:","ID Deposit: "+data.id,"Username: "+currentUsername,"Email: "+(currentUser.email||"-"),"Nominal Unik: "+money(data.amount_idr)+" (Dasar "+money(baseAmount)+" + kode "+currentUniqueCode+")","Metode: "+data.payment_provider+" ("+info.number+")","Referensi: "+data.provider_reference].join("\n");
+      msgEl.innerHTML='Deposit tercatat (<strong>pending</strong>) dengan nominal unik <strong>'+money(uniqueAmount)+'</strong>. <a class="btn wa" style="padding:5px 10px;font-size:11px;margin-left:6px" href="'+esc(buildWaUrl(waText))+'" target="_blank" rel="noopener">Buka WhatsApp Admin</a>';
       window.open(buildWaUrl(waText),"_blank","noopener");
-      document.getElementById("depositForm").reset();renderSelectedPaymentMethod();await loadDashboard();
+      currentUniqueCode=Math.floor(101+Math.random()*899);
+      document.getElementById("depositForm").reset();
+      syncUsernameToDepositRef(true);
+      renderSelectedPaymentMethod();
+      renderUniqueTransferPreview();
+      await loadDashboard();
     }catch(err){msgEl.textContent="Gagal menyimpan deposit: "+err.message;}finally{btn.disabled=false;}
   });
 
