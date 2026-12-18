@@ -3,127 +3,228 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SOSMEDIA — Semua Kebutuhan Sosial Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070b12;--panel:#101a29;--panel2:#0c1421;--line:#26374e;--text:#edf5ff;--muted:#91a3bb;--cyan:#52d5ff;--blue:#328cff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#102b4c 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
-a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
-header{height:72px;border-bottom:1px solid #1b2a3e;display:flex;align-items:center;justify-content:space-between}
-body.loggedIn header > .btn{display:none}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo b{color:var(--cyan)}.nav{display:flex;gap:22px;color:#a9bad0;font-size:13px}.nav a:hover{color:white}
-.btn{border:1px solid #315277;background:#11253d;color:#eaf6ff;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}.btn.primary{background:linear-gradient(100deg,#328cff,#2868db);border:0}.btn.active{background:linear-gradient(100deg,#328cff,#2868db);border:0}.btn.wa{border-color:#1f8a5b;background:#0e3324;color:#b9ffdf}.btn.sm{padding:7px 12px;font-size:11px;border-radius:8px}
-.hero{padding:55px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
-.kicker{font-size:11px;letter-spacing:2px;color:#8db8e9}.kicker i{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:8px}
-h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;margin:17px 0}h1 span{color:var(--cyan)}
-.hero p{color:var(--muted);line-height:1.8;max-width:560px;font-size:15px}
-.heroBox{border:1px solid #2a405d;background:linear-gradient(145deg,#14243a,#0b1421);border-radius:20px;padding:23px}
-.heroBox .big{font-size:40px;font-weight:900;color:var(--cyan)}.heroBox p{font-size:13px;margin:6px 0 16px}.pillrow{display:flex;flex-wrap:wrap;gap:8px}.pill{font-size:11px;padding:8px 10px;border:1px solid #314660;border-radius:30px;color:#c4d9ef}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 17px}.sectionHead h2{margin:0;font-size:23px}.sectionHead p{margin:5px 0 0;color:var(--muted);font-size:12px}
-.search{width:min(270px,45%);padding:11px 13px;border:1px solid var(--line);background:#0a1320;color:white;border-radius:10px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.category{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:14px;padding:17px 12px;text-align:center}
-.category .icon{font-size:24px;margin-bottom:8px}.category b{display:block;font-size:13px}.category small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px}
-.card{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:15px;padding:18px}
-.cardTop{display:flex;justify-content:space-between;align-items:center}.network{font-size:11px;color:#a9c8e9}.badge{font-size:9px;color:#83dfff;background:#12324a;border:1px solid #245578;padding:5px 8px;border-radius:30px}
-.card h3{margin:15px 0 6px;font-size:17px}.card p{color:var(--muted);font-size:12px;line-height:1.6;min-height:38px}.cardBottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}.price{font-size:11px;color:#9fb2c8}.card button{font-size:11px;padding:9px 12px}
-.notice{border:1px solid #28577f;background:#102b43;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7;margin:0 0 48px}
-.auth{border-top:1px solid #1b2a3e;padding:38px 0 45px}.authInner{max-width:470px;margin:auto;border:1px solid #2a405d;background:linear-gradient(145deg,#14243a,#0b1421);border-radius:18px;padding:24px}
-.auth h2{margin:0 0 6px}.muted{color:var(--muted);font-size:12px;margin:0 0 17px}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#091321;border:1px solid var(--line);border-radius:9px;margin-bottom:15px}.tabs button{background:transparent;color:var(--muted);border:0;padding:9px;border-radius:7px;cursor:pointer}.tabs .on{background:#17365a;color:white}
-label{display:block;color:#b9c9dc;font-size:11px;margin:12px 0}input.field{width:100%;display:block;margin-top:6px;padding:12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}
-.submit{width:100%;margin-top:8px}.msg{font-size:12px;color:#c5e4ff;line-height:1.55;margin-top:12px;min-height:18px}
-footer{border-top:1px solid #1b2a3e;padding:18px 0;color:#71849c;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media(max-width:760px){.wrap{padding:0 15px}.nav{gap:10px;font-size:11px}.hero{grid-template-columns:1fr;padding:38px 0 25px;gap:18px}.heroBox{padding:18px}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.sectionHead{align-items:start;flex-direction:column}.search{width:100%}.card p{min-height:0}h1{font-size:40px}}
+:root{
+  --bg:#060a11;--panel:#0f1826;--panel2:#0b121d;--line:#22344b;--line-soft:#182638;
+  --text:#eef6ff;--muted:#8fa3bd;--cyan:#4fd4ff;--blue:#2f86ff;--ok:#22c55e;--warn:#f59e0b;--err:#f87171;
+  --radius:14px;--shadow:0 16px 40px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 420px at 12% -6%,rgba(50,140,255,.18),transparent 60%),
+    radial-gradient(700px 380px at 90% 4%,rgba(79,212,255,.11),transparent 58%),
+    linear-gradient(180deg,#060a11 0%,#070c14 100%);
+  color:var(--text);
+  font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
 
-.dashboard{display:none;padding:34px 0 48px}
+header{
+  position:sticky;top:0;z-index:40;height:72px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(6,10,17,.78);
+  border-bottom:1px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+body.loggedIn header > .btn{display:none}
+.logo{font-size:21px;font-weight:800;letter-spacing:.6px;display:inline-flex;align-items:center;gap:8px}
+.logoMark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#2f86ff,#4fd4ff);color:#05101d;font-size:13px;font-weight:900}
+.logo b{color:var(--cyan)}
+.nav{display:flex;gap:24px;color:#a5b7ce;font-size:13px;font-weight:600}
+.nav a{position:relative;padding:6px 0;transition:color .18s ease}
+.nav a:hover{color:#fff}
+.nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:99px;background:var(--cyan)}
+
+.btn{
+  border:1px solid #2d4c70;background:linear-gradient(180deg,#13273f,#0e1d30);
+  color:#eaf6ff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:transform .14s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease
+}
+.btn:hover:not(:disabled){border-color:#4fa7e8;transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,#3892ff,#2263d8);border:0;box-shadow:0 8px 22px rgba(47,134,255,.28)}
+.btn.primary:hover:not(:disabled){box-shadow:0 12px 26px rgba(47,134,255,.38)}
+.btn.active{background:linear-gradient(135deg,#3892ff,#2263d8);border:0;color:#fff}
+.btn.wa{border-color:#1f8a5b;background:linear-gradient(180deg,#103b2a,#0b291d);color:#b9ffdf}
+.btn.wa:hover:not(:disabled){border-color:#34c483}
+.btn.sm{padding:7px 12px;font-size:11px;border-radius:8px}
+
+.hero{padding:60px 0 42px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.8px;color:#93c2f5;background:rgba(47,134,255,.1);border:1px solid rgba(79,212,255,.22);padding:6px 12px;border-radius:999px}
+.kicker i{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan)}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-1.6px;margin:18px 0 14px;font-weight:800}
+h1 span{background:linear-gradient(90deg,#4fd4ff,#8ab8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);line-height:1.8;max-width:560px;font-size:15px;margin:0 0 22px}
+.heroBox{
+  border:1px solid var(--line);background:linear-gradient(155deg,rgba(20,38,62,.92),rgba(10,18,30,.96));
+  border-radius:20px;padding:24px;box-shadow:var(--shadow)
+}
+.heroBox .big{font-size:36px;font-weight:900;letter-spacing:.6px;color:var(--cyan)}
+.heroBox p{font-size:13px;margin:8px 0 18px;color:#a5b8d0}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:11px;font-weight:600;padding:7px 11px;border:1px solid #2b415d;background:rgba(9,17,29,.7);border-radius:999px;color:#cfe2f7}
+
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 18px}
+.sectionHead h2{margin:0;font-size:24px;letter-spacing:-.4px}.sectionHead p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.search{width:min(280px,46%);padding:11px 14px;border:1px solid var(--line);background:#0a1320;color:#fff;border-radius:10px;outline:none}
+.search:focus{border-color:var(--cyan)}
+
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category{
+  border:1px solid var(--line);background:linear-gradient(150deg,#111f32,#0b1320);
+  border-radius:14px;padding:18px 14px;text-align:center;transition:border-color .18s ease,transform .18s ease
+}
+.category:hover{border-color:#3a628e;transform:translateY(-2px)}
+.category .icon{font-size:24px;margin-bottom:8px;color:var(--cyan)}.category b{display:block;font-size:14px}.category small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:46px}
+.card{
+  border:1px solid var(--line);background:linear-gradient(150deg,#111f32,#0b1320);
+  border-radius:16px;padding:19px;display:flex;flex-direction:column;justify-content:space-between;
+  transition:border-color .18s ease,transform .18s ease
+}
+.card:hover{border-color:#3b6694;transform:translateY(-2px)}
+.cardTop{display:flex;justify-content:space-between;align-items:center}.network{font-size:11px;font-weight:700;color:#b4d2f2}.badge{font-size:10px;font-weight:700;color:#83dfff;background:#102d44;border:1px solid #245578;padding:4px 9px;border-radius:999px}
+.card h3{margin:14px 0 6px;font-size:17px}.card p{color:var(--muted);font-size:12px;line-height:1.65;min-height:38px;margin:0}
+.cardBottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)}.price{font-size:11px;color:#9fb2c8}.card button{font-size:11px;padding:8px 12px}
+
+.notice{border:1px solid #28577f;background:linear-gradient(90deg,rgba(16,43,67,.85),rgba(12,28,45,.85));color:#cde8ff;padding:14px 18px;border-radius:12px;font-size:12px;line-height:1.7;margin:0 0 48px}
+
+.auth{border-top:1px solid var(--line-soft);padding:42px 0 50px}
+.authInner{max-width:460px;margin:auto;border:1px solid var(--line);background:linear-gradient(155deg,#14253c,#0b1422);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.auth h2{margin:0 0 6px}.muted{color:var(--muted);font-size:12px;margin:0 0 16px;line-height:1.6}
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#091321;border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
+.tabs button{background:transparent;color:var(--muted);border:0;padding:9px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+.tabs .on{background:#183a61;color:#fff}
+label{display:block;color:#bed0e4;font-size:11px;font-weight:600;margin:12px 0}
+input.field{width:100%;display:block;margin-top:6px;padding:12px 13px;border:1px solid #2a3e58;border-radius:10px;background:#081321;color:#fff;outline:none}
+input.field:focus{border-color:var(--cyan)}
+.submit{width:100%;margin-top:10px}.msg{font-size:12px;color:#c5e4ff;line-height:1.6;margin-top:12px;min-height:18px}
+
+footer{border-top:1px solid var(--line-soft);padding:20px 0;color:#788ca6;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.wrap{padding:0 16px}.nav{gap:12px;font-size:12px}.hero{grid-template-columns:1fr;padding:38px 0 24px;gap:18px}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.sectionHead{align-items:start;flex-direction:column}.search{width:100%}.card p{min-height:0}}
+
+.dashboard{display:none;padding:32px 0 54px}
 body.loggedIn .dashboard{display:block}
 body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
-.dashHead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
-.dashHead h2{margin:0 0 6px;font-size:26px}.dashHead p{margin:0;color:var(--muted);font-size:13px}
+.dashHead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.dashHead h2{margin:8px 0 4px;font-size:27px;letter-spacing:-.5px}.dashHead p{margin:0;color:var(--muted);font-size:13px}
+.dashActions{display:flex;gap:8px;flex-wrap:wrap}
 .dashGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.dashCard{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:15px;padding:18px;min-height:135px}
-.dashCard small{color:var(--muted);font-size:11px}.dashCard h3{margin:10px 0 7px;font-size:18px}.dashCard p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
-.dashNotice{margin-top:18px;border:1px solid #28577f;background:#102b43;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7}
-.dashNotice.warn{border-color:#9e731c;background:#2b2009;color:#ffe7b0}
-@media(max-width:760px){.dashGrid{grid-template-columns:1fr}.dashHead{align-items:flex-start;flex-direction:column}}
+.dashCard{border:1px solid var(--line);background:linear-gradient(155deg,#122136,#0b1320);border-radius:16px;padding:19px;min-height:132px;position:relative;overflow:hidden}
+.dashCard::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.dashCard small{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.2px}.dashCard h3{margin:10px 0 6px;font-size:20px}.dashCard p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.dashCard .amount{font-size:26px;color:var(--cyan);font-weight:800}
+.dashNotice{margin-top:18px;border:1px solid #28577f;background:#0e253a;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7}
+.dashNotice.warn{border-color:#9e731c;background:#291f09;color:#ffe7b0}
+@media(max-width:760px){.dashGrid{grid-template-columns:1fr}}
 
-.dashActions{display:flex;gap:8px;flex-wrap:wrap}.dashCard .amount{font-size:25px;color:var(--cyan);font-weight:900}
-.dashSection{margin-top:22px;border:1px solid var(--line);background:#0c1421;border-radius:14px;padding:18px}.dashSection h3{margin:0 0 12px;font-size:17px}
-.dataList{display:grid;gap:9px}.dataRow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #1b2a3e;font-size:12px}
-.dataRow:last-child{border-bottom:0}.dataRow strong{display:block;color:var(--text);font-size:12px}.dataRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
+.dashSection{margin-top:20px;border:1px solid var(--line);background:var(--panel2);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.dashSection h3{margin:0 0 12px;font-size:17px;letter-spacing:-.2px}
+.dataList{display:grid;gap:6px}.dataRow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
+.dataRow:last-child{border-bottom:0}.dataRow strong{display:block;color:var(--text);font-size:13px}.dataRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
 .dataValue{color:var(--cyan);font-weight:800;text-align:right;white-space:nowrap}.emptyState,.loadState{color:var(--muted);font-size:12px;line-height:1.7}
-.statusTag{display:inline-block;border:1px solid #315277;border-radius:20px;padding:4px 8px;color:#b9dcff;font-size:10px}
+.statusTag{display:inline-block;border:1px solid #315277;background:#0d1f34;border-radius:999px;padding:4px 10px;color:#b9dcff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
 
-.paymentGuide{border:1px solid #2f618c;background:linear-gradient(145deg,#11263e,#0a1626);border-radius:12px;padding:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.paymentGuide small{display:block;color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase}
+.paymentGuide{border:1px solid #2f6593;background:linear-gradient(135deg,#122944,#0a1728);border-radius:13px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.paymentGuide small{display:block;color:var(--muted);font-size:10px;letter-spacing:.9px;text-transform:uppercase;font-weight:700}
 .paymentGuide .title{font-size:15px;font-weight:800;color:var(--text);margin-top:3px}
-.paymentGuide .number{font-size:20px;font-weight:900;color:var(--cyan);margin-top:4px;letter-spacing:.4px}
+.paymentGuide .number{font-size:21px;font-weight:800;color:var(--cyan);margin-top:4px;letter-spacing:.4px}
 .paymentGuide .holder{font-size:12px;color:#c5e4ff;margin-top:3px}
 
-.depositFormGrid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px;align-items:end}
+.depositFormGrid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;align-items:end}
 .depositFormGrid label{margin:0;font-size:11px;color:#b9c9dc}
-.depositFormGrid input,.depositFormGrid select{width:100%;margin-top:5px;padding:10px 12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}
-.depositActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.depositFormGrid input,.depositFormGrid select{width:100%;margin-top:6px;padding:11px 12px;border:1px solid #2a3e58;border-radius:10px;background:#081321;color:#fff;outline:none}
+.depositFormGrid input:focus,.depositFormGrid select:focus{border-color:var(--cyan)}
+.depositActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 @media(max-width:760px){.depositFormGrid{grid-template-columns:1fr}}
 
-.orderBox{margin-top:14px;border:1px solid #2b4c70;background:#0b1728;border-radius:12px;padding:14px;display:grid;gap:10px}
-.orderGrid{display:grid;grid-template-columns:1.4fr .8fr auto;gap:10px;align-items:end}
-.orderBox label{margin:0;font-size:11px;color:#b9c9dc}.orderBox input{width:100%;margin-top:5px;padding:10px 12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}
-.orderSummary{font-size:12px;color:var(--cyan)}
+.orderBox{margin-top:14px;border:1px solid #2b5078;background:linear-gradient(145deg,#0d1c30,#091322);border-radius:14px;padding:16px;display:grid;gap:12px}
+.orderGrid{display:grid;grid-template-columns:1.5fr .8fr auto;gap:10px;align-items:end}
+.orderBox label{margin:0;font-size:11px;color:#b9c9dc}.orderBox input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid #2a3e58;border-radius:10px;background:#081321;color:#fff;outline:none}
+.orderBox input:focus{border-color:var(--cyan)}
+.orderSummary{font-size:12px;color:var(--cyan);font-weight:700}
 @media(max-width:760px){.orderGrid{grid-template-columns:1fr}}
 
 .catalogToolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.platformBar{display:flex;gap:8px;flex-wrap:wrap}
 .filterRow{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
 .filterRow3{display:grid;grid-template-columns:1.6fr 1fr .9fr;gap:10px}
-.filterInput,.filterSelect,.sortSelect{width:100%;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;font-size:12px}
+.filterInput,.filterSelect,.sortSelect{width:100%;padding:11px 13px;border:1px solid var(--line);background:#081321;color:#fff;border-radius:10px;font-size:12px;outline:none}
+.filterInput:focus,.filterSelect:focus,.sortSelect:focus{border-color:var(--cyan)}
 .catalogMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:12px}
 .catalogMetaBtns{display:flex;gap:7px;flex-wrap:wrap}
-.categoryGroup{border:1px solid #1e3048;background:#09111d;border-radius:12px;margin-bottom:14px;overflow:hidden}
-.categoryHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:#112036;border-bottom:1px solid #1e3048;flex-wrap:wrap}
+.categoryGroup{border:1px solid #1e324b;background:#09111d;border-radius:13px;margin-bottom:14px;overflow:hidden}
+.categoryHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;background:linear-gradient(90deg,#122239,#0e1b2d);border-bottom:1px solid #1e324b;flex-wrap:wrap}
 .categoryLeft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.categoryHeader b{font-size:13px;color:#eaf5ff}
-.categoryCount{font-size:11px;color:var(--cyan);background:#0b1728;border:1px solid #294569;padding:3px 9px;border-radius:20px;white-space:nowrap}
-.categoryToggleBtn{background:#0b1728;border:1px solid #294569;color:#c9e6ff;font-size:10px;padding:4px 9px;border-radius:8px;cursor:pointer}
+.categoryHeader b{font-size:13px;color:#eef6ff}
+.categoryCount{font-size:11px;color:var(--cyan);background:#0b1728;border:1px solid #294569;padding:3px 9px;border-radius:999px;white-space:nowrap;font-weight:700}
+.categoryToggleBtn{background:#0b1728;border:1px solid #2d4d74;color:#cbe6ff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}
 .categoryGroup.collapsed .serviceGrid{display:none}
-.serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
-.serviceItem{border:1px solid var(--line);background:#0c1421;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.serviceItem.selected{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(82,213,255,.45);background:linear-gradient(145deg,#12263d,#0b1524)}
+.serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:13px}
+.serviceItem{border:1px solid var(--line);background:linear-gradient(155deg,#0e1929,#0a121d);border-radius:12px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:9px;transition:border-color .16s ease,transform .16s ease}
+.serviceItem:hover{border-color:#3a6491;transform:translateY(-1px)}
+.serviceItem.selected{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(79,212,255,.45);background:linear-gradient(155deg,#132a44,#0b1626)}
 .serviceTop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.platformBadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;border:1px solid #2b4e74;background:#0d2138;color:#9ee6ff}
+.platformBadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid #2b4e74;background:#0d2138;color:#9ee6ff}
 .platformBadge.ig{border-color:#8a3b68;background:#2b1122;color:#ffb8e0}
 .platformBadge.fb{border-color:#2d5da8;background:#0f2140;color:#b8d6ff}
 .platformBadge.tt{border-color:#2d8a82;background:#0b2826;color:#a8fff7}
 .platformBadge.x{border-color:#4b5c73;background:#161d29;color:#dce7f7}
 .platformBadge.yt{border-color:#9e3333;background:#331010;color:#ffb5b5}
-.serviceItem strong{font-size:13px;line-height:1.4;display:block}.serviceItem p{font-size:11px;color:var(--muted);line-height:1.5;margin:4px 0 0}
-.serviceSpec{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:10px;color:#9fb2c8}
-.serviceSpec span{background:#09111d;border:1px solid #1d2e45;padding:2px 7px;border-radius:6px}
-.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.serviceFootRight{display:flex;align-items:center;gap:8px}
-.serviceId{font-size:10px;color:#7f95b0}.serviceItem .dataValue{text-align:right;font-size:12px}
+.serviceItem strong{font-size:13px;line-height:1.45;display:block}.serviceItem p{font-size:11px;color:var(--muted);line-height:1.55;margin:4px 0 0}
+.serviceSpec{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;font-size:10px;color:#a6b9d1}
+.serviceSpec span{background:#08101c;border:1px solid #1d2f48;padding:2px 7px;border-radius:6px}
+.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft)}.serviceFootRight{display:flex;align-items:center;gap:8px}
+.serviceId{font-size:10px;color:#8297b2}.serviceItem .dataValue{text-align:right;font-size:12px}
 @media(max-width:760px){.serviceGrid,.filterRow,.filterRow3{grid-template-columns:1fr}.dataRow{gap:8px}}
 
-.adminPanel{display:none;padding:8px 0 48px}.adminPanel.visible{display:block}.adminPanel .adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0}
-.adminPanel h2{margin:0 0 6px}.adminPanel .adminForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adminPanel .adminForm label{margin:0}.adminPanel .adminForm .wide{grid-column:1/-1}
-.adminPanel input,.adminPanel textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #2a3c54;border-radius:9px;background:#081321;color:white}.adminPanel textarea{min-height:76px;resize:vertical}
-.adminPanel .adminActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.adminPanel .adminService{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #1b2a3e}
+.adminPanel{display:none;padding:8px 0 52px}.adminPanel.visible{display:block}.adminPanel .adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0;flex-wrap:wrap}
+.adminPanel h2{margin:8px 0 4px}.adminPanel .adminForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adminPanel .adminForm label{margin:0}.adminPanel .adminForm .wide{grid-column:1/-1}
+.adminPanel input,.adminPanel textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #2a3e58;border-radius:10px;background:#081321;color:#fff;outline:none}.adminPanel textarea{min-height:76px;resize:vertical}
+.adminPanel .adminActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.adminPanel .adminService{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
 .adminPanel .adminService:last-child{border-bottom:0}.adminPanel .adminService small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
-.adminPanel .adminServiceActions{display:flex;gap:7px;flex-wrap:wrap}.adminPanel .adminStatus{font-size:11px;color:var(--cyan)}
+.adminPanel .adminServiceActions{display:flex;gap:7px;flex-wrap:wrap}.adminPanel .adminStatus{font-size:12px;color:var(--cyan)}
 @media(max-width:760px){.adminPanel .adminForm{grid-template-columns:1fr}.adminPanel .adminForm .wide{grid-column:auto}.adminPanel .adminService{align-items:flex-start;flex-direction:column}}
 
 .adminStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.adminStat{border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);border-radius:13px;padding:15px}
-.adminStat small{display:block;color:var(--muted);font-size:10px}.adminStat strong{display:block;color:var(--cyan);font-size:22px;margin-top:8px}
+.adminStat{border:1px solid var(--line);background:linear-gradient(150deg,#122136,#0b1320);border-radius:14px;padding:16px}
+.adminStat small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.9px}.adminStat strong{display:block;color:var(--cyan);font-size:22px;margin-top:8px}
 .adminTableWrap{overflow-x:auto}.adminTable{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
-.adminTable th,.adminTable td{padding:11px 9px;text-align:left;border-bottom:1px solid #1b2a3e;vertical-align:top}.adminTable th{color:#9fb2c8;font-weight:700}
+.adminTable th,.adminTable td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}.adminTable th{color:#9fb2c8;font-weight:700}
 .adminSubActions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 @media(max-width:760px){.adminStats{grid-template-columns:1fr 1fr}}
-.adminMenu{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.adminMenu button.active{background:linear-gradient(100deg,#328cff,#2868db);border:0}
-.adminFilter{width:100%;max-width:340px;padding:11px 12px;border:1px solid var(--line);background:#081321;color:white;border-radius:9px;margin:4px 0 14px}
-.adminTxnMeta{color:var(--muted);font-size:11px;line-height:1.6}.adminSection{display:none}.adminSection.active{display:block}
+.adminMenu{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.adminMenu button.active{background:linear-gradient(135deg,#3892ff,#2263d8);border:0}
+.adminFilter{width:100%;max-width:340px;padding:11px 13px;border:1px solid var(--line);background:#081321;color:#fff;border-radius:10px;margin:4px 0 14px;outline:none}
+.adminSection{display:none}.adminSection.active{display:block}
+
+.toast{
+  position:fixed;right:20px;bottom:20px;z-index:99;
+  background:#0e233a;border:1px solid var(--cyan);color:#eef6ff;
+  padding:11px 16px;border-radius:11px;font-size:12px;font-weight:700;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);
+  pointer-events:none;transition:opacity .2s ease,transform .2s ease
+}
+.toast.show{opacity:1;transform:translateY(0)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="#"><b>SOS</b>MEDIA</a><nav class="nav"><a href="#layanan">Layanan</a><a href="#akun">Akun</a></nav><a class="btn" href="#akun">Masuk / Daftar</a></header>
+<header>
+  <a class="logo" href="#"><span class="logoMark">S</span><span><b>SOS</b>MEDIA</span></a>
+  <nav class="nav"><a href="#layanan">Layanan</a><a href="#akun">Akun</a></nav>
+  <a class="btn" href="#akun">Masuk / Daftar</a>
+</header>
 
 <section class="dashboard" id="dashboard">
   <div class="dashHead">
@@ -136,9 +237,9 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
     </div>
   </div>
   <div class="dashGrid">
-    <article class="dashCard"><small>SALDO WALLET</small><h3 class="amount" id="walletBalance">Memuat...</h3><p>Saldo akun dari database.</p></article>
-    <article class="dashCard"><small>DEPOSIT TERAKHIR</small><h3 id="depositSummary">Memuat...</h3><p>Permintaan deposit akun kamu.</p></article>
-    <article class="dashCard"><small>TOTAL PESANAN</small><h3 id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat.</p></article>
+    <article class="dashCard"><small>SALDO WALLET</small><h3 class="amount mono" id="walletBalance">Memuat...</h3><p>Saldo akun dari database.</p></article>
+    <article class="dashCard"><small>DEPOSIT TERAKHIR</small><h3 class="mono" id="depositSummary">Memuat...</h3><p>Permintaan deposit akun kamu.</p></article>
+    <article class="dashCard"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat.</p></article>
   </div>
   <div class="dashSection"><h3>Informasi akun</h3><p class="emptyState">Nama: <strong id="dashProfileName">—</strong></p><p class="emptyState">Email: <strong id="dashEmail">—</strong></p><p class="emptyState">Status: <strong>Login aktif</strong></p></div>
 
@@ -154,7 +255,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
       <div>
         <small>Nomor Tujuan Pembayaran</small>
         <div class="title" id="selectedPaymentTitle">—</div>
-        <div class="number" id="selectedPaymentNumber">—</div>
+        <div class="number mono" id="selectedPaymentNumber">—</div>
         <div class="holder" id="selectedPaymentHolder">—</div>
       </div>
       <button class="btn sm" type="button" id="copySelectedPayBtn">Salin Nomor</button>
@@ -208,7 +309,7 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
         <label>Jumlah<input id="orderQuantity" type="number" min="1" value="100"></label>
         <button class="btn primary" type="button" id="submitOrderBtn">Buat Pesanan</button>
       </div>
-      <div class="orderSummary" id="orderEstimate">Estimasi total: Rp 0</div>
+      <div class="orderSummary mono" id="orderEstimate">Estimasi total: Rp 0</div>
       <div class="msg" id="orderMessage" aria-live="polite"></div>
     </div>
     <div class="catalogMeta" style="margin-top:12px">
@@ -231,12 +332,12 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
   <div class="dashSection">
     <h3>Ringkasan operasional</h3>
     <div class="adminStats">
-      <div class="adminStat"><small>PELANGGAN</small><strong id="adminCustomerCount">—</strong></div>
-      <div class="adminStat"><small>TOTAL SALDO WALLET</small><strong id="adminWalletTotal">—</strong></div>
-      <div class="adminStat"><small>TOTAL PESANAN</small><strong id="adminOrderCount">—</strong></div>
-      <div class="adminStat"><small>DEPOSIT TERCATAT</small><strong id="adminDepositCount">—</strong></div>
-      <div class="adminStat"><small>NILAI PESANAN TERCATAT</small><strong id="adminOrderValue">—</strong></div>
-      <div class="adminStat"><small>LAYANAN AKTIF</small><strong id="adminActiveServices">—</strong></div>
+      <div class="adminStat"><small>PELANGGAN</small><strong class="mono" id="adminCustomerCount">—</strong></div>
+      <div class="adminStat"><small>TOTAL SALDO WALLET</small><strong class="mono" id="adminWalletTotal">—</strong></div>
+      <div class="adminStat"><small>TOTAL PESANAN</small><strong class="mono" id="adminOrderCount">—</strong></div>
+      <div class="adminStat"><small>DEPOSIT TERCATAT</small><strong class="mono" id="adminDepositCount">—</strong></div>
+      <div class="adminStat"><small>NILAI PESANAN TERCATAT</small><strong class="mono" id="adminOrderValue">—</strong></div>
+      <div class="adminStat"><small>LAYANAN AKTIF</small><strong class="mono" id="adminActiveServices">—</strong></div>
     </div>
     <div class="adminSubActions"><button class="btn" type="button" id="refreshAdminOverview">Perbarui statistik</button><button class="btn" type="button" id="loadAdminCustomers">Muat daftar pelanggan</button></div>
     <p class="adminStatus" id="adminOverviewMessage">Statistik dibaca langsung dari database.</p>
@@ -282,8 +383,20 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 </section>
 
 <section class="hero">
-<div><div class="kicker"><i></i> SATU PLATFORM UNTUK SOSIAL MEDIA</div><h1>Semua kebutuhan<br><span>sosial media kamu.</span></h1><p>Jelajahi katalog untuk Instagram, Facebook, TikTok, dan Twitter/X.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="#layanan">Jelajahi layanan</a><a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener">WhatsApp Admin Support</a></div></div>
-<div class="heroBox"><div class="big">SOSMEDIA</div><p>Platform layanan digital dengan katalog yang terus dikembangkan.</p><div class="pillrow"><span class="pill">Followers</span><span class="pill">Likes</span><span class="pill">Views</span><span class="pill">Comments</span></div></div>
+<div>
+  <div class="kicker"><i></i> SATU PLATFORM UNTUK SOSIAL MEDIA</div>
+  <h1>Semua kebutuhan<br><span>sosial media kamu.</span></h1>
+  <p>Jelajahi katalog untuk Instagram, Facebook, TikTok, Twitter/X, dan YouTube dengan alur saldo wallet serta pemesanan otomatis.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn primary" href="#layanan">Jelajahi layanan</a>
+    <a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener">WhatsApp Admin Support</a>
+  </div>
+</div>
+<div class="heroBox">
+  <div class="big">SOSMEDIA</div>
+  <p>Platform layanan digital dengan katalog yang terus dikembangkan.</p>
+  <div class="pillrow"><span class="pill">Followers</span><span class="pill">Likes</span><span class="pill">Views</span><span class="pill">Comments</span></div>
+</div>
 </section>
 
 <section id="layanan">
@@ -325,6 +438,8 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 <footer><span>© 2026 SOSMEDIA</span><span>Dark Premium · Indonesia</span></footer>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://dlshoadpiaivlnuuxrsk.supabase.co";
@@ -341,6 +456,16 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const empty=t=>'<p class="emptyState">'+esc(t)+'</p>';
 const setList=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
 const buildWaUrl=t=>"https://wa.me/"+String(ADMIN_WHATSAPP_NUMBER).replace(/\D/g,"")+"?text="+encodeURIComponent(t);
+
+let toastTimer=null;
+function showToast(text){
+  const el=document.getElementById("toast");
+  if(!el)return;
+  el.textContent=text;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
+}
 
 let client=null,mode="login",currentUser=null,isCurrentAdmin=false;
 let customerServicesCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
@@ -390,7 +515,7 @@ function renderSelectedPaymentMethod(){
 }
 
 function copyText(val,label){
-  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(val).then(()=>alert(label+": "+val)).catch(()=>alert(label+": "+val));
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(val).then(()=>showToast("Tersalin: "+label+" ("+val+")")).catch(()=>alert(label+": "+val));
   else alert(label+": "+val);
 }
 
@@ -503,6 +628,7 @@ window.selectServiceById=function(id){
   document.getElementById("orderMessage").textContent="";
   updateOrderEstimate();
   renderCustomerCatalog();
+  showToast("Layanan dipilih: "+service.name);
   document.getElementById("orderBox").scrollIntoView({behavior:"smooth",block:"nearest"});
 };
 
@@ -518,7 +644,7 @@ function renderCustomerCatalog(){
     const badge=detectPlatformBadge({category:cat,name:items[0]?.name||""});
     return '<div class="categoryGroup'+(allCatsCollapsed?" collapsed":"")+'">'+
       '<div class="categoryHeader">'+
-        '<div class="categoryLeft"><span class="platformBadge '+badge.cls+'">'+badge.icon+' '+esc(badge.label)+'</span><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div>'+
+        '<div class="categoryLeft"><span class="platformBadge '+badge.cls+'">'+badge.icon+' '+esc(badge.label)+'</span><b>'+esc(cat)+'</b><span class="categoryCount mono">'+items.length+' layanan</span></div>'+
         '<button class="categoryToggleBtn" type="button" data-cat-toggle>'+(allCatsCollapsed?"Buka":"Tutup")+'</button>'+
       '</div>'+
       '<div class="serviceGrid">'+
@@ -528,13 +654,13 @@ function renderCustomerCatalog(){
         const isSel=selectedOrderService && String(selectedOrderService.id)===String(x.id);
         return '<article class="serviceItem'+(isSel?" selected":"")+'">'+
           '<div>'+
-            '<div class="serviceTop"><span class="platformBadge '+b.cls+'">'+b.icon+' '+esc(b.label)+'</span><span class="serviceId">ID: '+esc(x.supplier_service_id??x.id)+'</span></div>'+
+            '<div class="serviceTop"><span class="platformBadge '+b.cls+'">'+b.icon+' '+esc(b.label)+'</span><span class="serviceId mono">ID: '+esc(x.supplier_service_id??x.id)+'</span></div>'+
             '<strong>'+esc(x.name)+'</strong>'+
             (x.description?'<p>'+esc(x.description)+'</p>':'')+
-            '<div class="serviceSpec"><span>Min: '+esc(x.min_qty||10)+'</span><span>Max: '+esc(x.max_qty||100000)+'</span><span>/ 1K</span></div>'+
+            '<div class="serviceSpec mono"><span>Min: '+esc(x.min_qty||10)+'</span><span>Max: '+esc(x.max_qty||100000)+'</span><span>/ 1K</span></div>'+
           '</div>'+
           '<div class="serviceFoot">'+
-            '<span class="dataValue">'+money(x.price_idr)+'</span>'+
+            '<span class="dataValue mono">'+money(x.price_idr)+'</span>'+
             '<div class="serviceFootRight"><button class="btn '+(isSel?"primary":"")+'" type="button" style="padding:6px 12px;font-size:11px" onclick="selectServiceById(\''+esc(x.id)+'\')">'+(isSel?"Terpilih":"Pilih")+'</button></div>'+
           '</div>'+
         '</article>';
@@ -586,7 +712,7 @@ async function loadDashboard(){
   else{customerServicesCache=sRes.data||[];populateCategorySelect(document.getElementById("dashCategoryFilter"),customerServicesCache);renderCustomerCatalog();}
 
   const lRows=l.data||[];
-  setList("ledgerList",l.error?empty("Riwayat saldo gagal dimuat."):(lRows.length?lRows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo.")));
+  setList("ledgerList",l.error?empty("Riwayat saldo gagal dimuat."):(lRows.length?lRows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue mono">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo.")));
 }
 
 function showAdminPanel(show){
@@ -614,7 +740,7 @@ async function loadAdminOverview(){
 async function loadAdminCustomers(){
   const {data,error}=await client.from("profiles").select("id,display_name,role,created_at").order("created_at",{ascending:false}).limit(100);
   if(error){setList("adminCustomerList",empty(error.message));return;}
-  setList("adminCustomerList",'<div class="adminTableWrap"><table class="adminTable"><thead><tr><th>Nama</th><th>Role</th><th>Tanggal</th><th>ID</th></tr></thead><tbody>'+(data||[]).map(x=>'<tr><td>'+esc(x.display_name||"-")+'</td><td>'+esc(x.role||"customer")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString("id-ID"):"-")+'</td><td>'+esc(x.id)+'</td></tr>').join("")+'</tbody></table></div>');
+  setList("adminCustomerList",'<div class="adminTableWrap"><table class="adminTable"><thead><tr><th>Nama</th><th>Role</th><th>Tanggal</th><th>ID</th></tr></thead><tbody>'+(data||[]).map(x=>'<tr><td>'+esc(x.display_name||"-")+'</td><td>'+esc(x.role||"customer")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString("id-ID"):"-")+'</td><td class="mono">'+esc(x.id)+'</td></tr>').join("")+'</tbody></table></div>');
 }
 function renderAdminDeposits(rows){
   const box=document.getElementById("adminDepositList");
@@ -623,12 +749,12 @@ function renderAdminDeposits(rows){
   box.querySelectorAll("[data-approve]").forEach(btn=>btn.addEventListener("click",async()=>{
     if(!confirm("Setujui deposit ini?"))return;
     const {error}=await client.rpc("approve_deposit",{p_deposit_id:btn.dataset.approve});
-    if(error)alert(error.message);else{await Promise.all([loadAdminDeposits(),loadAdminOverview(),loadDashboard()]);}
+    if(error)alert(error.message);else{showToast("Deposit disetujui & saldo ditambahkan.");await Promise.all([loadAdminDeposits(),loadAdminOverview(),loadDashboard()]);}
   }));
   box.querySelectorAll("[data-reject]").forEach(btn=>btn.addEventListener("click",async()=>{
     if(!confirm("Tolak deposit ini?"))return;
     const {error}=await client.from("deposits").update({status:"rejected"}).eq("id",btn.dataset.reject).eq("status","pending");
-    if(error)alert(error.message);else{await Promise.all([loadAdminDeposits(),loadAdminOverview(),loadDashboard()]);}
+    if(error)alert(error.message);else{showToast("Deposit ditolak.");await Promise.all([loadAdminDeposits(),loadAdminOverview(),loadDashboard()]);}
   }));
 }
 async function loadAdminDeposits(){
@@ -667,7 +793,7 @@ async function loadAdminServices(){
   populateCategorySelect(document.getElementById("adminCategoryFilter"),adminServicesCache);
   const {groups}=groupAndSortServices(adminServicesCache,"ALL",document.getElementById("adminCategoryFilter").value,document.getElementById("adminServiceSearch").value,"DEFAULT");
   setList("adminServiceList",groups.map(([cat,items])=>
-    '<div class="categoryGroup"><div class="categoryHeader"><div class="categoryLeft"><b>'+esc(cat)+'</b><span class="categoryCount">'+items.length+' layanan</span></div></div><div style="padding:0 14px">'+
+    '<div class="categoryGroup"><div class="categoryHeader"><div class="categoryLeft"><b>'+esc(cat)+'</b><span class="categoryCount mono">'+items.length+' layanan</span></div></div><div style="padding:0 14px">'+
     items.map(s=>'<div class="adminService"><div><strong>'+esc(s.name)+'</strong><small>'+money(s.price_idr)+' · '+(s.is_active?"Aktif":"Nonaktif")+'</small></div><div class="adminServiceActions"><button class="btn" type="button" data-edit-s="'+esc(s.id)+'">Edit</button><button class="btn" type="button" data-toggle-s="'+esc(s.id)+'" data-a="'+s.is_active+'">'+(s.is_active?"Nonaktifkan":"Aktifkan")+'</button><button class="btn" type="button" data-del-s="'+esc(s.id)+'">Hapus</button></div></div>').join("")+
     '</div></div>'
   ).join(""));
@@ -790,6 +916,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       const {data,error}=await client.functions.invoke("prm4u-create-order",{body:{service_id:selectedOrderService.id,target_url:targetUrl,quantity}});
       if(error)throw error;if(!data?.success)throw new Error(data?.message||"Gagal");
       msgEl.textContent="Pesanan berhasil! ID Supplier: #"+data.supplier_order_id;
+      showToast("Pesanan otomatis terkirim ke PRM4U!");
       document.getElementById("orderTargetUrl").value="";await loadDashboard();
     }catch(err){msgEl.textContent="Gagal: "+err.message;}finally{btn.disabled=false;}
   });
