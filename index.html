@@ -1356,24 +1356,27 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(!client||!currentUser)return;
     const baseAmount=Number(document.getElementById("depositAmount")?.value||0);
     const provider=document.getElementById("depositProvider")?.value||"";
-    const ref=(document.getElementById("depositRef")?.value||currentUsername).trim();
+    const baseRef=(document.getElementById("depositRef")?.value||currentUsername).trim();
     const uniqueTotal=getUniqueDepositAmount(baseAmount);
     if(!provider||uniqueTotal<5000){
       if(msg){msg.textContent="Pilih metode pembayaran dan nominal minimal Rp 5.000.";msg.style.color="#ff9b9b";}
       return;
     }
+    const uniqueRef=`${baseRef}-${currentUniqueCode}-${Date.now().toString(36).slice(-4)}`;
     if(btn)btn.disabled=true;
     try{
       const {data,error}=await withTimeout(client.from("deposits").insert({
         user_id:currentUser.id,
         amount_idr:uniqueTotal,
         payment_provider:provider,
-        provider_reference:ref,
+        provider_reference:uniqueRef,
         status:"pending"
       }).select("id").single());
       if(error)throw error;
-      const waText="Halo Admin SOSMEDIA, saya sudah transfer deposit ("+currentUsername+") ID #"+(data?.id||"-")+" sebesar "+money(uniqueTotal)+" via "+provider+" (Ref: "+ref+").";
-      if(msg){msg.textContent="Deposit tersimpan. Membuka WhatsApp Admin...";msg.style.color="#86efac";}
+      const waText="Halo Admin SOSMEDIA, saya sudah transfer deposit ("+currentUsername+") ID #"+(data?.id||"-")+" sebesar "+money(uniqueTotal)+" via "+provider+" (Ref: "+uniqueRef+").";
+      if(msg){msg.textContent="Deposit tersimpan ("+uniqueRef+"). Membuka WhatsApp Admin...";msg.style.color="#86efac";}
+      currentUniqueCode=Math.floor(101+Math.random()*899);
+      renderUniqueTransferPreview();
       window.open(buildWaUrl(waText),"_blank","noopener,noreferrer");
       await loadDashboard();
     }catch(err){
