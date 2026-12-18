@@ -628,7 +628,7 @@ function applyRoleDashboardUI(){
   if(banner){
     if(isReseller){
       document.getElementById("resellerBannerTitle").textContent="Status Reseller Aktif";
-      document.getElementById("resellerBannerDesc").textContent="Akun kamu sudah menikmati harga khusus reseller yang lebih hemat dibanding harga normal.";
+      document.getElementById("resellerBannerDesc").textContent="Akun kamu sudah menikmati harga khusus reseller yang lebih murah dibanding harga normal.";
       document.getElementById("waJoinResellerDashBtn").style.display="none";
     }else{
       document.getElementById("resellerBannerTitle").textContent="Upgrade ke Reseller — Harga Lebih Hemat";
@@ -1436,17 +1436,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         p_quantity:qty,
         p_total_price_idr:totalPrice
       }));
-      if(error){
-        const {error:insErr}=await client.from("orders").insert({
-          user_id:currentUser.id,
-          service_id:selectedOrderService.id,
-          target_url:targetUrl,
-          quantity:qty,
-          total_price_idr:totalPrice,
-          status:"pending"
-        });
-        if(insErr)throw error;
-      }
+      if(error)throw error;
       if(msg){msg.textContent="Pesanan berhasil dibuat ("+money(totalPrice)+").";msg.style.color="#86efac";}
       await loadDashboard();
     }catch(err){
