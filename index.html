@@ -411,6 +411,8 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
         <option value="processing">Processing</option>
         <option value="completed">Completed</option>
         <option value="partial">Partial</option>
+        <option value="rejected">Rejected (Ditolak)</option>
+        <option value="cancelled">Cancelled</option>
         <option value="error">Error</option>
       </select>
     </div>
@@ -994,8 +996,10 @@ function renderCustomerOrders(){
   const rows=customerOrdersCache.filter(x=>statusVal==="ALL"||String(x.status||"").toLowerCase()===statusVal);
   if(!rows.length){setList("orderList",empty("Belum ada riwayat pesanan untuk filter ini."));return;}
   setList("orderList",rows.map(x=>{
-    const supId=x.supplier_order_id?(' · Ref #'+x.supplier_order_id):'';
-    return '<div class="dataRow"><div><strong>'+esc(x.target_url)+'</strong><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+esc(supId)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" type="button" data-copy-url="'+esc(x.target_url)+'">Salin</button><span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span></div></div>';
+    const svc=customerServicesCache.find(s=>String(s.id)===String(x.service_id));
+    const svcName=svc?svc.name:"Layanan #"+(x.service_id||"");
+    const supId=x.supplier_order_id?(' · PRM4U #'+x.supplier_order_id):'';
+    return '<div class="dataRow"><div><strong>'+esc(svcName)+'</strong><small>'+esc(x.target_url)+'</small><small>'+esc(x.quantity)+' unit · '+money(x.total_price_idr)+esc(supId)+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" type="button" data-copy-url="'+esc(x.target_url)+'">Salin</button><span class="statusTag '+statusBadgeClass(x.status)+'">'+esc(x.status)+'</span></div></div>';
   }).join(""));
   document.querySelectorAll("[data-copy-url]").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.copyUrl,"Link Target")));
 }
@@ -1038,12 +1042,13 @@ async function loadDashboard(){
   const oRows=o.data||[];
   customerOrdersCache=oRows;
   document.getElementById("orderSummary").textContent=o.error?"Error":String(oRows.length);
-  if(o.error)setList("orderList",empty("Riwayat pesanan gagal dimuat."));
-  else renderCustomerOrders();
 
   if(sRes.error){customerServicesCache=[];setList("serviceList",empty("Katalog gagal dimuat."));}
   else{customerServicesCache=sRes.data||[];populateCategorySelect(document.getElementById("dashCategoryFilter"),customerServicesCache);renderCustomerCatalog();}
   if(selectedOrderService)updateOrderEstimate();
+
+  if(o.error)setList("orderList",empty("Riwayat pesanan gagal dimuat."));
+  else renderCustomerOrders();
 
   const lRows=l.data||[];
   setList("ledgerList",l.error?empty("Riwayat saldo gagal dimuat."):(lRows.length?lRows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue mono">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo.")));
@@ -1430,14 +1435,23 @@ document.addEventListener("DOMContentLoaded",()=>{
     const totalPrice=Math.ceil((unitPrice*qty)/1000);
     if(btn)btn.disabled=true;
     try{
-      const {error}=await withTimeout(client.rpc("create_order_with_wallet",{
+      const {data:orderId,error}=await withTimeout(client.rpc("create_order_with_wallet",{
         p_service_id:selectedOrderService.id,
         p_target_url:targetUrl,
         p_quantity:qty,
         p_total_price_idr:totalPrice
       }));
       if(error)throw error;
-      if(msg){msg.textContent="Pesanan berhasil dibuat ("+money(totalPrice)+").";msg.style.color="#86efac";}
+
+      const {data:fnData,error:fnErr}=await client.functions.invoke("place-prm4u-order",{
+        body:{order_id:orderId}
+      });
+
+      if(fnErr||fnData?.ok===false){
+        if(msg){msg.textContent="Order tersimpan, tetapi gagal/ditolak PRM4U: "+(fnData?.error||fnErr?.message||"cek status di Riwayat.");msg.style.color="#fde68a";}
+      }else{
+        if(msg){msg.textContent="Pesanan berhasil diteruskan ke PRM4U (#"+(fnData?.supplier_order_id||"-")+").";msg.style.color="#86efac";}
+      }
       await loadDashboard();
     }catch(err){
       if(msg){msg.textContent=err?.message||"Gagal membuat pesanan.";msg.style.color="#ff9b9b";}
