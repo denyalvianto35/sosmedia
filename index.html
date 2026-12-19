@@ -417,9 +417,12 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     <div class="orderBox" id="orderBox">
       <div><strong>Form Pemesanan Cepat</strong> · <span id="selectedServiceLabel" class="muted">Pilih salah satu layanan di bawah</span></div>
       <div class="orderGrid">
-        <label>Link Target<input id="orderTargetUrl" type="url" placeholder="https://instagram.com/username"></label>
+        <label>Username atau Link Target<input id="orderTargetUrl" type="text" placeholder="@username atau tempel link postingan"></label>
         <label>Jumlah<input id="orderQuantity" type="number" min="1" value="100"></label>
         <button class="btn primary" type="button" id="submitOrderBtn">Buat Pesanan</button>
+      </div>
+      <div class="dashNotice warn" style="margin:0;padding:10px 12px;font-size:11px">
+        <b>⚠️ Penting sebelum order:</b> Pastikan akun target dalam mode <b>Publik (tidak di-private)</b> dan jangan mengganti username selama proses berlangsung. Untuk <b>Followers</b> cukup ketik <b>@username</b> (otomatis menjadi link profil). Untuk Likes/Views/Comments, tempel link postingan/video.
       </div>
       <div class="orderSummary mono" id="orderEstimate">Estimasi total: Rp 0</div>
       <div class="orderCompare mono" id="orderCompare"></div>
@@ -855,14 +858,41 @@ function platformRank(text){
   if(t.includes("youtube"))return 5;
   return 99;
 }
-function getCategoryLabel(item){return (item.category||"").trim()||"Lainnya";}
+
+function getCategoryLabel(item){
+  const raw=(item.category||"").trim();
+  const hay=(raw+" "+(item.name||"")).toLowerCase();
+  let platform="Lainnya";
+  if(hay.includes("instagram")||/\big\b/.test(hay))platform="Instagram";
+  else if(hay.includes("tiktok"))platform="TikTok";
+  else if(hay.includes("facebook")||/\bfb\b/.test(hay))platform="Facebook";
+  else if(hay.includes("youtube")||/\byt\b/.test(hay))platform="YouTube";
+  else if(hay.includes("twitter")||/\bx\b/.test(hay))platform="Twitter / X";
+  else if(hay.includes("telegram"))platform="Telegram";
+  else if(hay.includes("shopee"))platform="Shopee";
+
+  let type="";
+  if(hay.includes("follower"))type="Followers";
+  else if(hay.includes("like"))type="Likes";
+  else if(hay.includes("view"))type="Views";
+  else if(hay.includes("comment")||hay.includes("komentar"))type="Comments";
+  else if(hay.includes("share"))type="Shares";
+  else if(hay.includes("save")||hay.includes("bookmark"))type="Saves";
+  else if(hay.includes("subscriber"))type="Subscribers";
+  else if(hay.includes("live"))type="Live";
+
+  if(platform!=="Lainnya"&&type)return platform+" — "+type;
+  if(platform!=="Lainnya")return platform+" — Lainnya";
+  return raw||"Lainnya";
+}
+
 function getTargetPlaceholder(service){
   const t=((service?.category||"")+" "+(service?.name||"")).toLowerCase();
-  if(t.includes("tiktok"))return "https://www.tiktok.com/@username";
+  if(t.includes("tiktok"))return "@username atau https://www.tiktok.com/@username";
   if(t.includes("facebook"))return "https://www.facebook.com/username";
-  if(t.includes("twitter")||/\bx\b/.test(t))return "https://x.com/username";
+  if(t.includes("twitter")||/\bx\b/.test(t))return "@username atau https://x.com/username";
   if(t.includes("youtube"))return "https://www.youtube.com/@channel";
-  return "https://www.instagram.com/username";
+  return "@username atau https://www.instagram.com/username";
 }
 
 async function fetchAllServicesRows(activeOnly=false){
@@ -1477,7 +1507,17 @@ document.addEventListener("DOMContentLoaded",()=>{
       if(msg){msg.textContent="Pilih layanan terlebih dahulu.";msg.style.color="#ff9b9b";}
       return;
     }
-    const targetUrl=(document.getElementById("orderTargetUrl")?.value||"").trim();
+    const rawTarget=(document.getElementById("orderTargetUrl")?.value||"").trim();
+    const targetUrl=(function(rawInput,serviceText){
+      if(!rawInput)return "";
+      if(/^https?:\/\//i.test(rawInput))return rawInput;
+      const clean=rawInput.replace(/^@+/,"").trim();
+      const label=String(serviceText||"").toLowerCase();
+      if(label.includes("tiktok"))return "https://www.tiktok.com/@"+clean;
+      if(label.includes("instagram")||label.includes("ig "))return "https://www.instagram.com/"+clean;
+      if(label.includes("twitter")||/\bx\b/.test(label))return "https://x.com/"+clean;
+      return rawInput;
+    })(rawTarget,(selectedOrderService.category||"")+" "+(selectedOrderService.name||""));
     const qty=Math.max(1,Number(document.getElementById("orderQuantity")?.value||0));
     const minQ=Number(selectedOrderService.min_qty||10);
     const maxQ=Number(selectedOrderService.max_qty||100000);
