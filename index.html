@@ -134,7 +134,8 @@ body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
 .dashHead h2{margin:8px 0 4px;font-size:27px;letter-spacing:-.5px}.dashHead p{margin:0;color:var(--muted);font-size:13px}
 .dashActions{display:flex;gap:8px;flex-wrap:wrap}
 .dashGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.dashCard{border:1px solid var(--line);background:linear-gradient(155deg,#122136,#0b1320);border-radius:16px;padding:19px;min-height:132px;position:relative;overflow:hidden}
+.dashCard{border:1px solid var(--line);background:linear-gradient(155deg,#122136,#0b1320);border-radius:16px;padding:19px;min-height:132px;position:relative;overflow:hidden;cursor:pointer;transition:border-color .16s ease,transform .16s ease}
+.dashCard:hover{border-color:#4fa7e8;transform:translateY(-2px)}
 body.role-reseller .dashCard{border-color:rgba(251,191,36,.38)}
 .dashCard::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
 body.role-reseller .dashCard::before{background:linear-gradient(90deg,var(--gold),transparent)}
@@ -277,9 +278,9 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     </div>
   </div>
   <div class="dashGrid">
-    <article class="dashCard"><small>SALDO WALLET</small><h3 class="amount mono" id="walletBalance">Memuat...</h3><p>Saldo akun siap digunakan untuk pemesanan.</p></article>
-    <article class="dashCard"><small>TIER AKUN</small><h3 class="mono" id="pricingTierSummary">Member</h3><p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong></p></article>
-    <article class="dashCard"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat.</p></article>
+    <article class="dashCard" onclick="document.getElementById('riwayatSaldoSection')?.scrollIntoView({behavior:'smooth'})"><small>SALDO WALLET</small><h3 class="amount mono" id="walletBalance">Memuat...</h3><p>Saldo akun siap digunakan untuk pemesanan. <span style="color:var(--cyan)">Lihat riwayat →</span></p></article>
+    <article class="dashCard" onclick="document.getElementById('riwayatDepositSection')?.scrollIntoView({behavior:'smooth'})"><small>TIER AKUN</small><h3 class="mono" id="pricingTierSummary">Member</h3><p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong> · <span style="color:var(--cyan)">Lihat deposit →</span></p></article>
+    <article class="dashCard" onclick="document.getElementById('riwayatPesananSection')?.scrollIntoView({behavior:'smooth'})"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat. <span style="color:var(--cyan)">Lihat riwayat →</span></p></article>
   </div>
 
   <div class="resellerBanner" id="resellerUpgradeBanner">
@@ -401,8 +402,8 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     </div>
     <div id="serviceList"><p class="loadState">Memuat...</p></div>
   </div>
-  <div class="dashSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
-  <div class="dashSection">
+  <div class="dashSection" id="riwayatDepositSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
+  <div class="dashSection" id="riwayatPesananSection">
     <div class="sectionTopRow">
       <h3>Riwayat pesanan</h3>
       <select class="filterSelect" id="orderStatusFilter" style="max-width:190px;padding:7px 10px;font-size:11px">
@@ -418,7 +419,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     </div>
     <div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div>
   </div>
-  <div class="dashSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
+  <div class="dashSection" id="riwayatSaldoSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashNotice"><b>Deposit Manual &amp; Support:</b> Setelah transfer nominal unik ke BCA atau DANA, ajukan deposit agar notifikasi terkirim ke WhatsApp Admin. Saldo akan bertambah setelah disetujui Admin.</div>
 </section>
 
