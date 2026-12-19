@@ -253,6 +253,15 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   pointer-events:none;transition:opacity .2s ease,transform .2s ease
 }
 .toast.show{opacity:1;transform:translateY(0)}
+
+.backToTopBtn{
+  position:fixed;right:18px;bottom:70px;z-index:90;
+  border:1px solid var(--cyan);background:rgba(14,35,58,.92);color:#eef6ff;
+  padding:10px 14px;border-radius:999px;font-size:12px;font-weight:800;
+  cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45);
+  display:none;align-items:center;gap:6px;backdrop-filter:blur(8px)
+}
+.backToTopBtn.show{display:inline-flex}
 </style>
 </head>
 <body>
@@ -282,6 +291,29 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     <article class="dashCard" onclick="document.getElementById('riwayatDepositSection')?.scrollIntoView({behavior:'smooth'})"><small>TIER AKUN</small><h3 class="mono" id="pricingTierSummary">Member</h3><p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong> · <span style="color:var(--cyan)">Lihat deposit →</span></p></article>
     <article class="dashCard" onclick="document.getElementById('riwayatPesananSection')?.scrollIntoView({behavior:'smooth'})"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat. <span style="color:var(--cyan)">Lihat riwayat →</span></p></article>
   </div>
+
+  <!-- Riwayat ditaruh di atas katalog supaya tidak perlu scroll ribuan layanan -->
+  <div class="dashSection" id="riwayatPesananSection">
+    <div class="sectionTopRow">
+      <h3>Riwayat pesanan</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn sm" type="button" id="syncOrderStatusBtn">Cek Status</button>
+        <select class="filterSelect" id="orderStatusFilter" style="max-width:170px;padding:7px 10px;font-size:11px">
+          <option value="ALL">Semua Status</option>
+          <option value="pending">Pending</option>
+          <option value="processing">Processing</option>
+          <option value="completed">Completed</option>
+          <option value="partial">Partial</option>
+          <option value="rejected">Rejected (Ditolak)</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="error">Error</option>
+        </select>
+      </div>
+    </div>
+    <div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div>
+  </div>
+  <div class="dashSection" id="riwayatDepositSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
+  <div class="dashSection" id="riwayatSaldoSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
 
   <div class="resellerBanner" id="resellerUpgradeBanner">
     <div>
@@ -358,7 +390,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     </form>
   </div>
 
-  <div class="dashSection">
+  <div class="dashSection" id="katalogLayananSection">
     <div class="sectionTopRow">
       <h3 id="catalogTitle">Katalog layanan aktif</h3>
       <span class="statusTag" id="catalogPriceNote">Harga Member</span>
@@ -402,24 +434,6 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     </div>
     <div id="serviceList"><p class="loadState">Memuat...</p></div>
   </div>
-  <div class="dashSection" id="riwayatDepositSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
-  <div class="dashSection" id="riwayatPesananSection">
-    <div class="sectionTopRow">
-      <h3>Riwayat pesanan</h3>
-      <select class="filterSelect" id="orderStatusFilter" style="max-width:190px;padding:7px 10px;font-size:11px">
-        <option value="ALL">Semua Status</option>
-        <option value="pending">Pending</option>
-        <option value="processing">Processing</option>
-        <option value="completed">Completed</option>
-        <option value="partial">Partial</option>
-        <option value="rejected">Rejected (Ditolak)</option>
-        <option value="cancelled">Cancelled</option>
-        <option value="error">Error</option>
-      </select>
-    </div>
-    <div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div>
-  </div>
-  <div class="dashSection" id="riwayatSaldoSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
   <div class="dashNotice"><b>Deposit Manual &amp; Support:</b> Setelah transfer nominal unik ke BCA atau DANA, ajukan deposit agar notifikasi terkirim ke WhatsApp Admin. Saldo akan bertambah setelah disetujui Admin.</div>
 </section>
 
@@ -547,6 +561,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
 <footer><span>© 2026 SOSMEDIA</span><span>Dark Premium · Indonesia</span></footer>
 </div>
 
+<button type="button" class="backToTopBtn" id="backToTopBtn" aria-label="Kembali ke atas">↑ Atas</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1005,6 +1020,28 @@ function renderCustomerOrders(){
   document.querySelectorAll("[data-copy-url]").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.copyUrl,"Link Target")));
 }
 
+async function syncOrderStatusesFromPrm4u(showFeedback=false){
+  if(!client||!currentUser)return;
+  const btn=document.getElementById("syncOrderStatusBtn");
+  if(btn && showFeedback){btn.disabled=true;btn.textContent="Mengecek...";}
+  try{
+    const {data,error}=await client.functions.invoke("sync-prm4u-order-status");
+    if(error)throw error;
+    if(showFeedback){
+      const count=data?.updated??0;
+      showToast(count>0?count+" status pesanan diperbarui.":"Semua status sudah terbaru.");
+    }
+    if((data?.updated??0)>0 || showFeedback){
+      const {data:oData}=await client.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(15);
+      if(oData){customerOrdersCache=oData;renderCustomerOrders();}
+    }
+  }catch(err){
+    if(showFeedback)showToast("Gagal cek status: "+(err?.message||"coba lagi"));
+  }finally{
+    if(btn && showFeedback){btn.disabled=false;btn.textContent="Cek Status";}
+  }
+}
+
 async function loadDashboard(){
   if(!client||!currentUser)return;
   const u=currentUser;
@@ -1053,6 +1090,11 @@ async function loadDashboard(){
 
   const lRows=l.data||[];
   setList("ledgerList",l.error?empty("Riwayat saldo gagal dimuat."):(lRows.length?lRows.map(x=>'<div class="dataRow"><div><strong>'+esc(x.entry_type||"Transaksi")+'</strong><small>'+esc(x.description||"")+' · '+new Date(x.created_at).toLocaleString("id-ID")+'</small></div><span class="dataValue mono">'+money(x.amount_idr)+'</span></div>').join(""):empty("Belum ada riwayat perubahan saldo.")));
+
+  // Otomatis cek status terbaru ke PRM4U di background bila ada order aktif
+  if(oRows.some(x=>["pending","processing"].includes(String(x.status||"").toLowerCase()) && x.supplier_order_id)){
+    syncOrderStatusesFromPrm4u(false);
+  }
 }
 
 function showAdminPanel(show){
@@ -1197,6 +1239,14 @@ document.addEventListener("DOMContentLoaded",()=>{
   renderUniqueTransferPreview();
   refreshWhatsAppLinks();
 
+  // Tombol melayang kembali ke atas
+  const topBtn=document.getElementById("backToTopBtn");
+  window.addEventListener("scroll",()=>{
+    if(!topBtn)return;
+    topBtn.classList.toggle("show",window.scrollY>350);
+  });
+  topBtn?.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
   const sbLib=window.supabase;
   if(sbLib && typeof sbLib.createClient==="function"){
     client=sbLib.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
@@ -1318,6 +1368,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("logoutBtn")?.addEventListener("click",handleLogout);
   document.getElementById("dashboardLogout")?.addEventListener("click",handleLogout);
   document.getElementById("refreshDashboard")?.addEventListener("click",()=>loadDashboard());
+  document.getElementById("syncOrderStatusBtn")?.addEventListener("click",()=>syncOrderStatusesFromPrm4u(true));
 
   document.getElementById("changePasswordForm")?.addEventListener("submit",async e=>{
     e.preventDefault();
