@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sosmedia.digital/sitemap.xml
