@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pusat Info, FAQ & Penawaran Resmi — SOSMEDIA</title>
+  <meta name="description" content="Panduan pemesanan, FAQ, info update layanan, dan penawaran resmi Reseller & Child Panel sosmedia.digital." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #19243d;
+      --border: #26334d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 50px; }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(19, 28, 49, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.4px; text-decoration: none; color: var(--text); }
+    .brand-icon { width: 30px; height: 30px; border-radius: 8px; background: var(--primary); display: grid; place-items: center; font-weight: 900; font-size: 0.95rem; }
+    .nav-back { font-size: 0.85rem; color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 18px 16px; }
+
+    /* 1. Banner Notifikasi & Saluran Update */
+    .notice-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .notice-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .notice-card h2 { font-size: 1.1rem; margin-bottom: 6px; }
+    .notice-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-green { background: var(--green); color: #042f2e; flex: 1; min-width: 180px; }
+    .btn-blue { background: var(--primary); color: #fff; flex: 1; min-width: 180px; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); flex: 1; min-width: 160px; }
+
+    /* Section Title */
+    .section-title { font-size: 1.15rem; font-weight: 800; margin: 26px 0 6px; }
+    .section-sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+
+    /* 2. FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.faq-item summary {
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-left: 10px;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item .faq-body {
+      padding: 0 16px 14px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(38, 51, 77, 0.6);
+      padding-top: 10px;
+    }
+
+    /* 3. Kartu Penawaran Resmi */
+    .offers-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 10px; }
+    @media (min-width: 600px) {
+      .offers-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .offer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .offer-card.featured {
+      border-color: var(--green);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--card));
+    }
+    .offer-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .tag-blue { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .tag-green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .offer-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .offer-card p.desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .offer-list { list-style: none; margin-bottom: 18px; font-size: 0.86rem; color: #e2e8f0; }
+    .offer-list li { margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start; }
+    .offer-list li span.check { color: var(--green); font-weight: 900; }
+
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="brand">
+      <span class="brand-icon">S</span>
+      <span>SOSMEDIA</span>
+    </a>
+    <a href="/" class="nav-back">← Kembali ke Layanan</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- ===================================================== -->
+    <!-- 1. NOTIFIKASI & SALURAN UPDATE RESMI                  -->
+    <!-- ===================================================== -->
+    <section class="notice-card">
+      <span class="notice-badge">UPDATE & NOTIFIKASI</span>
+      <h2>Gabung Saluran Informasi Resmi</h2>
+      <p>
+        Dapatkan info terbaru seputar <strong>layanan restock</strong>, pembaruan harga,
+        info gangguan/maintenance server, serta <strong>promo bonus deposit</strong> langsung di HP kamu.
+      </p>
+      <div class="btn-row">
+        <a id="waChannelBtn" href="#" target="_blank" class="btn btn-green">
+          📢 Gabung Saluran WhatsApp
+        </a>
+        <a id="waAdminBtn" href="#" target="_blank" class="btn btn-outline">
+          💬 Chat Admin CS
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 2. PANDUAN SINGKAT & FAQ                              -->
+    <!-- ===================================================== -->
+    <h2 class="section-title">Panduan Singkat & FAQ</h2>
+    <p class="section-sub">Baca sebelum membuat pesanan agar proses berjalan lancar dan cepat.</p>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Bagaimana cara mengisi kolom Target dengan benar?</summary>
+        <div class="faq-body">
+          • <strong>Followers / Subscribers:</strong> Cukup ketik <code>@username</code> atau tempel link profil.<br/>
+          • <strong>Likes / Views / Comments:</strong> Wajib tempel <strong>link postingan atau video</strong> secara lengkap.<br/>
+          • Pastikan akun dalam keadaan <strong>Publik (tidak di-private)</strong> selama proses berlangsung.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Apa arti istilah Refill, Drop, dan No Drop?</summary>
+        <div class="faq-body">
+          • <strong>No Drop / Non-Drop:</strong> Tingkat penurunan sangat rendah dan lebih stabil.<br/>
+          • <strong>Refill (Garansi Isi Ulang):</strong> Jika jumlah berkurang dalam masa garansi (misal 30 hari), bisa diajukan isi ulang gratis via Admin.<br/>
+          • <strong>No Refill:</strong> Tidak ada garansi isi ulang jika terjadi penurunan setelah pesanan selesai.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Berapa lama pesanan mulai diproses (Start Time)?</summary>
+        <div class="faq-body">
+          Sebagian besar layanan diproses otomatis dalam hitungan menit. Namun pada layanan tertentu atau saat antrean padat, proses dapat memakan waktu hingga <strong>1–24 jam</strong>.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Apakah saldo kembali jika pesanan gagal / Partial?</summary>
+        <div class="faq-body">
+          Ya! Sistem akan melakukan pengembalian saldo secara otomatis sesuai status akhir dari server pusat (<em>Partial</em> dikembalikan sisa jumlah yang belum masuk, <em>Canceled</em> dikembalikan penuh).
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Larangan penting saat pesanan masih berjalan</summary>
+        <div class="faq-body">
+          • Jangan <strong>mengubah username</strong> atau mengunci akun (private).<br/>
+          • Jangan memesan dua layanan berbeda untuk <strong>link/target yang sama</strong> secara bersamaan sebelum pesanan pertama berstatus <em>Completed</em>.
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 3. HALAMAN PENAWARAN RESMI                            -->
+    <!-- ===================================================== -->
+    <h2 class="section-title">Penawaran Resmi SOSMEDIA</h2>
+    <p class="section-sub">Tingkatkan keuntungan kamu dengan bergabung sebagai Reseller atau miliki website panel sendiri.</p>
+
+    <div class="offers-grid">
+      <!-- Paket 1: Reseller -->
+      <div class="offer-card">
+        <div>
+          <span class="offer-tag tag-blue">BEST FOR JUALAN</span>
+          <h3>Join Reseller</h3>
+          <p class="desc">Cocok untuk kamu yang aktif jualan jasa sosmed dan butuh harga lebih murah dari harga normal.</p>
+          <ul class="offer-list">
+            <li><span class="check">✓</span> Harga khusus Reseller lebih murah dari member biasa</li>
+            <li><span class="check">✓</span> Akses seluruh katalog layanan otomatis 24 jam</li>
+            <li><span class="check">✓</span> Pembaruan layanan & status order real-time</li>
+            <li><span class="check">✓</span> Dukungan prioritas langsung via WhatsApp Admin</li>
+          </ul>
+        </div>
+        <button class="btn btn-blue" onclick="orderOffer('Reseller')">Daftar Reseller via WA</button>
+      </div>
+
+      <!-- Paket 2: Child Panel -->
+      <div class="offer-card featured">
+        <div>
+          <span class="offer-tag tag-green">OWN YOUR BRAND</span>
+          <h3>Child Panel (Panel Sendiri)</h3>
+          <p class="desc">Miliki website SMM panel dengan nama brand, logo, warna, dan nomor WhatsApp milik kamu sendiri.</p>
+          <ul class="offer-list">
+            <li><span class="check">✓</span> Bebas pakai nama brand & warna pilihan sendiri</li>
+            <li><span class="check">✓</span> Katalog layanan & kurs otomatis sinkron setiap hari</li>
+            <li><span class="check">✓</span> Bebas atur harga jual untuk pelanggan kamu</li>
+            <li><span class="check">✓</span> Tidak perlu pusing urus server pusat atau stok</li>
+          </ul>
+        </div>
+        <button class="btn btn-green" onclick="orderOffer('Child Panel')">Pesan Child Panel via WA</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      &copy; <span id="year"></span> <strong>sosmedia.digital</strong> • Layanan Sosial Media Otomatis 24 Jam
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI NOMOR WA & LINK SALURAN
+    // =========================================================================
+    const CONFIG = {
+      WA_NUMBER: "6289671206291",
+      WA_CHANNEL_URL: "https://whatsapp.com/channel/0029Vb9PLZB47XeC68cejp1w"
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("waChannelBtn").href = CONFIG.WA_CHANNEL_URL;
+    document.getElementById("waAdminBtn").href =
+      `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent("Halo Admin SOSMEDIA, saya butuh bantuan seputar layanan.")}`;
+
+    function orderOffer(paket) {
+      const msg = paket === "Reseller"
+        ? "Halo Admin SOSMEDIA, saya tertarik untuk Join Reseller dengan harga lebih murah dari harga normal. Mohon info syarat & cara aktivasinya."
+        : "Halo Admin SOSMEDIA, saya tertarik memesan Child Panel (website SMM dengan brand sendiri). Mohon info detail & biayanya.";
+      window.open(`https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+  </script>
+</body>
+</html>
