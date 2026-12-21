@@ -340,6 +340,53 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
 </section>
 
 <section class="dashboard" id="dashboard">
+  <div class="dashHead">
+    <div>
+      <div class="kicker" id="dashRoleKicker"><i></i> AREA PELANGGAN</div>
+      <h2 id="dashTitle">Dashboard SOSMEDIA</h2>
+      <p>Selamat datang, <strong id="dashName">Pelanggan</strong> · Username: <strong class="mono" id="dashUsername">—</strong> · Tier: <span class="statusTag" id="dashRoleBadge">MEMBER</span></p>
+    </div>
+    <div class="dashActions">
+      <a class="btn wa" id="waSupportDashBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+      <button class="btn" type="button" id="adminToggle" hidden>Admin Panel</button>
+      <button class="btn" type="button" id="refreshDashboard">Muat ulang</button>
+      <button class="btn" type="button" id="dashboardLogout">Keluar</button>
+    </div>
+  </div>
+  <div class="dashGrid">
+    <article class="dashCard" onclick="document.getElementById('riwayatSaldoSection')?.scrollIntoView({behavior:'smooth'})"><small>SALDO WALLET</small><h3 class="amount mono" id="walletBalance">Memuat...</h3><p>Saldo akun siap digunakan untuk pemesanan. <span style="color:var(--cyan)">Lihat riwayat →</span></p></article>
+    <article class="dashCard" onclick="document.getElementById('riwayatDepositSection')?.scrollIntoView({behavior:'smooth'})"><small>TIER AKUN</small><h3 class="mono" id="pricingTierSummary">Member</h3><p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong> · <span style="color:var(--cyan)">Lihat deposit →</span></p></article>
+    <article class="dashCard" onclick="document.getElementById('riwayatPesananSection')?.scrollIntoView({behavior:'smooth'})"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat. <span style="color:var(--cyan)">Lihat riwayat →</span></p></article>
+  </div>
+
+
+    <!-- Tombol Aksi -->
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <a href="https://katalog-undangan-digital-eta.vercel.app" target="_blank" rel="noopener noreferrer" style="
+        background: transparent;
+        border: 1px solid #38bdf8;
+        color: #38bdf8;
+        padding: 10px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+      ">Lihat Demo</a>
+
+      <a href="https://wa.me/6289671206291?text=Halo%20admin%20sosmedia.digital%2C%20saya%20tertarik%20pesan%20Website%20Undangan%20Digital" target="_blank" rel="noopener noreferrer" style="
+        background: #22c55e;
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+      ">Order via WA</a>
+    </div>
+  </div>
+</section>
+
+<section class="dashboard" id="dashboard">
 
 
   <!-- Riwayat ditaruh di atas katalog supaya tidak perlu scroll ribuan layanan -->
