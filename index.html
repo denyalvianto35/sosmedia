@@ -377,12 +377,22 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
         <label>Metode Pembayaran
           <select id="depositProvider" required>
             <option value="" selected disabled>-- Pilih Metode Pembayaran --</option>
+            <option value="QRIS (Semua Bank & E-Wallet)">QRIS (Semua Bank &amp; E-Wallet)</option>
             <option value="BCA Transfer">BCA Transfer</option>
             <option value="DANA">DANA</option>
           </select>
         </label>
         <label>Username / Referensi Otomatis<input id="depositRef" maxlength="120" required placeholder="Otomatis terisi username"></label>
       </div>
+
+      <div style="text-align:center; margin:16px 0; padding:14px; background:#131c31; border:1px solid #26334d; border-radius:12px;">
+        <p style="font-weight:700; margin-bottom:8px; color:#f8fafc;">Scan QRIS (Semua Bank &amp; E-Wallet)</p>
+        <img src="/qris.jpeg" alt="QRIS sosmedia.digital" style="max-width:240px; width:100%; border-radius:10px; background:#ffffff; padding:6px;" />
+        <p style="font-size:0.8rem; color:#94a3b8; margin-top:8px;">
+          Bayar sesuai nominal deposit, lalu klik tombol di bawah untuk konfirmasi ke WA Admin.
+        </p>
+      </div>
+
       <div class="depositActions">
         <button class="btn primary" type="submit" id="submitDepositBtn">Simpan &amp; Kirim WA Admin</button>
         <a class="btn wa" id="waSupportDepositBtn" href="#" target="_blank" rel="noopener noreferrer">Chat Admin Support</a>
@@ -390,6 +400,7 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
       <div class="msg" id="depositMessage" aria-live="polite"></div>
     </form>
   </div>
+
 
   <div class="dashSection" id="katalogLayananSection">
     <div class="sectionTopRow">
