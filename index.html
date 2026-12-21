@@ -262,12 +262,6 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   display:none;align-items:center;gap:6px;backdrop-filter:blur(8px)
 }
 .backToTopBtn.show{display:inline-flex}
-  /* Sembunyikan banner Undangan Digital saat Admin Panel atau Dashboard aktif */
-body:has(#dashboard:not([hidden])) #undanganDigitalBanner,
-body:has(#adminPanel:not([hidden])) #undanganDigitalBanner {
-  display: none !important;
-}
-
 </style>
 </head>
 <body>
@@ -278,73 +272,6 @@ body:has(#adminPanel:not([hidden])) #undanganDigitalBanner {
 <a href="#akun">Akun</a></nav>
   <a class="btn" href="#akun">Masuk / Daftar</a>
 </header>
-
-<!-- Katalog Unggulan: Undangan Digital -->
-<section id="undanganDigitalBanner" style="max-width: 1100px; margin: 24px auto; padding: 0 16px;">
-
-  <div style="
-    background: linear-gradient(135deg, #0b192c 0%, #102a43 100%);
-    border: 1px solid #1e3a5f;
-    border-radius: 16px;
-    padding: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px;
-    color: #fff;
-  ">
-    <!-- Gambar Thumbnail -->
-    <div style="flex: 0 0 220px; max-width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid #1e3a5f;">
-      <img src="undangan-digital.jpeg" alt="Preview Undangan Digital" style="width: 100%; height: auto; display: block;">
-    </div>
-
-    <!-- Deskripsi -->
-    <div style="flex: 1 1 280px;">
-      <span style="
-        display: inline-block;
-        background: #0ea5e9;
-        color: #fff;
-        font-size: 11px;
-        font-weight: 700;
-        padding: 4px 10px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-        letter-spacing: 0.5px;
-      ">LAYANAN UNGGULAN • BARU</span>
-      <h2 style="margin: 0 0 6px; font-size: 22px;">Website Undangan Digital</h2>
-      <p style="margin: 0 0 10px; font-size: 14px; color: #cbd5e1; line-height: 1.5;">
-        Tampilan modern & elegan, responsif di HP, fitur RSVP, peta lokasi, dan amplop digital. Siap pakai & bisa request revisi.
-      </p>
-      <p style="margin: 0; font-size: 15px; font-weight: 700; color: #38bdf8;">
-        Mulai Rp50.000
-      </p>
-    </div>
-
-    <!-- Tombol Aksi -->
-    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <a href="https://katalog-undangan-digital-eta.vercel.app" target="_blank" rel="noopener noreferrer" style="
-        background: transparent;
-        border: 1px solid #38bdf8;
-        color: #38bdf8;
-        padding: 10px 18px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 14px;
-      ">Lihat Demo</a>
-
-      <a href="https://wa.me/6289671206291?text=Halo%20admin%20sosmedia.digital%2C%20saya%20tertarik%20pesan%20Website%20Undangan%20Digital" target="_blank" rel="noopener noreferrer" style="
-        background: #22c55e;
-        color: #fff;
-        padding: 10px 18px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 14px;
-      ">Order via WA</a>
-    </div>
-  </div>
-</section>
 
 <section class="dashboard" id="dashboard">
   <div class="dashHead">
@@ -365,36 +292,6 @@ body:has(#adminPanel:not([hidden])) #undanganDigitalBanner {
     <article class="dashCard" onclick="document.getElementById('riwayatDepositSection')?.scrollIntoView({behavior:'smooth'})"><small>TIER AKUN</small><h3 class="mono" id="pricingTierSummary">Member</h3><p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong> · <span style="color:var(--cyan)">Lihat deposit →</span></p></article>
     <article class="dashCard" onclick="document.getElementById('riwayatPesananSection')?.scrollIntoView({behavior:'smooth'})"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat. <span style="color:var(--cyan)">Lihat riwayat →</span></p></article>
   </div>
-
-
-    <!-- Tombol Aksi -->
-    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <a href="https://katalog-undangan-digital-eta.vercel.app" target="_blank" rel="noopener noreferrer" style="
-        background: transparent;
-        border: 1px solid #38bdf8;
-        color: #38bdf8;
-        padding: 10px 18px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 14px;
-      ">Lihat Demo</a>
-
-      <a href="https://wa.me/6289671206291?text=Halo%20admin%20sosmedia.digital%2C%20saya%20tertarik%20pesan%20Website%20Undangan%20Digital" target="_blank" rel="noopener noreferrer" style="
-        background: #22c55e;
-        color: #fff;
-        padding: 10px 18px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 14px;
-      ">Order via WA</a>
-    </div>
-  </div>
-</section>
-
-<section class="dashboard" id="dashboard">
-
 
   <!-- Riwayat ditaruh di atas katalog supaya tidak perlu scroll ribuan layanan -->
   <div class="dashSection" id="riwayatPesananSection">
