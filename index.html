@@ -262,6 +262,12 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   display:none;align-items:center;gap:6px;backdrop-filter:blur(8px)
 }
 .backToTopBtn.show{display:inline-flex}
+  /* Sembunyikan banner Undangan Digital saat Admin Panel atau Dashboard aktif */
+body:has(#dashboard:not([hidden])) #undanganDigitalBanner,
+body:has(#adminPanel:not([hidden])) #undanganDigitalBanner {
+  display: none !important;
+}
+
 </style>
 </head>
 <body>
