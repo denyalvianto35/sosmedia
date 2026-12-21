@@ -576,10 +576,24 @@ const ADMIN_WHATSAPP_NUMBER="6289671206291";
 const MEMBER_MARKUP_FROM_PRM4U=0.50;
 const RESELLER_MARKUP_FROM_PRM4U=0.20;
 
-const PAYMENT_METHODS={
-  "BCA Transfer":{label:"Bank BCA",number:"7410945791",holder:"A.N DENY ALVIANTO"},
-  "DANA":{label:"E-Wallet DANA",number:"081391707904",holder:"A.N DENY ALVIANTO"}
+const PAYMENT_METHODS = {
+  "QRIS (Semua Bank & E-Wallet)": {
+    label: "QRIS Statis",
+    number: "Scan QR di bawah",
+    holder: "SOSMEDIA.DIGITAL"
+  },
+  "BCA Transfer": {
+    label: "Bank BCA",
+    number: "7410945791",
+    holder: "A.N DENY ALVIANTO"
+  },
+  "DANA": {
+    label: "E-Wallet DANA",
+    number: "081391707904",
+    holder: "A.N DENY ALVIANTO"
+  }
 };
+
 
 const money=v=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
