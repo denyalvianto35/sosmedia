@@ -264,6 +264,56 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
   display:none;align-items:center;gap:6px;backdrop-filter:blur(8px)
 }
 .backToTopBtn.show{display:inline-flex}
+  /* Perbaikan tampilan HP agar tidak bisa digeser ke kanan */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.wrap, header, .dashboard, .dashHead, .dashActions, .dashGrid, .dashSection, .adminPanel, .adminStat, .dataList, .dataList *, .catalogMeta, #serviceList, #orderList, #ledgerList {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .wrap, .adminPanel, #dashboard, .dashSection {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .dashGrid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .adminStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  header, .nav, .dashHead, .dashActions, .adminTop, .catalogMeta, .catalogMetaBtns, .adminMenu, .adminSubActions {
+    flex-wrap: wrap !important;
+    min-width: 0;
+  }
+
+  input, select, textarea, button, .btn, .adminFilter {
+    max-width: 100% !important;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 </style>
 </head>
 <body>
