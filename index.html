@@ -534,6 +534,25 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
     <div class="adminSubActions"><button class="btn" type="button" id="refreshAdminOverview">Perbarui statistik</button><button class="btn primary" type="button" id="loadAdminCustomers">Muat &amp; Atur Tier Pelanggan</button></div>
     <p class="adminStatus" id="adminOverviewMessage">Statistik dibaca langsung dari database.</p>
   </div>
+  <div class="dashSection">
+  <h3>Kurs USD ke IDR (Manual)</h3>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
+    <select id="usdRateSelect" style="padding:8px 12px;border-radius:8px;border:1px solid #22344b;background:#060a11;color:#eef6ff;">
+      <option value="15000">Rp 15.000</option>
+      <option value="15500">Rp 15.500</option>
+      <option value="16000">Rp 16.000</option>
+      <option value="16500">Rp 16.500</option>
+      <option value="17000">Rp 17.000</option>
+      <option value="17500">Rp 17.500</option>
+      <option value="18000">Rp 18.000</option>
+    </select>
+    <button id="saveUsdRateBtn" class="btn" type="button">
+      Simpan &amp; Sync Harga
+    </button>
+    <span id="usdRateStatus" style="font-size:13px;color:#8fa3bd;"></span>
+  </div>
+</div>
+
   <div class="dashSection"><h3>Daftar pelanggan &amp; pengaturan tier (Member ↔ Reseller)</h3><div id="adminCustomerList" class="dataList"><p class="emptyState">Tekan “Muat &amp; Atur Tier Pelanggan” untuk melihat data.</p></div></div>
   <div class="dashSection">
     <h3>Pengelolaan transaksi &amp; verifikasi deposit manual</h3>
@@ -1289,8 +1308,68 @@ function showAdminPanel(show){
   if(!isCurrentAdmin)return;
   document.getElementById("adminPanel").classList.toggle("visible",!!show);
   document.getElementById("dashboard").style.display=show?"none":"block";
-  if(show){loadAdminOverview();loadAdminCustomers();loadAdminServices();loadAdminDeposits();}
+  if(show){loadAdminOverview();loadCurrentUsdRate();loadAdminCustomers();loadAdminServices();loadAdminDeposits();}
 }
+ async function loadCurrentUsdRate() {
+  const select = document.getElementById("usdRateSelect");
+  const status = document.getElementById("usdRateStatus");
+  if (!select || !client) return;
+
+  const { data, error } = await client
+    .from("app_settings")
+    .select("value")
+    .eq("key", "usd_to_idr")
+    .maybeSingle();
+
+  if (!error && data?.value) {
+    select.value = String(data.value);
+    if (status) status.textContent = `Aktif: Rp ${Number(data.value).toLocaleString("id-ID")}`;
+  }
+}
+
+document.getElementById("saveUsdRateBtn")?.addEventListener("click", async () => {
+  const select = document.getElementById("usdRateSelect");
+  const btn = document.getElementById("saveUsdRateBtn");
+  const status = document.getElementById("usdRateStatus");
+  if (!select || !btn || !status || !client) return;
+
+  const selectedRate = select.value;
+  btn.disabled = true;
+  status.style.color = "#8fa3bd";
+  status.textContent = "Menyimpan rate...";
+
+  try {
+    const { error: saveError } = await client
+      .from("app_settings")
+      .upsert({
+        key: "usd_to_idr",
+        value: selectedRate,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: "key" });
+
+    if (saveError) throw saveError;
+
+    status.textContent = "Rate tersimpan! Sedang sinkronisasi harga...";
+    const { data: sessionData } = await client.auth.getSession();
+    const token = sessionData?.session?.access_token;
+
+    const { error: syncError } = await client.functions.invoke(
+      "prm4u-sync-catalog",
+      { headers: token ? { Authorization: `Bearer ${token}` } : {} }
+    );
+
+    if (syncError) throw syncError;
+
+    status.style.color = "#22c55e";
+    status.textContent = `Berhasil! Semua harga pakai Rp ${Number(selectedRate).toLocaleString("id-ID")}`;
+  } catch (err) {
+    status.style.color = "#ef4444";
+    status.textContent = `Gagal: ${err.message || err}`;
+  } finally {
+    btn.disabled = false;
+  }
+});
+ 
 async function loadAdminOverview(){
   if(!client||!isCurrentAdmin)return;
   const [customers,resellers,wallets,orders,deposits,services]=await Promise.all([
