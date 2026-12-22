@@ -270,9 +270,9 @@ body.role-reseller .orderBox{border-color:rgba(251,191,36,.45)}
 }
 
 html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
+  width: 100% !important;
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
 }
 
 .wrap, header, .dashboard, .dashHead, .dashActions, .dashGrid, .dashSection, .adminPanel, .adminStat, .dataList, .dataList *, .catalogMeta, #serviceList, #orderList, #ledgerList {
@@ -289,6 +289,51 @@ html, body {
     padding-right: 12px !important;
   }
 
+  /* 1. Rapikan Header & Navbar agar tidak terpotong di kanan */
+  header {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    justify-content: space-between !important;
+  }
+
+  header .nav {
+    order: 3;
+    width: 100% !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    font-size: 13px !important;
+  }
+
+  header .btn {
+    white-space: nowrap !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+
+  /* 2. Rapikan baris Riwayat Pesanan & Riwayat Deposit agar tombol turun ke bawah di HP */
+  #orderList > div,
+  #depositList > div,
+  #ledgerList > div,
+  .dataList > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #orderList a,
+  #orderList p,
+  #orderList span,
+  #orderList div {
+    max-width: 100% !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+
   .dashGrid {
     grid-template-columns: 1fr !important;
   }
@@ -297,7 +342,7 @@ html, body {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
-  header, .nav, .dashHead, .dashActions, .adminTop, .catalogMeta, .catalogMetaBtns, .adminMenu, .adminSubActions {
+  .dashHead, .dashActions, .adminTop, .catalogMeta, .catalogMetaBtns, .adminMenu, .adminSubActions {
     flex-wrap: wrap !important;
     min-width: 0;
   }
