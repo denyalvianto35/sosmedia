@@ -358,10 +358,117 @@ html, body {
     -webkit-overflow-scrolling: touch;
   }
 }
+/* === Background Sosmed Modern: Glow Ungu/Pink/Biru + Emoji Melayang === */
+.sosmed-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(600px circle at 15% 15%, rgba(236, 72, 153, 0.16), transparent 60%),
+    radial-gradient(650px circle at 85% 20%, rgba(139, 92, 246, 0.18), transparent 60%),
+    radial-gradient(700px circle at 50% 85%, rgba(47, 134, 255, 0.16), transparent 65%);
+}
+
+.sosmed-bg::before,
+.sosmed-bg::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.25;
+  animation: pulseGlow 12s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.sosmed-bg::before {
+  top: -80px;
+  left: -80px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+}
+
+.sosmed-bg::after {
+  bottom: -100px;
+  right: -80px;
+  background: linear-gradient(135deg, #2f86ff, #06b6d4);
+  animation-delay: -6s;
+}
+
+@keyframes pulseGlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.20;
+  }
+  100% {
+    transform: translate(35px, 25px) scale(1.15);
+    opacity: 0.32;
+  }
+}
+
+.sosmed-bg span {
+  position: absolute;
+  bottom: -60px;
+  font-size: var(--size, 26px);
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.28));
+  animation: floatEmoji var(--dur, 14s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes floatEmoji {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--op, 0.20);
+  }
+  50% {
+    transform: translateY(-55vh) translateX(var(--sway, 18px)) rotate(12deg) scale(1);
+    opacity: var(--op, 0.20);
+  }
+  88% {
+    opacity: var(--op, 0.14);
+  }
+  100% {
+    transform: translateY(-115vh) translateX(calc(var(--sway, 18px) * -1)) rotate(-12deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Pastikan seluruh konten website selalu di atas background */
+.wrap, header, section, footer {
+  position: relative;
+  z-index: 1;
+}
 
 </style>
 </head>
 <body>
+  <div class="sosmed-bg" aria-hidden="true">
+  <span style="left:4%;--size:26px;--dur:14s;--delay:0s;--sway:16px;--op:0.22;">❤️</span>
+  <span style="left:11%;--size:22px;--dur:17s;--delay:3s;--sway:-20px;--op:0.18;">👍</span>
+  <span style="left:18%;--size:28px;--dur:15s;--delay:6s;--sway:22px;--op:0.20;">💬</span>
+  <span style="left:26%;--size:24px;--dur:19s;--delay:1s;--sway:-18px;--op:0.18;">👥</span>
+  <span style="left:34%;--size:30px;--dur:16s;--delay:8s;--sway:15px;--op:0.19;">🔥</span>
+  <span style="left:42%;--size:22px;--dur:13s;--delay:4s;--sway:-14px;--op:0.20;">✨</span>
+  <span style="left:50%;--size:28px;--dur:18s;--delay:2s;--sway:20px;--op:0.18;">🚀</span>
+  <span style="left:58%;--size:24px;--dur:15s;--delay:7s;--sway:-22px;--op:0.20;">⭐</span>
+  <span style="left:66%;--size:26px;--dur:16s;--delay:5s;--sway:18px;--op:0.19;">📲</span>
+  <span style="left:74%;--size:24px;--dur:20s;--delay:0.5s;--sway:-16px;--op:0.18;">❤️</span>
+  <span style="left:82%;--size:28px;--dur:14s;--delay:9s;--sway:14px;--op:0.20;">💬</span>
+  <span style="left:89%;--size:22px;--dur:17s;--delay:3.5s;--sway:-20px;--op:0.18;">👍</span>
+  <span style="left:94%;--size:26px;--dur:15s;--delay:6.5s;--sway:16px;--op:0.21;">🔥</span>
+  <span style="left:15%;--size:20px;--dur:21s;--delay:10s;--sway:12px;--op:0.15;">➕</span>
+  <span style="left:47%;--size:22px;--dur:19s;--delay:11s;--sway:-15px;--op:0.16;">🔔</span>
+  <span style="left:78%;--size:24px;--dur:18s;--delay:12s;--sway:18px;--op:0.17;">👀</span>
+</div>
+
 <div class="wrap">
 <header>
   <a class="logo" href="#"><span class="logoMark">S</span><span><b>SOS</b>MEDIA</span></a>
