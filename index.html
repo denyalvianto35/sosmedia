@@ -2221,7 +2221,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     if (!payBtn) return;
 
     payBtn.addEventListener('click', async () => {
-      // Ambil nominal deposit dari input di form kamu
       const amountInput = document.getElementById('depositAmount');
       const amount = amountInput ? Number(amountInput.value) : 0;
 
@@ -2235,8 +2234,36 @@ document.addEventListener("DOMContentLoaded",()=>{
       payBtn.textContent = 'Memproses pembayaran...';
 
       try {
+        // Ambil user yang sedang login dari Supabase client yang sudah ada di index.html
+        const sb = window.supabaseClient || window.sb || window.supabase;
+        if (!sb || !sb.auth) {
+          throw new Error('Sesi login tidak ditemukan. Silakan refresh halaman.');
+        }
+
+        const { data: authData, error: authError } = await sb.auth.getUser();
+        const user = authData?.user;
+        if (authError || !user) {
+          throw new Error('Silakan login terlebih dahulu sebelum melakukan deposit.');
+        }
+
         const orderId = 'DEP-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
 
+        // 1. Simpan dulu baris PENDING ke tabel deposits agar midtrans-webhook bisa menemukannya
+        const { error: insertError } = await sb
+          .from('deposits')
+          .insert({
+            user_id: user.id,
+            amount_idr: amount,
+            status: 'PENDING',
+            payment_provider: 'Midtrans',
+            provider_reference: orderId,
+          });
+
+        if (insertError) {
+          throw new Error('Gagal mencatat deposit: ' + insertError.message);
+        }
+
+        // 2. Minta snap_token ke Edge Function create-midtrans-payment
         const res = await fetch('https://dlshoadpiaivlnuuxrsk.supabase.co/functions/v1/create-midtrans-payment', {
           method: 'POST',
           headers: {
@@ -2245,8 +2272,8 @@ document.addEventListener("DOMContentLoaded",()=>{
           body: JSON.stringify({
             order_id: orderId,
             amount: amount,
-            customer_name: 'Pelanggan SOSMEDIA',
-            customer_email: 'customer@sosmedia.digital',
+            customer_name: user.user_metadata?.full_name || user.email || 'Pelanggan SOSMEDIA',
+            customer_email: user.email || 'customer@sosmedia.digital',
           }),
         });
 
@@ -2256,6 +2283,7 @@ document.addEventListener("DOMContentLoaded",()=>{
           throw new Error(data.error || 'Gagal mendapatkan token pembayaran Midtrans.');
         }
 
+        // 3. Buka pop-up Midtrans Snap
         window.snap.pay(data.snap_token, {
           onSuccess: function () {
             alert('Pembayaran berhasil! Saldo akan masuk otomatis dalam beberapa saat.');
@@ -2263,6 +2291,7 @@ document.addEventListener("DOMContentLoaded",()=>{
           },
           onPending: function () {
             alert('Menunggu pembayaran Anda. Silakan selesaikan pembayaran sesuai instruksi.');
+            location.reload();
           },
           onError: function () {
             alert('Pembayaran gagal. Silakan coba lagi.');
