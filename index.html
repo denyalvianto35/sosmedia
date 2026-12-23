@@ -1764,6 +1764,8 @@ document.addEventListener("DOMContentLoaded",()=>{
     client=sbLib.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
       auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
     });
+    window.sb = client;
+
   }else{
     setAuthMessage("SDK Supabase gagal dimuat. Cek koneksi lalu muat ulang halaman.",true);
   }
