@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="SOSMEDIA" />
+<script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-r3YksU4vQJ3oIexW"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -624,32 +625,28 @@ html, body {
     <form id="depositForm">
       <div class="depositFormGrid">
         <label>Nominal Dasar (Rp)<input id="depositAmount" type="number" min="5000" step="100" required placeholder="Contoh: 10000"></label>
-        <label>Metode Pembayaran
-          <select id="depositProvider" required>
-            <option value="" selected disabled>-- Pilih Metode Pembayaran --</option>
-            <option value="QRIS (Semua Bank & E-Wallet)">QRIS (Semua Bank &amp; E-Wallet)</option>
-            <option value="BCA Transfer">BCA Transfer</option>
-            <option value="DANA">DANA</option>
-          </select>
-        </label>
+        
         <label>Username / Referensi Otomatis<input id="depositRef" maxlength="120" required placeholder="Otomatis terisi username"></label>
       </div>
-
-      <div style="text-align:center; margin:16px 0; padding:14px; background:#131c31; border:1px solid #26334d; border-radius:12px;">
-        <p style="font-weight:700; margin-bottom:8px; color:#f8fafc;">Scan QRIS (Semua Bank &amp; E-Wallet)</p>
-        <img src="/qris.jpeg" alt="QRIS sosmedia.digital" style="max-width:240px; width:100%; border-radius:10px; background:#ffffff; padding:6px;" />
-        <p style="font-size:0.8rem; color:#94a3b8; margin-top:8px;">
-          Bayar sesuai nominal deposit, lalu klik tombol di bawah untuk konfirmasi ke WA Admin.
-        </p>
-      </div>
-
-      <div class="depositActions">
-        <button class="btn primary" type="submit" id="submitDepositBtn">Simpan &amp; Kirim WA Admin</button>
-        <a class="btn wa" id="waSupportDepositBtn" href="#" target="_blank" rel="noopener noreferrer">Chat Admin Support</a>
-      </div>
-      <div class="msg" id="depositMessage" aria-live="polite"></div>
-    </form>
+        <div id="midtransDepositBox" style="margin-top: 14px;">
+    <p style="font-size: 13px; opacity: 0.85; margin: 0 0 10px 0;">
+      Pembayaran otomatis via <strong>Midtrans</strong> (QRIS, GoPay, ShopeePay, Virtual Account Bank). Saldo masuk otomatis setelah pembayaran berhasil.
+    </p>
+    <div class="depositActions">
+      <button
+        type="button"
+        id="payWithMidtransBtn"
+        class="btn primary"
+        style="width: 100%; background: linear-gradient(135deg, #2f86ff, #7c3aed); border: none; color: #fff;"
+      >
+        Bayar Otomatis (Midtrans)
+      </button>
+    </div>
   </div>
+</form>
+
+      
+
 
 <!-- Katalog Unggulan: Undangan Digital -->
 <div class="dashSection" style="margin: 16px 0;">
@@ -2218,6 +2215,71 @@ document.addEventListener("DOMContentLoaded",()=>{
   })();
 </script>
 
+<script>
+  (function () {
+    const payBtn = document.getElementById('payWithMidtransBtn');
+    if (!payBtn) return;
+
+    payBtn.addEventListener('click', async () => {
+      // Ambil nominal deposit dari input di form kamu
+      const amountInput = document.getElementById('depositAmount');
+      const amount = amountInput ? Number(amountInput.value) : 0;
+
+      if (!amount || amount < 10000) {
+        alert('Minimal deposit adalah Rp 10.000');
+        return;
+      }
+
+      const originalText = payBtn.textContent;
+      payBtn.disabled = true;
+      payBtn.textContent = 'Memproses pembayaran...';
+
+      try {
+        const orderId = 'DEP-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+
+        const res = await fetch('https://dlshoadpiaivlnuuxrsk.supabase.co/functions/v1/create-midtrans-payment', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            order_id: orderId,
+            amount: amount,
+            customer_name: 'Pelanggan SOSMEDIA',
+            customer_email: 'customer@sosmedia.digital',
+          }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.snap_token) {
+          throw new Error(data.error || 'Gagal mendapatkan token pembayaran Midtrans.');
+        }
+
+        window.snap.pay(data.snap_token, {
+          onSuccess: function () {
+            alert('Pembayaran berhasil! Saldo akan masuk otomatis dalam beberapa saat.');
+            location.reload();
+          },
+          onPending: function () {
+            alert('Menunggu pembayaran Anda. Silakan selesaikan pembayaran sesuai instruksi.');
+          },
+          onError: function () {
+            alert('Pembayaran gagal. Silakan coba lagi.');
+          },
+          onClose: function () {
+            console.log('Popup pembayaran ditutup sebelum selesai.');
+          },
+        });
+      } catch (err) {
+        alert('Terjadi kesalahan: ' + err.message);
+      } finally {
+        payBtn.disabled = false;
+        payBtn.textContent = originalText;
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>
