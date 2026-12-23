@@ -531,6 +531,10 @@ html, body {
       <button class="btn" type="button" id="adminToggle" hidden>Admin Panel</button>
       <button class="btn" type="button" id="refreshDashboard">Muat ulang</button>
       <button class="btn" type="button" id="dashboardLogout">Keluar</button>
+      <button class="btn" type="button" id="installPwaBtn" style="display:none; background:linear-gradient(135deg,#2f86ff,#7c3aed); border:none; color:#fff;">
+  📲 Install App
+</button>
+
     </div>
   </div>
   <div class="dashGrid">
@@ -2110,6 +2114,48 @@ document.addEventListener("DOMContentLoaded",()=>{
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     });
   }
+</script>
+<script>
+  (function() {
+    const installBtn = document.getElementById('installPwaBtn');
+    if (!installBtn) return;
+
+    let deferredPrompt = null;
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    // Jika sudah ter-install sebagai aplikasi, sembunyikan tombol
+    if (isStandalone) return;
+
+    // Untuk Android / Chrome / Edge
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-flex';
+    });
+
+    // Untuk iPhone / iPad (Safari) tetap tampilkan tombol sebagai panduan
+    if (isIos) {
+      installBtn.style.display = 'inline-flex';
+    }
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installBtn.style.display = 'none';
+        }
+        deferredPrompt = null;
+      } else if (isIos) {
+        alert('Cara Install di iPhone/iPad:\n\n1. Tekan ikon Share (kotak panah ke atas) di bawah layar Safari.\n2. Pilih "Tambah ke Layar Utama" (Add to Home Screen).\n3. Tekan "Tambah" di kanan atas.');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.style.display = 'none';
+    });
+  })();
 </script>
 
 </body>
