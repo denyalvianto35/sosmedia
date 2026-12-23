@@ -2115,48 +2115,69 @@ document.addEventListener("DOMContentLoaded",()=>{
     });
   }
 </script>
-<script>
-  (function() {
-    const installBtn = document.getElementById('installPwaBtn');
-    if (!installBtn) return;
-
-    let deferredPrompt = null;
-    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-    // Jika sudah ter-install sebagai aplikasi, sembunyikan tombol
-    if (isStandalone) return;
-
-    // Untuk Android / Chrome / Edge
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.style.display = 'inline-flex';
-    });
-
-    // Untuk iPhone / iPad (Safari) tetap tampilkan tombol sebagai panduan
-    if (isIos) {
-      installBtn.style.display = 'inline-flex';
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
     }
 
-    installBtn.addEventListener('click', async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-          installBtn.style.display = 'none';
-        }
-        deferredPrompt = null;
-      } else if (isIos) {
-        alert('Cara Install di iPhone/iPad:\n\n1. Tekan ikon Share (kotak panah ke atas) di bawah layar Safari.\n2. Pilih "Tambah ke Layar Utama" (Add to Home Screen).\n3. Tekan "Tambah" di kanan atas.');
-      }
-    });
+    (function () {
+      const banner = document.getElementById('pwaInstallBanner');
+      const installBtn = document.getElementById('pwaInstallBtn');
+      const closeBtn = document.getElementById('pwaCloseBtn');
+      const iosModal = document.getElementById('iosInstallModal');
+      const iosClose = document.getElementById('iosModalClose');
+      const iosOk = document.getElementById('iosModalOk');
 
-    window.addEventListener('appinstalled', () => {
-      installBtn.style.display = 'none';
-    });
-  })();
-</script>
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isDismissed = sessionStorage.getItem('pwa_banner_closed') === '1';
+      const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+      const isAndroid = /android/i.test(window.navigator.userAgent);
+      let deferredPrompt = null;
+
+      if (isStandalone || isDismissed) return;
+
+      // Tampilkan banner di iPhone maupun Android
+      if (isIos || isAndroid) {
+        banner.classList.remove('hidden');
+      }
+
+      // Tangkap prompt install otomatis (Android / Chrome / Edge)
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        banner.classList.remove('hidden');
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          if (outcome === 'accepted') banner.classList.add('hidden');
+          deferredPrompt = null;
+        } else if (isIos) {
+          iosModal.classList.remove('hidden');
+        } else {
+          alert('Untuk memasang di Android:\n1. Ketuk titik tiga (⋮) di pojok kanan atas Chrome.\n2. Pilih "Install aplikasi" atau "Tambahkan ke layar utama".');
+        }
+      });
+
+      closeBtn.addEventListener('click', () => {
+        banner.classList.add('hidden');
+        sessionStorage.setItem('pwa_banner_closed', '1');
+      });
+
+      [iosClose, iosOk].forEach((el) => {
+        el.addEventListener('click', () => iosModal.classList.add('hidden'));
+      });
+
+      window.addEventListener('appinstalled', () => {
+        banner.classList.add('hidden');
+      });
+    })();
+  </script>
+
 
 </body>
 </html>
