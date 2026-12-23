@@ -1,0 +1,24 @@
+{
+  "name": "SOSMEDIA — Semua Kebutuhan Sosial Media",
+  "short_name": "SOSMEDIA",
+  "description": "Platform layanan sosial media lengkap untuk Instagram, TikTok, Facebook, YouTube, dan lainnya.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#2f86ff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
