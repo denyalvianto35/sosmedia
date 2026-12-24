@@ -4,1090 +4,508 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>SOSMEDIA — Semua Kebutuhan Sosial Media</title>
+<title>SOSMEDIA — SMM Panel &amp; Auto Top-Up</title>
 <link rel="icon" type="image/jpeg" href="/favicon.jpeg">
 <link rel="apple-touch-icon" href="/favicon.jpeg">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#2f86ff">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SOSMEDIA">
+<meta name="theme-color" content="#060b14">
 <script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-r3YksU4vQJ3oIexW"></script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#060a11;--panel:#0f1826;--panel2:#0b121d;--line:#22344b;--line-soft:#182638;
-  --text:#eef6ff;--muted:#8fa3bd;--cyan:#4fd4ff;--blue:#2f86ff;--ok:#22c55e;--warn:#f59e0b;--err:#f87171;--gold:#fbbf24;
-  --radius:14px;--shadow:0 16px 40px rgba(0,0,0,.35);
-  --bg-main:#060B14;--bg-card:#0B1120;--bg-card-2:#111A2E;--accent:#4f46e5;--accent-2:#10b981
+  --bg:#060b14;--card:#0c1424;--card2:#111d33;--line:rgba(148,163,184,.2);
+  --text:#f1f5f9;--muted:#94a3b8;--cyan:#38bdf8;--blue:#3b82f6;--indigo:#6366f1;
+  --ok:#22c55e;--warn:#f59e0b;--err:#f87171;--gold:#fbbf24
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;width:100%;max-width:100vw;overflow-x:hidden}
-body{
-  margin:0;width:100%;max-width:100vw;overflow-x:hidden;touch-action:pan-y;
-  background:var(--bg-main);color:#f1f5f9;
-  font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased
-}
+html,body{margin:0;width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
-.wrap{max-width:1160px;margin:auto;padding:0 22px;position:relative;z-index:1}
+button,input,select{font:inherit}
+.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 88px}
 
-header{
-  position:sticky;top:0;z-index:40;min-height:72px;
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:rgba(6,10,17,.82);border-bottom:1px solid var(--line-soft);
-  display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;flex-wrap:wrap
-}
-body.loggedIn header > .btn{display:none}
-.logo{font-size:20px;font-weight:800;letter-spacing:.6px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.logoMark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#2f86ff,#4fd4ff);color:#05101d;font-size:13px;font-weight:900}
-.logo b{color:var(--cyan)}
-.nav{display:flex;gap:20px;color:#a5b7ce;font-size:13px;font-weight:600;align-items:center}
-.nav a{position:relative;padding:6px 0;transition:color .18s ease;white-space:nowrap}
-.nav a:hover{color:#fff}
-.headerActions{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+/* Header */
+.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(6,11,20,.85);border-bottom:1px solid var(--line)}
+.topbarInner{max-width:1120px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.3px}
+.brandMark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--indigo),var(--cyan));color:#04101d;font-weight:900}
+.navLinks{display:flex;gap:16px;font-size:13px;color:var(--muted);font-weight:600}
+.navLinks a:hover{color:#fff}
+.headerActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
-.btn{
-  border:1px solid #2d4c70;background:linear-gradient(180deg,#13273f,#0e1d30);
-  color:#eaf6ff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:13px;
-  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  transition:transform .14s ease,border-color .18s ease,box-shadow .18s ease;position:relative;z-index:3
-}
-.btn:hover:not(:disabled){border-color:#4fa7e8;transform:translateY(-1px)}
+/* Role Switcher */
+.roleSwitch{display:inline-flex;padding:3px;border-radius:12px;background:#09101d;border:1px solid var(--line)}
+.roleSwitch button{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
+.roleSwitch button.on{background:linear-gradient(135deg,var(--indigo),var(--blue));color:#fff}
+
+/* Buttons */
+.btn{border:1px solid var(--line);background:var(--card2);color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.15s}
+.btn:hover:not(:disabled){border-color:rgba(56,189,248,.6);transform:translateY(-1px)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.btn.primary{background:linear-gradient(135deg,#3892ff,#2263d8);border:0;box-shadow:0 8px 22px rgba(47,134,255,.28)}
-.btn.goldBtn{border-color:rgba(251,191,36,.55);background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(245,158,11,.14));color:#fde68a}
-.btn.active{background:linear-gradient(135deg,#3892ff,#2263d8);border:0;color:#fff}
-.btn.wa{border-color:#1f8a5b;background:linear-gradient(180deg,#103b2a,#0b291d);color:#b9ffdf}
-.btn.sm{padding:7px 12px;font-size:11px;border-radius:8px}
-.btn.linkBtn{background:transparent;border:0;color:var(--cyan);padding:4px 0;font-size:12px;font-weight:700}
-#installAppBtn,.btn-install-app{display:inline-flex !important;align-items:center;gap:6px}
+.btn.primary{background:linear-gradient(135deg,var(--indigo),var(--blue));border:0}
+.btn.gold{background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(245,158,11,.14));border-color:rgba(251,191,36,.5);color:#fde68a}
+.btn.sm{padding:7px 11px;font-size:12px;border-radius:10px}
 
-.card,.panel,.box,.dashCard,.dashSection,.authInner,.heroBox,.adminStat{
-  background:linear-gradient(145deg,rgba(17,26,46,.94),rgba(11,17,32,.96)) !important;
-  border:1px solid var(--line) !important;border-radius:18px !important;box-shadow:0 12px 30px rgba(2,6,23,.45)
-}
+/* Surface */
+.panel{background:linear-gradient(145deg,rgba(17,29,51,.92),rgba(10,17,31,.96));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 36px rgba(2,6,23,.45)}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.msg{font-size:12px;color:var(--cyan);margin-top:10px;min-height:18px}
 
-.hero{padding:60px 0 42px;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1.8px;color:#93c2f5;background:rgba(47,134,255,.1);border:1px solid rgba(79,212,255,.22);padding:6px 12px;border-radius:999px}
-body.role-reseller .kicker{color:#fde68a;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.38)}
-.kicker i{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan)}
-body.role-reseller .kicker i{background:var(--gold);box-shadow:0 0 10px var(--gold)}
-h1{font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-1.6px;margin:18px 0 14px;font-weight:800}
-h1 span{background:linear-gradient(90deg,#4fd4ff,#8ab8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:var(--muted);line-height:1.8;max-width:560px;font-size:15px;margin:0 0 22px}
-.heroBox{padding:24px;border-color:rgba(251,191,36,.34) !important}
-.heroBox .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.4);padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.heroBox .big{font-size:28px;font-weight:900;color:#fde68a}
-.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.pill{font-size:11px;font-weight:600;padding:7px 11px;border:1px solid #2b415d;background:rgba(9,17,29,.7);border-radius:999px;color:#cfe2f7}
+/* Hero / Landing */
+.hero{padding:42px 0 24px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#bae6fd;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(32px,4.8vw,50px);line-height:1.08;letter-spacing:-1.2px;margin:14px 0 12px;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--cyan),#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.statsStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.statCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer}
+.statCard small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.7px}
+.statCard strong{display:block;font-size:22px;margin-top:6px;color:var(--cyan)}
+body.role-reseller .statCard strong.tierVal{color:var(--gold)}
 
-.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:34px 0 18px}
-.sectionHead h2{margin:0;font-size:24px;letter-spacing:-.4px}.sectionHead p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.search{width:min(280px,46%);padding:11px 14px;border:1px solid var(--line);background:#0a1320;color:#fff;border-radius:10px;outline:none}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.category{border:1px solid var(--line);background:linear-gradient(150deg,#111f32,#0b1320);border-radius:14px;padding:18px 14px;text-align:center}
-.category .icon{font-size:24px;margin-bottom:8px;color:var(--cyan)}.category b{display:block;font-size:14px}.category small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:46px}
-.card{padding:19px;display:flex;flex-direction:column;justify-content:space-between}
-.cardTop{display:flex;justify-content:space-between;align-items:center}.network{font-size:11px;font-weight:700;color:#b4d2f2}.badge{font-size:10px;font-weight:700;color:#83dfff;background:#102d44;border:1px solid #245578;padding:4px 9px;border-radius:999px}
-.card h3{margin:14px 0 6px;font-size:17px}.card p{color:var(--muted);font-size:12px;line-height:1.65;min-height:38px;margin:0}
-.cardBottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft)}.price{font-size:11px;color:#9fb2c8}
-.notice{border:1px solid #28577f;background:linear-gradient(90deg,rgba(16,43,67,.85),rgba(12,28,45,.85));color:#cde8ff;padding:14px 18px;border-radius:12px;font-size:12px;line-height:1.7;margin:0 0 48px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* Platform Chips */
+.chipBar{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chipBar::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--card);color:#cbd5e1;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip.active{background:linear-gradient(135deg,var(--indigo),var(--blue));color:#fff;border-color:transparent}
 
-.auth{border-top:1px solid var(--line-soft);padding:42px 0 50px}
-.authInner{max-width:460px;margin:auto;padding:26px}
-.muted{color:var(--muted);font-size:12px;margin:0 0 16px;line-height:1.6}
-.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#091321;border:1px solid var(--line);border-radius:10px;margin-bottom:16px}
-.tabs button{background:transparent;color:var(--muted);border:0;padding:9px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
-.tabs .on{background:#183a61;color:#fff}
-label{display:block;color:#bed0e4;font-size:11px;font-weight:600;margin:12px 0}
-input.field{width:100%;display:block;margin-top:6px;padding:12px 13px;border:1px solid #2a3e58;border-radius:10px;background:#081321;color:#fff;outline:none}
-.authFooterRow{display:flex;justify-content:flex-end;margin-top:-4px;margin-bottom:8px}
-.submit{width:100%;margin-top:10px}.msg{font-size:12px;color:#c5e4ff;line-height:1.6;margin-top:12px;min-height:18px}
-.recoveryCard{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
-.recoveryCard h3{margin:0 0 6px;font-size:15px;color:var(--cyan)}
-footer{border-top:1px solid var(--line-soft);padding:20px 0;color:#788ca6;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* Grid & Form */
+.mainGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:12px;color:#cbd5e1;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid rgba(148,163,184,.28);background:#08101e;color:#fff;outline:none;font-size:16px}
+.field input:focus,.field select:focus{border-color:var(--cyan)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-.dashboard{display:none;padding:32px 0 54px}
-body.loggedIn .dashboard{display:block}
-body.loggedIn .hero,body.loggedIn #layanan,body.loggedIn #akun{display:none}
-.dashHead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-.dashHead h2{margin:8px 0 4px;font-size:27px;letter-spacing:-.5px}.dashHead p{margin:0;color:var(--muted);font-size:13px}
-.dashActions{display:flex;gap:8px;flex-wrap:wrap}
-.dashGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.dashCard{padding:19px;min-height:132px;position:relative;overflow:hidden;cursor:pointer}
-.dashCard small{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.2px}.dashCard h3{margin:10px 0 6px;font-size:20px}.dashCard p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
-.dashCard .amount{font-size:26px;color:var(--cyan);font-weight:800}
-body.role-reseller .dashCard .amount{color:var(--gold)}
-.dashNotice{margin-top:18px;border:1px solid #28577f;background:#0e253a;color:#c5e4ff;padding:14px 16px;border-radius:12px;font-size:12px;line-height:1.7}
-.dashNotice.warn{border-color:#9e731c;background:#291f09;color:#ffe7b0}
-.resellerBanner{margin-top:16px;border:1px solid rgba(251,191,36,.42);background:linear-gradient(135deg,rgba(46,35,12,.72),rgba(13,24,38,.95));border-radius:15px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.resellerBanner strong{display:block;font-size:15px;color:#fde68a}.resellerBanner p{margin:4px 0 0;font-size:12px;color:#cfe0f3;line-height:1.6}
+.serviceList{display:grid;gap:10px;max-height:460px;overflow-y:auto;padding-right:2px}
+.svcCard{background:#091120;border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.svcCard.selected{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(56,189,248,.45)}
+.svcCard small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 
-.dashSection{margin-top:20px;padding:20px}
-.sectionTopRow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.sectionTopRow h3,.dashSection h3{margin:0 0 12px;font-size:17px}
-.dataList{display:grid;gap:6px;max-height:340px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.dataRow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
-.dataRow:last-child{border-bottom:0}.dataRow strong{display:block;color:var(--text);font-size:13px;word-break:break-word}.dataRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
-.dataValue{color:var(--cyan);font-weight:800;text-align:right;white-space:nowrap}
-body.role-reseller .serviceItem .dataValue{color:var(--gold)}
-.strikePrice{display:block;font-size:10px;color:var(--muted);text-decoration:line-through;font-weight:500}
-.emptyState,.loadState{color:var(--muted);font-size:12px;line-height:1.7}
+/* Auth Gate */
+.authWrap{max-width:440px;margin:28px auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#08101e;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.tabs button{border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;font-weight:700;font-size:13px;cursor:pointer}
+.tabs button.on{background:#172b4d;color:#fff}
 
-.statusTag{display:inline-block;border:1px solid #315277;background:#0d1f34;border-radius:999px;padding:4px 10px;color:#b9dcff;font-size:10px;font-weight:700;text-transform:uppercase}
-.statusTag.ok{border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.14);color:#86efac}
-.statusTag.warn{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.14);color:#fde68a}
-.statusTag.err{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.14);color:#fca5a5}
-.statusTag.gold{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.16);color:#fde68a}
+/* Drawer */
+.drawerBackdrop{display:none;position:fixed;inset:0;z-index:80;background:rgba(2,6,23,.78);backdrop-filter:blur(5px);align-items:flex-end;justify-content:center}
+.drawerBackdrop.open{display:flex}
+.drawerSheet{width:100%;max-width:760px;max-height:84vh;background:#0b1324;border:1px solid var(--line);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.drawerHead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawerBody{padding:16px 18px;overflow-y:auto;display:grid;gap:10px}
+.histItem{display:flex;justify-content:space-between;gap:12px;padding:12px;border-radius:12px;background:#08101e;border:1px solid rgba(148,163,184,.14);font-size:12px}
+.badge{padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800;text-transform:uppercase;background:rgba(56,189,248,.14);color:#7dd3fc}
+.badge.ok{background:rgba(34,197,94,.16);color:#86efac}
+.badge.err{background:rgba(248,113,113,.16);color:#fca5a5}
 
-.settingsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
-.settingsGrid label{margin:0;font-size:11px;color:#b9c9dc}
-.depositActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* Floating WA */
+.waFloat{position:fixed;right:18px;bottom:18px;z-index:60;background:#16a34a;color:#fff;padding:12px 16px;border-radius:999px;font-size:13px;font-weight:800;box-shadow:0 12px 28px rgba(22,163,74,.38)}
 
-.orderBox{margin-top:14px;border:1px solid #2b5078;background:linear-gradient(145deg,#0d1c30,#091322);border-radius:14px;padding:16px;display:grid;gap:12px}
-.orderGrid{display:grid;grid-template-columns:1.5fr .8fr auto;gap:10px;align-items:end}
-.orderBox label{margin:0;font-size:11px;color:#b9c9dc}
-.orderSummary{font-size:12px;color:var(--cyan);font-weight:700;line-height:1.6}
-.orderCompare{font-size:11px;color:var(--muted)}
-.orderCompare del{color:#fca5a5;margin-right:6px}
+/* Admin */
+.adminBox{display:none;margin-top:20px}
+.adminBox.show{display:block}
+.tableWrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+th,td{padding:10px;border-bottom:1px solid rgba(148,163,184,.14);text-align:left}
 
-.catalogToolbar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.platformBar{display:flex;gap:8px;flex-wrap:wrap}
-.filterRow{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
-.filterRow3{display:grid;grid-template-columns:1.6fr 1fr .9fr;gap:10px}
-.filterInput,.filterSelect,.sortSelect,.settingsGrid input,.orderBox input,.adminPanel input,.adminPanel textarea{
-  width:100%;margin-top:6px;padding:11px 13px;border:1px solid rgba(71,85,105,.85);
-  background:rgba(15,23,42,.92);color:#fff;border-radius:10px;font-size:12px;outline:none;color-scheme:dark
-}
-.filterInput,.filterSelect,.sortSelect{margin-top:0}
-.catalogMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:12px}
-.catalogMetaBtns{display:flex;gap:7px;flex-wrap:wrap}
-.categoryGroup{border:1px solid #1e324b;background:#09111d;border-radius:13px;margin-bottom:14px;overflow:hidden}
-.categoryHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;background:linear-gradient(90deg,#122239,#0e1b2d);border-bottom:1px solid #1e324b;flex-wrap:wrap}
-.categoryLeft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.categoryCount{font-size:11px;color:var(--cyan);background:#0b1728;border:1px solid #294569;padding:3px 9px;border-radius:999px;font-weight:700}
-.categoryToggleBtn{background:#0b1728;border:1px solid #2d4d74;color:#cbe6ff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer}
-.categoryGroup.collapsed .serviceGrid{display:none}
-.serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:13px}
-.serviceItem{border:1px solid var(--line);background:linear-gradient(155deg,#0e1929,#0a121d);border-radius:12px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
-.serviceItem.selected{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(79,212,255,.45)}
-.serviceTop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.platformBadge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid #2b4e74;background:#0d2138;color:#9ee6ff}
-.platformBadge.ig{border-color:#8a3b68;background:#2b1122;color:#ffb8e0}.platformBadge.fb{border-color:#2d5da8;background:#0f2140;color:#b8d6ff}
-.platformBadge.tt{border-color:#2d8a82;background:#0b2826;color:#a8fff7}.platformBadge.x{border-color:#4b5c73;background:#161d29;color:#dce7f7}
-.platformBadge.yt{border-color:#9e3333;background:#331010;color:#ffb5b5}
-.serviceSpec{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;font-size:10px;color:#a6b9d1}
-.serviceSpec span{background:#08101c;border:1px solid #1d2f48;padding:2px 7px;border-radius:6px}
-.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft)}
-.serviceId{font-size:10px;color:#8297b2}
+/* Logged-in visibility */
+body.loggedIn .guestOnly{display:none}
+body:not(.loggedIn) .appOnly{display:none}
 
-.adminPanel{display:none;padding:8px 0 52px}.adminPanel.visible{display:block}.adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0;flex-wrap:wrap}
-.adminForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adminForm label{margin:0}.adminForm .wide{grid-column:1/-1}.adminForm textarea{min-height:76px;resize:vertical}
-.adminActions,.adminSubActions,.adminMenu{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.adminService{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
-.adminService small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}.adminServiceActions{display:flex;gap:7px;flex-wrap:wrap}.adminStatus{font-size:12px;color:var(--cyan)}
-.adminStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.adminStat{padding:16px}.adminStat small{display:block;color:var(--muted);font-size:10px;font-weight:700}.adminStat strong{display:block;color:var(--cyan);font-size:22px;margin-top:8px}
-.adminTableWrap{overflow-x:auto}.adminTable{width:100%;border-collapse:collapse;min-width:620px;font-size:12px}
-.adminTable th,.adminTable td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line-soft)}
-.adminFilter{width:100%;max-width:340px;padding:11px 13px;border:1px solid var(--line);background:#081321;color:#fff;border-radius:10px;margin:4px 0 14px;outline:none}
-.adminSection{display:none}.adminSection.active{display:block}
-
-.toast{position:fixed;right:20px;bottom:20px;z-index:99;background:#0e233a;border:1px solid var(--cyan);color:#eef6ff;padding:11px 16px;border-radius:11px;font-size:12px;font-weight:700;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
-.toast.show{opacity:1;transform:translateY(0)}
-.backToTopBtn{position:fixed;right:18px;bottom:70px;z-index:90;border:1px solid var(--cyan);background:rgba(14,35,58,.92);color:#eef6ff;padding:10px 14px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;display:none}
-.backToTopBtn.show{display:inline-flex}
-
-.sosmed-bg{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(600px circle at 15% 15%,rgba(236,72,153,.16),transparent 60%),radial-gradient(650px circle at 85% 20%,rgba(139,92,246,.18),transparent 60%),radial-gradient(700px circle at 50% 85%,rgba(47,134,255,.16),transparent 65%)}
-.sosmed-bg span{position:absolute;bottom:-60px;font-size:calc(var(--size,26px) + 6px);opacity:0;animation:floatEmoji var(--dur,14s) linear var(--delay,0s) infinite}
-.sosmed-bg svg{width:var(--size,28px);height:var(--size,28px);display:block}
-@keyframes floatEmoji{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.45}50%{transform:translateY(-55vh) translateX(var(--sway,18px));opacity:.45}100%{transform:translateY(-115vh) translateX(calc(var(--sway,18px) * -1));opacity:0}}
-
-@media(max-width:820px){
-  .wrap{padding:0 12px}.hero{grid-template-columns:1fr;padding:38px 0 24px}.categories{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.search{width:100%}
-  .dashGrid,.serviceGrid,.filterRow,.filterRow3,.orderGrid,.settingsGrid,.adminForm{grid-template-columns:1fr}
-  .adminStats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  header .nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:12px}
-  .dataRow{flex-direction:column;align-items:flex-start}
-  input,select,textarea{font-size:16px !important}
+@media(max-width:860px){
+  .hero,.mainGrid,.statsStrip,.row2{grid-template-columns:1fr}
+  .navLinks{order:3;width:100%;justify-content:space-between}
 }
 </style>
 </head>
 <body>
-<div class="sosmed-bg" aria-hidden="true">
-  <span style="left:4%;--size:26px;--dur:14s;--delay:0s;--sway:16px;">❤️</span>
-  <span style="left:18%;--size:28px;--dur:15s;--delay:6s;--sway:22px;">💬</span>
-  <span style="left:34%;--size:30px;--dur:16s;--delay:8s;--sway:15px;">🔥</span>
-  <span style="left:50%;--size:28px;--dur:18s;--delay:2s;--sway:20px;">🚀</span>
-  <span style="left:66%;--size:26px;--dur:16s;--delay:5s;--sway:18px;">📲</span>
-  <span style="left:82%;--size:28px;--dur:14s;--delay:9s;--sway:14px;">💬</span>
-  <span style="left:8%;--size:30px;--dur:16s;--delay:1.5s;--sway:18px;"><svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span>
-  <span style="left:38%;--size:32px;--dur:15s;--delay:7.5s;--sway:20px;"><svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
-  <span style="left:70%;--size:28px;--dur:16s;--delay:6s;--sway:15px;"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5z"/></svg></span>
-</div>
-
-<div class="wrap">
-<header id="dashboard-header">
-  <a class="logo" href="#">
-    <span class="logoMark">S</span>
-    <span><b>SOS</b>MEDIA</span>
-  </a>
-  <div class="headerActions">
-    <button type="button" id="installAppBtn" class="btn btn-install-app btn-sm">Install App</button>
-    <a class="btn primary" href="#akun">Masuk / Daftar</a>
+<header class="topbar">
+  <div class="topbarInner">
+    <a class="brand" href="#"><span class="brandMark">S</span><span>SOSMEDIA</span></a>
+    <div class="headerActions">
+      <div class="roleSwitch" id="roleSwitch" title="Preview tarif">
+        <button type="button" data-role="customer" class="on">Member</button>
+        <button type="button" data-role="reseller">Reseller</button>
+      </div>
+      <button type="button" class="btn sm" id="installPwaBtn">Install App</button>
+      <button type="button" class="btn sm appOnly" id="adminToggleBtn" hidden>Admin</button>
+      <button type="button" class="btn sm appOnly" id="logoutBtn">Keluar</button>
+      <a class="btn sm primary guestOnly" href="#authSection">Masuk / Daftar</a>
+    </div>
+    <nav class="navLinks">
+      <a href="#catalogSection">Katalog</a>
+      <a href="#topupSection">Top-Up Otomatis</a>
+      <a href="/info.html">FAQ</a>
+      <a href="/testimoni.html">Testimoni</a>
+    </nav>
   </div>
-  <nav class="nav">
-    <a href="#layanan">Layanan</a>
-    <a href="/info.html">Info &amp; FAQ</a>
-    <a href="/testimoni.html">Testimoni</a>
-    <a href="#akun">Akun</a>
-  </nav>
 </header>
 
-<section class="dashboard" id="dashboard">
-  <div class="dashHead">
+<main class="wrap">
+  <!-- Guest Hero & Auth -->
+  <section class="hero guestOnly">
     <div>
-      <div class="kicker" id="dashRoleKicker"><i></i> AREA PELANGGAN</div>
-      <h2 id="dashTitle">Dashboard SOSMEDIA</h2>
-      <p>Selamat datang, <strong id="dashName">Pelanggan</strong> · Username: <strong class="mono" id="dashUsername">—</strong> · Tier: <span class="statusTag" id="dashRoleBadge">MEMBER</span></p>
-    </div>
-    <div class="dashActions">
-      <a class="btn wa" id="waSupportDashBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
-      <button class="btn" type="button" id="adminToggle" hidden>Admin Panel</button>
-      <button class="btn" type="button" id="refreshDashboard">Muat ulang</button>
-      <button class="btn" type="button" id="dashboardLogout">Keluar</button>
-      <button class="btn primary" type="button" id="installPwaBtn">📲 Install App</button>
-    </div>
-  </div>
-
-  <div class="dashGrid">
-    <article class="dashCard" onclick="typeof openDrawer==='function'?openDrawer('ledger'):document.getElementById('riwayatSaldoSection')?.scrollIntoView({behavior:'smooth'})">
-      <small>SALDO WALLET</small>
-      <h3 class="amount mono" id="walletBalance">Memuat...</h3>
-      <p>Saldo otomatis siap pakai untuk order. <span style="color:var(--cyan);font-weight:700">Buka mutasi →</span></p>
-    </article>
-    <article class="dashCard" onclick="typeof openDrawer==='function'?openDrawer('deposits'):document.getElementById('riwayatDepositSection')?.scrollIntoView({behavior:'smooth'})">
-      <small>TIER AKUN</small>
-      <h3 class="mono" id="pricingTierSummary">Member</h3>
-      <p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong> · <span style="color:var(--cyan);font-weight:700">Buka deposit →</span></p>
-    </article>
-    <article class="dashCard" onclick="typeof openDrawer==='function'?openDrawer('orders'):document.getElementById('riwayatPesananSection')?.scrollIntoView({behavior:'smooth'})">
-      <small>TOTAL PESANAN</small>
-      <h3 class="mono" id="orderSummary">Memuat...</h3>
-      <p>Jumlah pesanan terbaru yang tercatat. <span style="color:var(--cyan);font-weight:700">Buka riwayat →</span></p>
-    </article>
-  </div>
-
-  <div class="dashSection" id="riwayatPesananSection">
-    <div class="sectionTopRow">
-      <h3>Riwayat pesanan</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <button class="btn sm" type="button" id="syncOrderStatusBtn">Cek Status</button>
-        <select class="filterSelect" id="orderStatusFilter" style="max-width:170px;padding:7px 10px;font-size:11px">
-          <option value="ALL">Semua Status</option>
-          <option value="pending">Pending</option>
-          <option value="processing">Processing</option>
-          <option value="completed">Completed</option>
-          <option value="partial">Partial</option>
-          <option value="rejected">Rejected</option>
-          <option value="cancelled">Cancelled</option>
-          <option value="error">Error</option>
-        </select>
+      <span class="tag">Auto Top-Up Midtrans · PRM4U Sync</span>
+      <h1>Pertumbuhan sosial media<br><span>otomatis &amp; instan.</span></h1>
+      <p class="muted">Satu dashboard untuk order layanan sosial media, cek status otomatis, dan isi saldo instan via QRIS, e-wallet, serta Virtual Account tanpa konfirmasi manual.</p>
+      <div class="headerActions" style="margin-top:16px">
+        <a class="btn primary" href="#authSection">Mulai Sekarang</a>
+        <a class="btn gold" id="waResellerGuest" href="#" target="_blank" rel="noopener">Join Reseller</a>
       </div>
     </div>
-    <div id="orderList" class="dataList"><p class="loadState">Memuat...</p></div>
-  </div>
-  <div class="dashSection" id="riwayatDepositSection"><h3>Riwayat deposit</h3><div id="depositList" class="dataList"><p class="loadState">Memuat...</p></div></div>
-  <div class="dashSection" id="riwayatSaldoSection"><h3>Riwayat perubahan saldo</h3><div id="ledgerList" class="dataList"><p class="loadState">Memuat...</p></div></div>
-
-  <div class="resellerBanner" id="resellerUpgradeBanner">
-    <div>
-      <strong id="resellerBannerTitle">Upgrade ke Reseller — Harga Lebih Hemat</strong>
-      <p id="resellerBannerDesc">Dapatkan tarif khusus reseller yang lebih murah dibanding harga normal untuk kebutuhan rutin maupun jual kembali.</p>
+    <div class="panel">
+      <div class="tag">Keunggulan Utama</div>
+      <h3 style="margin:10px 0 6px">Tanpa Antre Admin</h3>
+      <p class="muted">Saldo Midtrans masuk otomatis lewat webhook, pesanan langsung diteruskan ke supplier, dan riwayat tersimpan rapi di drawer.</p>
     </div>
-    <a class="btn goldBtn" id="waJoinResellerDashBtn" href="#" target="_blank" rel="noopener noreferrer">Join Reseller</a>
-  </div>
+  </section>
 
-  <div class="dashSection">
-    <h3>Informasi akun</h3>
-    <p class="emptyState">Nama: <strong id="dashProfileName">—</strong></p>
-    <p class="emptyState">Username: <strong class="mono" id="dashProfileUsername">—</strong></p>
-    <p class="emptyState">Email: <strong id="dashEmail">—</strong></p>
-    <p class="emptyState">Tier: <strong id="dashRoleText">Member</strong> · Status: <strong>Login aktif</strong></p>
-  </div>
-
-  <div class="dashSection" id="pengaturanAkun">
-    <h3>Pengaturan akun — Ubah kata sandi</h3>
-    <p class="muted">Perbarui kata sandi akun SOSMEDIA kamu (minimal 8 karakter).</p>
-    <form id="changePasswordForm">
-      <div class="settingsGrid">
-        <label>Kata sandi baru<input id="newPasswordInput" type="password" minlength="8" required placeholder="Minimal 8 karakter"></label>
-        <label>Konfirmasi kata sandi baru<input id="confirmPasswordInput" type="password" minlength="8" required placeholder="Ulangi kata sandi baru"></label>
+  <section class="authWrap guestOnly" id="authSection">
+    <div class="panel">
+      <h2 id="authTitle" style="margin:0 0 6px">Masuk ke SOSMEDIA</h2>
+      <p class="muted" id="authDesc">Gunakan akun kamu untuk mengakses wallet &amp; katalog.</p>
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="on">Masuk</button>
+        <button type="button" id="tabSignup">Daftar</button>
       </div>
-      <div class="depositActions">
-        <button class="btn primary" type="submit" id="savePasswordBtn">Simpan kata sandi baru</button>
-      </div>
-      <div class="msg" id="changePasswordMessage" aria-live="polite"></div>
-    </form>
-  </div>
-
-  <div class="dashSection" id="depositOtomatisSection">
-    <h3>Top Up Saldo Otomatis (Midtrans)</h3>
-    <p class="muted">Pembayaran diproses otomatis via <strong>QRIS, GoPay, ShopeePay, dan Virtual Account Bank</strong>. Saldo masuk otomatis setelah webhook Midtrans terverifikasi tanpa perlu konfirmasi manual.</p>
-    <form id="depositForm" onsubmit="return false;">
-      <div class="settingsGrid">
-        <label>Nominal Deposit (Rp)
-          <input id="depositAmount" type="number" min="10000" step="100" required placeholder="Minimal 10000">
-        </label>
-        <label>Referensi Akun
-          <input id="depositRef" maxlength="120" readonly placeholder="Otomatis terisi username">
-        </label>
-      </div>
-      <div class="depositActions">
-        <button type="button" id="payWithMidtransBtn" class="btn primary" style="width:100%;background:linear-gradient(135deg,#2f86ff,#7c3aed);border:none;color:#fff;">
-          Bayar Otomatis (Midtrans)
-        </button>
-      </div>
-      <div class="msg" id="depositMessage" aria-live="polite"></div>
-    </form>
-  </div>
-
-  <div class="dashSection" id="katalogLayananSection">
-    <div class="sectionTopRow">
-      <h3 id="catalogTitle">Katalog layanan aktif</h3>
-      <span class="statusTag" id="catalogPriceNote">Harga Member</span>
-    </div>
-    <div class="catalogToolbar">
-      <div class="platformBar" id="dashPlatformBar">
-        <button class="btn active" type="button" data-platform="ALL">Semua</button>
-        <button class="btn" type="button" data-platform="INSTAGRAM">◎ Instagram</button>
-        <button class="btn" type="button" data-platform="FACEBOOK">f Facebook</button>
-        <button class="btn" type="button" data-platform="TIKTOK">♪ TikTok</button>
-        <button class="btn" type="button" data-platform="TWITTER">𝕏 Twitter / X</button>
-        <button class="btn" type="button" data-platform="YOUTUBE">▶ YouTube</button>
-      </div>
-      <div class="filterRow3">
-        <input class="filterInput" id="dashServiceSearch" type="search" placeholder="Cari layanan, kategori, ID, atau kata kunci...">
-        <select class="filterSelect" id="dashCategoryFilter"><option value="ALL">Semua Kategori</option></select>
-        <select class="sortSelect" id="dashSortOrder">
-          <option value="DEFAULT">Urutan: Platform &amp; Harga</option>
-          <option value="PRICE_ASC">Harga Terendah</option>
-          <option value="PRICE_DESC">Harga Tertinggi</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="orderBox" id="orderBox">
-      <div><strong>Form Pemesanan Cepat</strong> · <span id="selectedServiceLabel" class="muted">Pilih salah satu layanan di bawah</span></div>
-      <div class="orderGrid">
-        <label>Username atau Link Target<input id="orderTargetUrl" type="text" placeholder="@username atau tempel link postingan"></label>
-        <label>Jumlah<input id="orderQuantity" type="number" min="1" value="100"></label>
-        <button class="btn primary" type="button" id="submitOrderBtn">Buat Pesanan</button>
-      </div>
-      <div class="dashNotice warn" style="margin:0;padding:10px 12px;font-size:11px">
-        <b>Penting sebelum order:</b> Pastikan akun target dalam mode <b>Publik</b> dan jangan mengganti username selama proses berlangsung.
-      </div>
-      <div class="orderSummary mono" id="orderEstimate">Estimasi total: Rp 0</div>
-      <div class="orderCompare mono" id="orderCompare"></div>
-      <div class="msg" id="orderMessage" aria-live="polite"></div>
-    </div>
-
-    <div class="catalogMeta" style="margin-top:12px">
-      <span id="dashCatalogCount">Memuat katalog...</span>
-      <div class="catalogMetaBtns">
-        <button class="btn sm" type="button" id="dashToggleAllCats">Tutup/Buka semua</button>
-        <button class="btn sm" type="button" id="dashResetFilter">Reset filter</button>
-      </div>
-    </div>
-    <div id="serviceList"><p class="loadState">Memuat...</p></div>
-  </div>
-</section>
-
-<section class="adminPanel" id="adminPanel">
-  <div class="adminTop">
-    <div><div class="kicker"><i></i> AREA ADMIN</div><h2>Manajemen Layanan, Tier &amp; Transaksi</h2></div>
-    <button class="btn" type="button" id="backToCustomer">Kembali ke Dashboard</button>
-  </div>
-  <div class="dashSection">
-    <h3>Ringkasan operasional</h3>
-    <div class="adminStats">
-      <div class="adminStat"><small>MEMBER</small><strong class="mono" id="adminCustomerCount">—</strong></div>
-      <div class="adminStat"><small>RESELLER</small><strong class="mono" id="adminResellerCount">—</strong></div>
-      <div class="adminStat"><small>TOTAL SALDO WALLET</small><strong class="mono" id="adminWalletTotal">—</strong></div>
-      <div class="adminStat"><small>TOTAL PESANAN</small><strong class="mono" id="adminOrderCount">—</strong></div>
-      <div class="adminStat"><small>DEPOSIT TERCATAT</small><strong class="mono" id="adminDepositCount">—</strong></div>
-      <div class="adminStat"><small>LAYANAN AKTIF</small><strong class="mono" id="adminActiveServices">—</strong></div>
-    </div>
-    <div class="adminSubActions">
-      <button class="btn" type="button" id="refreshAdminOverview">Perbarui statistik</button>
-      <button class="btn primary" type="button" id="loadAdminCustomers">Muat &amp; Atur Tier Pelanggan</button>
-    </div>
-    <p class="adminStatus" id="adminOverviewMessage">Statistik dibaca langsung dari database.</p>
-  </div>
-
-  <div class="dashSection">
-    <h3>Kurs USD ke IDR (Manual)</h3>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">
-      <select id="usdRateSelect" class="filterSelect" style="max-width:180px;">
-        <option value="15000">Rp 15.000</option><option value="15500">Rp 15.500</option><option value="16000">Rp 16.000</option>
-        <option value="16500">Rp 16.500</option><option value="17000">Rp 17.000</option><option value="17500">Rp 17.500</option><option value="18000">Rp 18.000</option>
-      </select>
-      <button id="saveUsdRateBtn" class="btn" type="button">Simpan &amp; Sync Harga</button>
-      <span id="usdRateStatus" style="font-size:13px;color:#8fa3bd;"></span>
-    </div>
-  </div>
-
-  <div class="dashSection"><h3>Daftar pelanggan &amp; pengaturan tier</h3><div id="adminCustomerList" class="dataList"><p class="emptyState">Tekan “Muat &amp; Atur Tier Pelanggan”.</p></div></div>
-
-  <div class="dashSection">
-    <h3>Monitoring transaksi Midtrans &amp; pesanan</h3>
-    <div class="adminMenu">
-      <button class="btn active" type="button" id="showDeposits">Log Deposit</button>
-      <button class="btn" type="button" id="showOrders">Log Pesanan</button>
-    </div>
-    <section class="adminSection active" id="adminDepositsSection">
-      <input class="adminFilter" id="depositSearch" placeholder="Cari nama, status, atau referensi deposit...">
-      <div class="adminSubActions"><button class="btn" type="button" id="reloadAdminDeposits">Muat ulang deposit</button></div>
-      <div id="adminDepositList" class="dataList"><p class="emptyState">Tekan muat ulang untuk melihat deposit.</p></div>
-    </section>
-    <section class="adminSection" id="adminOrdersSection">
-      <input class="adminFilter" id="orderSearch" placeholder="Cari nama, layanan, status, atau target...">
-      <div class="adminSubActions"><button class="btn" type="button" id="reloadAdminOrders">Muat ulang pesanan</button></div>
-      <div id="adminOrderList" class="dataList"><p class="emptyState">Tekan muat ulang untuk melihat pesanan.</p></div>
-    </section>
-  </div>
-
-  <div class="dashSection">
-    <h3 id="serviceFormTitle">Tambah layanan baru</h3>
-    <form id="serviceForm">
-      <input type="hidden" id="serviceId">
-      <div class="adminForm">
-        <label>Nama layanan<input id="serviceName" maxlength="120" required></label>
-        <label>Harga Referensi (Rupiah)<input id="servicePrice" type="number" min="0" step="1" required></label>
-        <label class="wide">Deskripsi<textarea id="serviceDescription" maxlength="500"></textarea></label>
-        <label class="wide"><span><input id="serviceActive" type="checkbox" checked style="width:auto;margin-right:8px">Tampilkan di katalog pelanggan</span></label>
-      </div>
-      <div class="adminActions">
-        <button class="btn primary" type="submit" id="saveService">Simpan layanan</button>
-        <button class="btn" type="button" id="resetServiceForm">Kosongkan formulir</button>
-        <button class="btn" type="button" id="reloadAdminServices">Muat ulang daftar</button>
-      </div>
-      <p class="adminStatus" id="adminMessage" aria-live="polite"></p>
-    </form>
-  </div>
-
-  <div class="dashSection">
-    <h3>Semua layanan</h3>
-    <div class="adminSubActions"><button class="btn primary" type="button" id="syncPrm4uCatalog">Sinkronisasi Katalog</button></div>
-    <p class="adminStatus" id="syncPrm4uMessage">Katalog belum disinkronkan.</p>
-    <div class="filterRow" style="margin:10px 0 12px">
-      <input class="filterInput" id="adminServiceSearch" type="search" placeholder="Cari layanan di daftar admin...">
-      <select class="filterSelect" id="adminCategoryFilter"><option value="ALL">Semua Kategori</option></select>
-    </div>
-    <div id="adminServiceList" class="dataList"><p class="loadState">Memuat daftar layanan...</p></div>
-  </div>
-</section>
-
-<section class="hero">
-  <div>
-    <div class="kicker"><i></i> SATU PLATFORM UNTUK SOSIAL MEDIA</div>
-    <h1>Semua kebutuhan<br><span>sosial media kamu.</span></h1>
-    <p>Jelajahi katalog Instagram, Facebook, TikTok, Twitter/X, dan YouTube dengan top up otomatis Midtrans serta pemrosesan pesanan otomatis.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn primary" href="#layanan">Jelajahi layanan</a>
-      <a class="btn goldBtn" id="waJoinResellerHeroBtn" href="#" target="_blank" rel="noopener noreferrer">Join Reseller</a>
-      <a class="btn wa" id="waSupportHeroBtn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp Admin Support</a>
-    </div>
-  </div>
-  <div class="heroBox">
-    <div class="tag">Program Partner</div>
-    <div class="big">Join Reseller</div>
-    <p>Nikmati tarif reseller lebih hemat untuk kebutuhan rutin maupun jual kembali dengan proses otomatis.</p>
-    <div class="pillrow"><span class="pill">Harga Lebih Murah</span><span class="pill">Top Up Otomatis</span><span class="pill">Proses Otomatis</span></div>
-    <a class="btn goldBtn" id="waJoinResellerCardBtn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%">Daftar Reseller via WhatsApp</a>
-  </div>
-</section>
-
-<section id="layanan">
-  <div class="sectionHead"><div><h2>Pilih platform</h2><p>Jelajahi kebutuhan sosial media berdasarkan platform.</p></div></div>
-  <div class="categories">
-    <div class="category"><div class="icon">◎</div><b>Instagram</b><small>Followers · Likes · Views · Comments</small></div>
-    <div class="category"><div class="icon">f</div><b>Facebook</b><small>Followers · Likes · Views · Comments</small></div>
-    <div class="category"><div class="icon">♪</div><b>TikTok</b><small>Followers · Likes · Views · Comments</small></div>
-    <div class="category"><div class="icon">𝕏</div><b>Twitter / X</b><small>Followers · Likes · Views · Comments</small></div>
-  </div>
-  <div class="sectionHead"><div><h2>Kategori layanan</h2><p>Pilih jenis layanan yang kamu butuhkan.</p></div><input class="search" id="search" placeholder="Cari layanan..."></div>
-  <div class="grid" id="cards">
-    <article class="card"><div class="cardTop"><span class="network">◎ INSTAGRAM</span><span class="badge">KATALOG</span></div><h3>Instagram Followers</h3><p>Kategori layanan followers Instagram.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
-    <article class="card"><div class="cardTop"><span class="network">♪ TIKTOK</span><span class="badge">KATALOG</span></div><h3>TikTok Followers</h3><p>Kategori layanan followers TikTok.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
-    <article class="card"><div class="cardTop"><span class="network">▶ YOUTUBE</span><span class="badge">KATALOG</span></div><h3>YouTube Views</h3><p>Kategori views YouTube.</p><div class="cardBottom"><span class="price">Harga di katalog akun</span><button class="btn" type="button" data-coming-soon>Masuk untuk pesan</button></div></article>
-  </div>
-  <div class="notice">
-    <div><b>Program Reseller SOSMEDIA:</b> Ingin harga lebih hemat dari harga normal? Ajukan upgrade akun Reseller ke Admin.</div>
-    <a class="btn goldBtn sm" id="waJoinResellerNoticeBtn" href="#" target="_blank" rel="noopener noreferrer">Join Reseller</a>
-  </div>
-</section>
-
-<section class="auth" id="akun">
-  <div class="authInner">
-    <h2 id="authTitle">Masuk ke SOSMEDIA</h2><p class="muted" id="authDesc">Login atau buat akun untuk mengakses platform.</p>
-    <div class="tabs"><button type="button" id="loginTab" class="on">Masuk</button><button type="button" id="signupTab">Daftar</button></div>
-    <form id="authForm" novalidate>
-      <label id="nameWrap" hidden>Nama lengkap<input class="field" id="name" placeholder="Nama kamu"></label>
-      <label>Email<input class="field" id="email" type="email" placeholder="nama@email.com" autocomplete="email"></label>
-      <label>Password<input class="field" id="password" type="password" placeholder="Minimal 8 karakter" autocomplete="current-password"></label>
-      <div class="authFooterRow" id="forgotRow"><button class="btn linkBtn" type="button" id="forgotPasswordBtn">Lupa kata sandi?</button></div>
-      <button class="btn primary submit" type="submit" id="submit">Masuk</button>
-    </form>
-    <div id="message" class="msg" aria-live="polite"></div>
-    <button id="logoutBtn" class="btn" type="button" hidden style="margin-top:12px;width:100%">Keluar</button>
-    <div class="recoveryCard" id="recoveryBox" hidden>
-      <h3>Atur Kata Sandi Baru</h3>
-      <form id="recoveryPasswordForm">
-        <label>Kata sandi baru<input class="field" id="recoveryPasswordInput" type="password" minlength="8" required></label>
-        <label>Konfirmasi kata sandi baru<input class="field" id="recoveryConfirmInput" type="password" minlength="8" required></label>
-        <button class="btn primary submit" type="submit" id="recoverySubmitBtn">Perbarui Kata Sandi</button>
+      <form id="authForm" novalidate>
+        <label class="field" id="nameField" hidden><span>Nama Lengkap</span><input id="authName" placeholder="Nama kamu"></label>
+        <label class="field"><span>Email</span><input id="authEmail" type="email" required placeholder="nama@email.com"></label>
+        <label class="field"><span>Password</span><input id="authPassword" type="password" required minlength="8" placeholder="Minimal 8 karakter"></label>
+        <button class="btn primary" type="submit" id="authSubmit" style="width:100%">Masuk</button>
       </form>
-      <div id="recoveryMessage" class="msg" aria-live="polite"></div>
+      <div class="msg" id="authMsg"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer><span>© 2026 SOSMEDIA</span><span>sosmedia.digital</span></footer>
+  <!-- Logged-in App -->
+  <section class="appOnly" id="appDashboard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px">
+      <div>
+        <span class="tag" id="tierTag">MEMBER</span>
+        <h2 style="margin:8px 0 2px">Halo, <span id="userDisplay">Pelanggan</span></h2>
+        <div class="muted mono" id="userHandle">@user</div>
+      </div>
+      <div class="headerActions">
+        <button type="button" class="btn sm" id="syncOrdersBtn">Cek Status Order</button>
+        <button type="button" class="btn sm" id="refreshAppBtn">Muat Ulang</button>
+      </div>
+    </div>
+
+    <!-- 3 Kartu Utama + Pemicu Drawer -->
+    <div class="statsStrip">
+      <div class="statCard" onclick="openDrawer('ledger')">
+        <small>SALDO WALLET</small>
+        <strong class="mono" id="walletVal">Rp 0</strong>
+        <span class="muted" style="font-size:11px">Tap untuk mutasi saldo →</span>
+      </div>
+      <div class="statCard" onclick="openDrawer('deposits')">
+        <small>TIER &amp; DEPOSIT</small>
+        <strong class="mono tierVal" id="tierVal">MEMBER</strong>
+        <span class="muted" style="font-size:11px">Tap untuk riwayat Midtrans →</span>
+      </div>
+      <div class="statCard" onclick="openDrawer('orders')">
+        <small>TOTAL PESANAN</small>
+        <strong class="mono" id="ordersVal">0</strong>
+        <span class="muted" style="font-size:11px">Tap untuk riwayat order →</span>
+      </div>
+    </div>
+
+    <div class="mainGrid">
+      <!-- Katalog & Form Order -->
+      <div class="panel" id="catalogSection">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <h3 style="margin:0">Katalog Layanan</h3>
+          <span class="badge" id="priceModeBadge">Harga Member</span>
+        </div>
+
+        <div class="chipBar" id="platformChips">
+          <button type="button" class="chip active" data-platform="ALL">✨ Semua</button>
+          <button type="button" class="chip" data-platform="instagram">📸 Instagram</button>
+          <button type="button" class="chip" data-platform="tiktok">🎵 TikTok</button>
+          <button type="button" class="chip" data-platform="youtube">▶️ YouTube</button>
+          <button type="button" class="chip" data-platform="facebook">📘 Facebook</button>
+          <button type="button" class="chip" data-platform="telegram">✈️ Telegram</button>
+          <button type="button" class="chip" data-platform="x">𝕏 X/Twitter</button>
+          <button type="button" class="chip" data-platform="shopee">🛍️ Shopee</button>
+          <button type="button" class="chip" data-platform="discord">🎮 Discord</button>
+          <button type="button" class="chip" data-platform="spotify">🎧 Spotify</button>
+          <button type="button" class="chip" data-platform="threads">🧵 Threads</button>
+          <button type="button" class="chip" data-platform="snackvideo">🍿 SnackVideo</button>
+          <button type="button" class="chip" data-platform="soundcloud">☁️ SoundCloud</button>
+          <button type="button" class="chip" data-platform="traffic">🌐 Web Traffic</button>
+        </div>
+
+        <div class="row2" style="margin-top:12px">
+          <label class="field"><span>Cari Layanan</span><input id="svcSearch" placeholder="Followers, likes, views..."></label>
+          <label class="field"><span>Urutkan</span>
+            <select id="svcSort">
+              <option value="DEFAULT">Default</option>
+              <option value="ASC">Harga Termurah</option>
+              <option value="DESC">Harga Termahal</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="serviceList" id="serviceList"><p class="muted">Memuat katalog...</p></div>
+      </div>
+
+      <!-- Kolom Kanan: Order Cepat & Top-Up Otomatis Midtrans -->
+      <div style="display:grid;gap:18px;align-content:start">
+        <div class="panel">
+          <h3 style="margin:0 0 10px">Buat Pesanan</h3>
+          <div class="muted" id="selectedSvcLabel" style="margin-bottom:10px">Pilih layanan di katalog</div>
+          <label class="field"><span>Username / Link Target</span><input id="orderTarget" placeholder="@username atau https://..."></label>
+          <div class="row2">
+            <label class="field"><span>Jumlah</span><input id="orderQty" type="number" min="1" value="100"></label>
+            <label class="field"><span>Estimasi Total</span><input id="orderEst" class="mono" readonly value="Rp 0"></label>
+          </div>
+          <button type="button" class="btn primary" id="orderSubmitBtn" style="width:100%">Kirim Pesanan</button>
+          <div class="msg" id="orderMsg"></div>
+        </div>
+
+        <div class="panel" id="topupSection">
+          <h3 style="margin:0 0 6px">Top-Up Otomatis (Midtrans)</h3>
+          <p class="muted">QRIS, GoPay, ShopeePay &amp; Virtual Account. Saldo masuk otomatis tanpa konfirmasi admin.</p>
+          <label class="field"><span>Nominal Deposit (Rp)</span><input id="depositAmount" type="number" min="10000" step="1000" placeholder="Contoh: 25000"></label>
+          <button type="button" class="btn primary" id="midtransPayBtn" style="width:100%;background:linear-gradient(135deg,#2563eb,#7c3aed)">Bayar Otomatis via Midtrans</button>
+          <div class="msg" id="depositMsg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="panel adminBox" id="adminPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <h3 style="margin:0">Admin Panel</h3>
+        <div class="headerActions">
+          <button type="button" class="btn sm primary" id="syncCatalogBtn">Sync Katalog PRM4U</button>
+          <button type="button" class="btn sm" id="closeAdminBtn">Tutup</button>
+        </div>
+      </div>
+      <div class="msg" id="adminMsg"></div>
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>User</th><th>Role</th><th>Ubah Tier</th></tr></thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- History Drawer -->
+<div class="drawerBackdrop" id="drawerBackdrop">
+  <div class="drawerSheet">
+    <div class="drawerHead">
+      <strong id="drawerTitle">Riwayat</strong>
+      <button type="button" class="btn sm" id="closeDrawerBtn">Tutup</button>
+    </div>
+    <div class="drawerBody" id="drawerBody"></div>
+  </div>
 </div>
 
-<div id="sosHistoryDrawer" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.78);backdrop-filter:blur(4px);align-items:flex-end;justify-content:center;">
-  <div style="width:100%;max-width:768px;max-height:85vh;background:#0b1120;border:1px solid #1e293b;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden;">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #1e293b;">
-      <strong id="sosHistoryTitle" style="color:#fff;font-size:15px;">Riwayat</strong>
-      <button type="button" onclick="closeDrawer()" style="padding:6px 12px;border-radius:10px;background:#1e293b;color:#e2e8f0;border:0;cursor:pointer;">Tutup</button>
-    </div>
-    <div id="sosHistoryBody" style="padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;"></div>
-  </div>
-</div>
-
-<button type="button" class="backToTopBtn" id="backToTopBtn">↑ Atas</button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a class="waFloat" id="waFloat" href="https://wa.me/6289671206291" target="_blank" rel="noopener">WA Support</a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://dlshoadpiaivlnuuxrsk.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_yTrRQ6L47CdhV-ZA-pff5g_Zi0c1YK1";
-const ADMIN_WHATSAPP_NUMBER="6289671206291";
-const MEMBER_MARKUP_FROM_PRM4U=0.50;
-const RESELLER_MARKUP_FROM_PRM4U=0.20;
+const SUPABASE_URL = "https://dlshoadpiaivlnuuxrsk.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_yTrRQ6L47CdhV-ZA-pff5g_Zi0c1YK1";
+const WA_NUMBER = "6289671206291";
+const MEMBER_MARKUP = 0.50;
+const RESELLER_MARKUP = 0.20;
 
-const money=v=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const empty=t=>'<p class="emptyState">'+esc(t)+'</p>';
-const setList=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=html;};
-const buildWaUrl=t=>"https://wa.me/"+String(ADMIN_WHATSAPP_NUMBER).replace(/\D/g,"")+"?text="+encodeURIComponent(t);
+const money = v => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(v)||0);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function withTimeout(promise,ms=15000){
-  return Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Koneksi melebihi batas waktu.")),ms))]);
-}
-function normalizeRole(role){
-  const r=String(role||"customer").trim().toLowerCase();
-  if(r==="admin")return "admin";
-  if(r.includes("reseller")||r==="agent"||r==="vip")return "reseller";
-  return "customer";
-}
-function getPrm4uBasePrice(service){
-  const raw=Number(service?.supplier_price_idr??service?.prm4u_price_idr??service?.base_price_idr??0);
-  if(raw>0)return raw;
-  const cur=Number(service?.price_idr||0);
-  return cur>0?cur/1.20:0;
-}
-const getMemberPrice=s=>Math.max(1,Math.round(getPrm4uBasePrice(s)*(1+MEMBER_MARKUP_FROM_PRM4U)));
-const getResellerPrice=s=>Math.max(1,Math.round(getPrm4uBasePrice(s)*(1+RESELLER_MARKUP_FROM_PRM4U)));
-const getEffectivePrice=s=>currentRole==="reseller"?getResellerPrice(s):getMemberPrice(s);
+let sb=null, user=null, dbRole="customer", viewRole="customer", authMode="login";
+let services=[], orders=[], deposits=[], ledger=[], selectedSvc=null, activePlatform="ALL", deferredPrompt=null;
 
-let client=null,mode="login",currentUser=null,currentUsername="",currentRole="customer",isCurrentAdmin=false,isPasswordRecovery=false;
-let roleChannel=null,customerServicesCache=[],customerOrdersCache=[],adminServicesCache=[],adminDepositRows=[],adminOrderRows=[];
-let dashSelectedPlatform="ALL",selectedOrderService=null,allCatsCollapsed=false,toastTimer=null;
-window.__sosServices={};
-
-function showToast(text){
-  const el=document.getElementById("toast");if(!el)return;
-  el.textContent=text;el.classList.add("show");clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove("show"),2400);
-}
-function refreshWhatsAppLinks(){
-  const tag=currentUser?(" ("+(currentUsername||currentUser.email||currentUser.id)+")"):"";
-  const support=buildWaUrl("Halo Admin SOSMEDIA"+tag+", saya butuh bantuan akun/pesanan.");
-  const reseller=buildWaUrl("Halo Admin SOSMEDIA"+tag+", saya ingin Join Reseller (+20% PRM4U).");
-  ["waSupportHeroBtn","waSupportDashBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=support;});
-  ["waJoinResellerHeroBtn","waJoinResellerCardBtn","waJoinResellerNoticeBtn","waJoinResellerDashBtn"].forEach(id=>{const el=document.getElementById(id);if(el)el.href=reseller;});
-}
-function applyRoleDashboardUI(){
-  const isReseller=currentRole==="reseller";
-  document.body.classList.toggle("role-reseller",isReseller);
-  document.getElementById("dashRoleKicker").innerHTML="<i></i> "+(isReseller?"AREA RESELLER":"AREA PELANGGAN");
-  document.getElementById("dashTitle").textContent=isReseller?"Dashboard Reseller SOSMEDIA":"Dashboard SOSMEDIA";
-  const badge=document.getElementById("dashRoleBadge");
-  badge.textContent=isReseller?"RESELLER":"MEMBER";badge.className="statusTag "+(isReseller?"gold":"");
-  document.getElementById("dashRoleText").textContent=isReseller?"Reseller":"Member";
-  document.getElementById("pricingTierSummary").textContent=isReseller?"Reseller":"Member";
-  document.getElementById("catalogTitle").textContent=isReseller?"Katalog khusus reseller":"Katalog layanan aktif";
-  const note=document.getElementById("catalogPriceNote");
-  note.textContent=isReseller?"Harga Reseller":"Harga Member";note.className="statusTag "+(isReseller?"gold":"");
-  const banner=document.getElementById("resellerUpgradeBanner");
-  if(banner)document.getElementById("waJoinResellerDashBtn").style.display=isReseller?"none":"";
-}
-function statusBadgeClass(status){
-  const s=String(status||"").toLowerCase();
-  if(["completed","approved","success","done","settlement","capture"].includes(s))return "ok";
-  if(["rejected","cancelled","error","failed","expire","deny"].includes(s))return "err";
-  return "warn";
-}
-function generateUsernameFromInput(name,email){
-  const base=(name||email?.split("@")[0]||"user").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,16)||"user";
-  return base+"_"+String(Math.floor(100+Math.random()*900));
-}
-function getFallbackUsername(user){
-  if(user?.user_metadata?.username)return String(user.user_metadata.username);
-  const raw=(user?.email||"user").split("@")[0].toLowerCase().replace(/[^a-z0-9]+/g,"_").slice(0,14)||"user";
-  let h=0;const s=String(user?.id||user?.email||"sos");
-  for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%900;
-  return raw+"_"+String(100+h);
-}
-function detectPlatformBadge(item){
-  const t=((item?.category||"")+" "+(item?.name||"")).toLowerCase();
-  if(t.includes("instagram"))return {cls:"ig",icon:"◎",label:"Instagram"};
-  if(t.includes("facebook"))return {cls:"fb",icon:"f",label:"Facebook"};
-  if(t.includes("tiktok"))return {cls:"tt",icon:"♪",label:"TikTok"};
-  if(t.includes("twitter")||/\bx\b/.test(t))return {cls:"x",icon:"𝕏",label:"Twitter / X"};
-  if(t.includes("youtube"))return {cls:"yt",icon:"▶",label:"YouTube"};
-  return {cls:"",icon:"◈",label:"SOSMEDIA"};
-}
-function setAuthMessage(text,isError=false){
-  const el=document.getElementById("message");if(!el)return;
-  el.textContent=text;el.style.color=isError?"#ff9b9b":"#c5e4ff";
-}
-function setMode(m){
-  mode=m;setAuthMessage("");
-  document.getElementById("loginTab")?.classList.toggle("on",m==="login");
-  document.getElementById("signupTab")?.classList.toggle("on",m==="signup");
-  const nw=document.getElementById("nameWrap"),ni=document.getElementById("name");
-  if(nw)nw.hidden=(m==="login");if(ni)ni.required=(m==="signup");
-  document.getElementById("forgotRow").style.display=(m==="login"?"flex":"none");
-  document.getElementById("submit").textContent=(m==="login"?"Masuk":"Daftar");
-}
-async function resolveUserRoleAuto(user){
-  try{const {data,error}=await client.rpc("get_my_role");if(!error&&data)return normalizeRole(data);}catch(_){}
-  try{const {data:prof}=await client.from("profiles").select("role").eq("id",user.id).maybeSingle();if(prof?.role)return normalizeRole(prof.role);}catch(_){}
-  return normalizeRole(user?.user_metadata?.role||"customer");
-}
-function subscribeRoleRealtime(userId){
-  if(!client||!userId)return;
-  if(roleChannel){try{client.removeChannel(roleChannel);}catch(_){}}
-  roleChannel=client.channel("role-watch-"+userId)
-    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"profiles",filter:"id=eq."+userId},async(payload)=>{
-      const next=normalizeRole(payload?.new?.role||(await resolveUserRoleAuto(currentUser)));
-      if(next!==currentRole){
-        currentRole=next;isCurrentAdmin=(currentRole==="admin");
-        document.getElementById("adminToggle").hidden=!isCurrentAdmin;
-        applyRoleDashboardUI();renderCustomerCatalog();updateOrderEstimate();
-        showToast("Tier akun berubah menjadi "+currentRole.toUpperCase());
-      }
-    }).subscribe();
-}
-function showSession(session){
-  currentUser=session?.user||null;
-  const active=!!session&&!isPasswordRecovery;
-  document.body.classList.toggle("loggedIn",active);
-  isCurrentAdmin=false;
-  document.getElementById("adminToggle").hidden=true;
-  document.getElementById("adminPanel")?.classList.remove("visible");
-  document.getElementById("dashboard").style.display=active?"block":"none";
-  document.getElementById("logoutBtn").hidden=!session;
-  document.getElementById("recoveryBox").hidden=!isPasswordRecovery;
-  if(active){
-    const n=session.user.user_metadata?.display_name||session.user.email||"Pelanggan";
-    currentUsername=getFallbackUsername(session.user);
-    ["dashName","dashProfileName"].forEach(id=>document.getElementById(id).textContent=n);
-    ["dashUsername","dashProfileUsername"].forEach(id=>document.getElementById(id).textContent=currentUsername);
-    document.getElementById("dashEmail").textContent=session.user.email||"—";
-    const ref=document.getElementById("depositRef");if(ref)ref.value=currentUsername;
-    refreshWhatsAppLinks();subscribeRoleRealtime(session.user.id);loadDashboard();
-  }else{
-    if(roleChannel){try{client.removeChannel(roleChannel);}catch(_){}roleChannel=null;}
-    currentUsername="";currentRole="customer";document.body.classList.remove("role-reseller");refreshWhatsAppLinks();
-  }
-}
-
-function getCategoryLabel(item){
-  const hay=((item.category||"")+" "+(item.name||"")).toLowerCase();
-  let p="Lainnya";
-  if(hay.includes("instagram")||/\big\b/.test(hay))p="Instagram";
-  else if(hay.includes("tiktok"))p="TikTok";
-  else if(hay.includes("facebook")||/\bfb\b/.test(hay))p="Facebook";
-  else if(hay.includes("youtube")||/\byt\b/.test(hay))p="YouTube";
-  else if(hay.includes("twitter")||/\bx\b/.test(hay))p="Twitter / X";
-  let t="";
-  if(hay.includes("follower"))t="Followers";
-  else if(hay.includes("like"))t="Likes";
-  else if(hay.includes("view"))t="Views";
-  else if(hay.includes("comment"))t="Comments";
-  return t?p+" — "+t:p;
-}
-function platformRank(text){
-  const t=String(text||"").toLowerCase();
-  if(t.includes("instagram"))return 1;if(t.includes("facebook"))return 2;if(t.includes("tiktok"))return 3;
-  if(t.includes("twitter")||/\bx\b/.test(t))return 4;if(t.includes("youtube"))return 5;return 99;
-}
-async function fetchAllServicesRows(activeOnly=false){
-  let from=0,all=[];
-  while(true){
-    let q=client.from("services").select("*").order("id",{ascending:true}).range(from,from+999);
-    if(activeOnly)q=q.eq("is_active",true);
-    const {data,error}=await q;
-    if(error)return{data:null,error};
-    if(!data?.length)break;
-    all=all.concat(data);if(data.length<1000)break;from+=1000;
-  }
-  return{data:all,error:null};
-}
-function populateCategorySelect(el,rows){
-  if(!el)return;
-  const cur=el.value;
-  const cats=Array.from(new Set(rows.map(getCategoryLabel))).sort((a,b)=>platformRank(a)-platformRank(b)||a.localeCompare(b,"id"));
-  el.innerHTML='<option value="ALL">Semua Kategori ('+cats.length+')</option>'+cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
-  if(cats.includes(cur))el.value=cur;
-}
-function groupAndSortServices(rows,platform,cat,search,sort){
-  const q=(search||"").trim().toLowerCase();
-  const filtered=rows.filter(item=>{
-    const c=getCategoryLabel(item);
-    const hay=(c+" "+(item.name||"")+" "+(item.description||"")+" "+(item.supplier_service_id||"")).toLowerCase();
-    if(platform!=="ALL"&&!hay.includes(platform.toLowerCase()))return false;
-    if(cat!=="ALL"&&c!==cat)return false;
-    return !q||hay.includes(q);
-  }).sort((a,b)=>sort==="PRICE_ASC"?getEffectivePrice(a)-getEffectivePrice(b):sort==="PRICE_DESC"?getEffectivePrice(b)-getEffectivePrice(a):platformRank(getCategoryLabel(a))-platformRank(getCategoryLabel(b)));
-  const map=new Map();
-  for(const x of filtered){const c=getCategoryLabel(x);if(!map.has(c))map.set(c,[]);map.get(c).push(x);}
-  return{filtered,groups:Array.from(map.entries())};
-}
-function updateOrderEstimate(){
-  const qty=Math.max(0,Number(document.getElementById("orderQuantity").value||0));
-  const minQ=Number(selectedOrderService?.min_qty||10),maxQ=Number(selectedOrderService?.max_qty||100000);
-  const memberTotal=selectedOrderService?Math.ceil((getMemberPrice(selectedOrderService)*qty)/1000):0;
-  const resellerTotal=selectedOrderService?Math.ceil((getResellerPrice(selectedOrderService)*qty)/1000):0;
-  const effTotal=currentRole==="reseller"?resellerTotal:memberTotal;
-  const el=document.getElementById("orderEstimate"),cmp=document.getElementById("orderCompare");
-  el.textContent="Estimasi total: "+money(effTotal)+(selectedOrderService?" (Min "+minQ+" · Max "+maxQ+")":"");
-  cmp.innerHTML=selectedOrderService?(currentRole==="reseller"?`<del>Normal: ${money(memberTotal)}</del> → <strong>Reseller: ${money(resellerTotal)}</strong>`:`Harga Reseller: <strong>${money(resellerTotal)}</strong>`):"";
-}
-window.selectServiceById=function(id){
-  const s=window.__sosServices[String(id)];if(!s)return;
-  selectedOrderService=s;
-  document.getElementById("selectedServiceLabel").textContent="#"+(s.supplier_service_id??s.id)+" — "+s.name;
-  document.getElementById("orderQuantity").value=s.min_qty||100;
-  updateOrderEstimate();renderCustomerCatalog();showToast("Layanan dipilih: "+s.name);
+const getBase = s => {
+  const raw = Number(s?.supplier_price_idr ?? s?.prm4u_price_idr ?? 0);
+  if (raw > 0) return raw;
+  return Number(s?.price_idr || 0) / 1.20;
 };
-function renderCustomerCatalog(){
-  const {filtered,groups}=groupAndSortServices(customerServicesCache,dashSelectedPlatform,document.getElementById("dashCategoryFilter").value,document.getElementById("dashServiceSearch").value,document.getElementById("dashSortOrder").value);
-  document.getElementById("dashCatalogCount").textContent=`Menampilkan ${filtered.length.toLocaleString("id-ID")} layanan dalam ${groups.length} kategori`;
-  if(!groups.length){setList("serviceList",empty("Tidak ada layanan yang cocok."));return;}
-  setList("serviceList",groups.map(([cat,items])=>{
-    const b=detectPlatformBadge({category:cat,name:items[0]?.name||""});
-    return `<div class="categoryGroup${allCatsCollapsed?" collapsed":""}"><div class="categoryHeader"><div class="categoryLeft"><span class="platformBadge ${b.cls}">${b.icon} ${esc(b.label)}</span><b>${esc(cat)}</b><span class="categoryCount mono">${items.length}</span></div><button class="categoryToggleBtn" type="button" data-cat-toggle>${allCatsCollapsed?"Buka":"Tutup"}</button></div><div class="serviceGrid">`+
-      items.map(x=>{
-        window.__sosServices[String(x.id)]=x;
-        const sb=detectPlatformBadge(x),eff=getEffectivePrice(x),isSel=selectedOrderService&&String(selectedOrderService.id)===String(x.id);
-        return `<article class="serviceItem${isSel?" selected":""}"><div><div class="serviceTop"><span class="platformBadge ${sb.cls}">${sb.icon} ${esc(sb.label)}</span><span class="serviceId mono">ID: ${esc(x.supplier_service_id??x.id)}</span></div><strong>${esc(x.name)}</strong>${x.description?`<p>${esc(x.description)}</p>`:""}<div class="serviceSpec mono"><span>Min: ${esc(x.min_qty||10)}</span><span>Max: ${esc(x.max_qty||100000)}</span><span>/ 1K</span></div></div><div class="serviceFoot"><div class="dataValue mono">${currentRole==="reseller"?`<span class="strikePrice">Normal: ${money(getMemberPrice(x))}</span>`:""}${money(eff)}</div><button class="btn sm ${isSel?"primary":""}" type="button" onclick="selectServiceById('${esc(x.id)}')">${isSel?"Terpilih":"Pilih"}</button></div></article>`;
-      }).join("")+"</div></div>";
-  }).join(""));
-  document.querySelectorAll("[data-cat-toggle]").forEach(btn=>btn.addEventListener("click",()=>{
-    const g=btn.closest(".categoryGroup");g.classList.toggle("collapsed");btn.textContent=g.classList.contains("collapsed")?"Buka":"Tutup";
-  }));
-}
-function renderCustomerOrders(){
-  const st=document.getElementById("orderStatusFilter")?.value||"ALL";
-  const rows=customerOrdersCache.filter(x=>st==="ALL"||String(x.status||"").toLowerCase()===st);
-  if(!rows.length){setList("orderList",empty("Belum ada riwayat pesanan."));return;}
-  setList("orderList",rows.map(x=>{
-    const svc=customerServicesCache.find(s=>String(s.id)===String(x.service_id));
-    return `<div class="dataRow"><div><strong>${esc(svc?svc.name:"Layanan #"+(x.service_id||""))}</strong><small>${esc(x.target_url)}</small><small>${esc(x.quantity)} unit · ${money(x.total_price_idr)} · ${new Date(x.created_at).toLocaleString("id-ID")}</small></div><span class="statusTag ${statusBadgeClass(x.status)}">${esc(x.status)}</span></div>`;
-  }).join(""));
-}
-async function syncOrderStatusesFromPrm4u(showFeedback=false){
-  if(!client||!currentUser)return;
-  try{
-    const {data,error}=await client.functions.invoke("sync-prm4u-order-status");
-    if(error)throw error;
-    if(showFeedback)showToast((data?.updated??0)>0?data.updated+" status diperbarui.":"Status sudah terbaru.");
-    const {data:oData}=await client.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(15);
-    if(oData){customerOrdersCache=oData;renderCustomerOrders();}
-  }catch(err){if(showFeedback)showToast("Gagal cek status: "+(err?.message||"coba lagi"));}
-}
-async function loadDashboard(){
-  if(!client||!currentUser)return;
-  const u=currentUser;
-  const [roleVal,profRes,w,d,o,sRes,l]=await Promise.all([
-    resolveUserRoleAuto(u),
-    client.from("profiles").select("display_name,role").eq("id",u.id).maybeSingle(),
-    client.from("wallets").select("balance").eq("user_id",u.id).maybeSingle(),
-    client.from("deposits").select("id,amount_idr,status,payment_provider,provider_reference,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(10),
-    client.from("orders").select("*").eq("user_id",u.id).order("created_at",{ascending:false}).limit(15),
-    fetchAllServicesRows(true),
-    client.from("wallet_ledger").select("amount_idr,entry_type,description,created_at").eq("user_id",u.id).order("created_at",{ascending:false}).limit(10)
-  ]);
-  currentRole=normalizeRole(roleVal||profRes.data?.role||"customer");
-  isCurrentAdmin=(currentRole==="admin");
-  document.getElementById("adminToggle").hidden=!isCurrentAdmin;
-  applyRoleDashboardUI();refreshWhatsAppLinks();
-  document.getElementById("walletBalance").textContent=w.error?"Error":money(w.data?.balance||0);
-  const dRows=d.data||[];
-  document.getElementById("depositSummary").textContent=dRows.length?money(dRows[0].amount_idr):"Belum ada";
-  setList("depositList",dRows.length?dRows.map(x=>`<div class="dataRow"><div><strong>${money(x.amount_idr)}</strong><small>${esc(x.payment_provider||"Midtrans")} · Ref: ${esc(x.provider_reference||"-")} · ${new Date(x.created_at).toLocaleString("id-ID")}</small></div><span class="statusTag ${statusBadgeClass(x.status)}">${esc(x.status)}</span></div>`).join(""):empty("Belum ada riwayat deposit."));
-  customerOrdersCache=o.data||[];
-  document.getElementById("orderSummary").textContent=String(customerOrdersCache.length);
-  renderCustomerOrders();
-  customerServicesCache=sRes.error?[]:(sRes.data||[]);
-  populateCategorySelect(document.getElementById("dashCategoryFilter"),customerServicesCache);
-  renderCustomerCatalog();updateOrderEstimate();
-  const lRows=l.data||[];
-  setList("ledgerList",lRows.length?lRows.map(x=>`<div class="dataRow"><div><strong>${esc(x.entry_type||"Transaksi")}</strong><small>${esc(x.description||"")} · ${new Date(x.created_at).toLocaleString("id-ID")}</small></div><span class="dataValue mono">${money(x.amount_idr)}</span></div>`).join(""):empty("Belum ada mutasi saldo."));
+const unitPrice = s => {
+  const mult = viewRole === "reseller" ? (1 + RESELLER_MARKUP) : (1 + MEMBER_MARKUP);
+  return Math.max(1, Math.round(getBase(s) * mult));
+};
+const detectPlatform = s => {
+  const t = ((s.category||"")+" "+(s.name||"")).toLowerCase();
+  for (const k of ["shopee","discord","spotify","threads","snack","soundcloud","tiktok","instagram","youtube","telegram","facebook"]) {
+    if (t.includes(k)) return k.startsWith("snack") ? "snackvideo" : k;
+  }
+  if (t.includes("twitter") || /\bx\b/.test(t)) return "x";
+  if (t.includes("traffic") || t.includes("web")) return "traffic";
+  return "other";
+};
+
+function applyRoleUI(){
+  const isRes = viewRole === "reseller";
+  document.body.classList.toggle("role-reseller", isRes);
+  document.querySelectorAll("#roleSwitch button").forEach(b=>b.classList.toggle("on", b.dataset.role === viewRole));
+  document.getElementById("tierTag").textContent = isRes ? "RESELLER" : "MEMBER";
+  document.getElementById("tierVal").textContent = isRes ? "RESELLER" : "MEMBER";
+  document.getElementById("priceModeBadge").textContent = isRes ? "Harga Reseller (+20%)" : "Harga Member (+50%)";
+  renderServices();
+  calcEstimate();
 }
 
-function showAdminPanel(show){
-  if(!isCurrentAdmin)return;
-  document.getElementById("adminPanel").classList.toggle("visible",!!show);
-  document.getElementById("dashboard").style.display=show?"none":"block";
-  if(show){loadAdminOverview();loadAdminCustomers();loadAdminServices();loadAdminDeposits();}
-}
-async function loadAdminOverview(){
-  const [c,r,w,o,d,s]=await Promise.all([
-    client.from("profiles").select("id",{count:"exact",head:true}).eq("role","customer"),
-    client.from("profiles").select("id",{count:"exact",head:true}).eq("role","reseller"),
-    client.from("wallets").select("balance"),client.from("orders").select("id",{count:"exact",head:true}),
-    client.from("deposits").select("id",{count:"exact",head:true}),client.from("services").select("id",{count:"exact",head:true}).eq("is_active",true)
-  ]);
-  document.getElementById("adminCustomerCount").textContent=String(c.count??0);
-  document.getElementById("adminResellerCount").textContent=String(r.count??0);
-  document.getElementById("adminWalletTotal").textContent=money((w.data||[]).reduce((a,x)=>a+Number(x.balance||0),0));
-  document.getElementById("adminOrderCount").textContent=String(o.count??0);
-  document.getElementById("adminDepositCount").textContent=String(d.count??0);
-  document.getElementById("adminActiveServices").textContent=String(s.count??0);
-}
-async function loadAdminCustomers(){
-  const {data,error}=await client.from("profiles").select("id,display_name,role").order("created_at",{ascending:false}).limit(200);
-  if(error){setList("adminCustomerList",empty(error.message));return;}
-  setList("adminCustomerList",'<div class="adminTableWrap"><table class="adminTable"><thead><tr><th>Nama</th><th>Tier</th><th>Ubah Tier</th></tr></thead><tbody>'+(data||[]).map(x=>{
-    const nr=normalizeRole(x.role);
-    return `<tr><td><strong>${esc(x.display_name||"-")}</strong><br><small class="mono">${esc(x.id)}</small></td><td><span class="statusTag ${nr==="reseller"?"gold":""}">${esc(nr)}</span></td><td><select class="filterSelect" style="max-width:160px" data-role-select="${esc(x.id)}"><option value="customer"${nr==="customer"?" selected":""}>Member</option><option value="reseller"${nr==="reseller"?" selected":""}>Reseller</option><option value="admin"${nr==="admin"?" selected":""}>Admin</option></select></td></tr>`;
-  }).join("")+'</tbody></table></div>');
-  document.querySelectorAll("[data-role-select]").forEach(sel=>sel.addEventListener("change",async()=>{
-    await client.from("profiles").update({role:sel.value}).eq("id",sel.dataset.roleSelect);
-    showToast("Tier diubah menjadi "+sel.value);loadAdminOverview();
+function renderServices(){
+  const q = (document.getElementById("svcSearch").value||"").toLowerCase().trim();
+  const sort = document.getElementById("svcSort").value;
+  let list = services.filter(s=>{
+    const p = detectPlatform(s);
+    if (activePlatform !== "ALL" && p !== activePlatform) return false;
+    return !q || ((s.name||"")+" "+(s.category||"")+" "+(s.supplier_service_id||"")).toLowerCase().includes(q);
+  });
+  if (sort === "ASC") list.sort((a,b)=>unitPrice(a)-unitPrice(b));
+  if (sort === "DESC") list.sort((a,b)=>unitPrice(b)-unitPrice(a));
+
+  const box = document.getElementById("serviceList");
+  if (!list.length) { box.innerHTML = '<p class="muted">Tidak ada layanan cocok.</p>'; return; }
+  box.innerHTML = list.slice(0,120).map(s=>{
+    const sel = selectedSvc && String(selectedSvc.id) === String(s.id);
+    return `<div class="svcCard${sel?" selected":""}" data-id="${esc(s.id)}">
+      <div><strong>${esc(s.name)}</strong><small>ID #${esc(s.supplier_service_id||s.id)} · Min ${esc(s.min_qty||10)} · Max ${esc(s.max_qty||100000)}</small></div>
+      <div class="mono" style="font-weight:800;color:${viewRole==="reseller"?"var(--gold)":"var(--cyan)"}">${money(unitPrice(s))}/1K</div>
+    </div>`;
+  }).join("");
+  box.querySelectorAll(".svcCard").forEach(el=>el.addEventListener("click",()=>{
+    selectedSvc = services.find(x=>String(x.id)===el.dataset.id) || null;
+    document.getElementById("selectedSvcLabel").textContent = selectedSvc ? `#${selectedSvc.supplier_service_id||selectedSvc.id} — ${selectedSvc.name}` : "Pilih layanan";
+    renderServices(); calcEstimate();
   }));
 }
-async function loadAdminDeposits(){
-  const {data,error}=await client.from("deposits").select("id,user_id,amount_idr,status,payment_provider,provider_reference,created_at").order("created_at",{ascending:false}).limit(200);
-  if(error){setList("adminDepositList",empty(error.message));return;}
-  const q=(document.getElementById("depositSearch")?.value||"").trim().toLowerCase();
-  adminDepositRows=(data||[]).filter(x=>[x.status,x.payment_provider,x.provider_reference,x.amount_idr].join(" ").toLowerCase().includes(q));
-  setList("adminDepositList",adminDepositRows.length?adminDepositRows.map(x=>`<div class="adminService"><div><strong>${money(x.amount_idr)}</strong><small>${esc(x.payment_provider||"Midtrans")} · Ref: ${esc(x.provider_reference||"-")}</small></div><span class="statusTag ${statusBadgeClass(x.status)}">${esc(x.status)}</span></div>`).join(""):empty("Belum ada deposit."));
+
+function calcEstimate(){
+  const qty = Math.max(0, Number(document.getElementById("orderQty").value||0));
+  const total = selectedSvc ? Math.ceil((unitPrice(selectedSvc)*qty)/1000) : 0;
+  document.getElementById("orderEst").value = money(total);
 }
-async function loadAdminOrders(){
-  const {data,error}=await client.from("orders").select("id,user_id,service_id,target_url,quantity,total_price_idr,status,created_at").order("created_at",{ascending:false}).limit(200);
-  if(error){setList("adminOrderList",empty(error.message));return;}
-  const q=(document.getElementById("orderSearch")?.value||"").trim().toLowerCase();
-  adminOrderRows=(data||[]).filter(x=>[x.status,x.target_url,x.quantity,x.total_price_idr].join(" ").toLowerCase().includes(q));
-  setList("adminOrderList",adminOrderRows.length?adminOrderRows.map(x=>`<div class="adminService"><div><strong>${esc(x.target_url)} · ${money(x.total_price_idr)}</strong><small>${esc(x.quantity)} unit</small></div><span class="statusTag ${statusBadgeClass(x.status)}">${esc(x.status)}</span></div>`).join(""):empty("Belum ada pesanan."));
+
+window.openDrawer = function(tab){
+  const title = document.getElementById("drawerTitle");
+  const body = document.getElementById("drawerBody");
+  if (tab === "deposits") {
+    title.textContent = "Riwayat Top-Up Midtrans";
+    body.innerHTML = deposits.length ? deposits.map(d=>`<div class="histItem"><div><strong>${money(d.amount_idr)}</strong><div class="muted">${esc(d.provider_reference||"-")} · ${new Date(d.created_at).toLocaleString("id-ID")}</div></div><span class="badge ${/settlement|capture|approved|completed/i.test(d.status)?"ok":""}">${esc(d.status)}</span></div>`).join("") : '<p class="muted">Belum ada deposit.</p>';
+  } else if (tab === "ledger") {
+    title.textContent = "Riwayat Mutasi Saldo";
+    body.innerHTML = ledger.length ? ledger.map(l=>`<div class="histItem"><div><strong>${esc(l.entry_type||"Mutasi")}</strong><div class="muted">${esc(l.description||"")} · ${new Date(l.created_at).toLocaleString("id-ID")}</div></div><strong class="mono">${money(l.amount_idr)}</strong></div>`).join("") : '<p class="muted">Belum ada mutasi.</p>';
+  } else {
+    title.textContent = "Riwayat Pesanan";
+    body.innerHTML = orders.length ? orders.map(o=>`<div class="histItem"><div><strong>${esc(o.target_url)}</strong><div class="muted">${esc(o.quantity)} unit · ${money(o.total_price_idr)}</div></div><span class="badge ${/completed/i.test(o.status)?"ok":/error|reject|cancel/i.test(o.status)?"err":""}">${esc(o.status)}</span></div>`).join("") : '<p class="muted">Belum ada pesanan.</p>';
+  }
+  document.getElementById("drawerBackdrop").classList.add("open");
+};
+
+async function loadAll(){
+  if (!user) return;
+  const [prof, w, s, o, d, l] = await Promise.all([
+    sb.from("profiles").select("display_name,role").eq("id",user.id).maybeSingle(),
+    sb.from("wallets").select("balance").eq("user_id",user.id).maybeSingle(),
+    sb.from("services").select("*").eq("is_active",true).order("id",{ascending:true}).limit(1000),
+    sb.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(40),
+    sb.from("deposits").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(40),
+    sb.from("wallet_ledger").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(40)
+  ]);
+  dbRole = (prof.data?.role || "customer").toLowerCase();
+  viewRole = dbRole === "reseller" ? "reseller" : "customer";
+  const isAdmin = dbRole === "admin";
+  document.getElementById("adminToggleBtn").hidden = !isAdmin;
+  document.getElementById("userDisplay").textContent = prof.data?.display_name || user.email;
+  document.getElementById("userHandle").textContent = user.email;
+  document.getElementById("walletVal").textContent = money(w.data?.balance || 0);
+  services = s.data || []; orders = o.data || []; deposits = d.data || []; ledger = l.data || [];
+  document.getElementById("ordersVal").textContent = String(orders.length);
+  applyRoleUI();
 }
-async function loadAdminServices(){
-  const res=await fetchAllServicesRows(false);
-  if(res.error){setList("adminServiceList",empty(res.error.message));return;}
-  adminServicesCache=res.data||[];
-  populateCategorySelect(document.getElementById("adminCategoryFilter"),adminServicesCache);
-  const {groups}=groupAndSortServices(adminServicesCache,"ALL",document.getElementById("adminCategoryFilter").value,document.getElementById("adminServiceSearch").value,"DEFAULT");
-  setList("adminServiceList",groups.map(([cat,items])=>`<div class="categoryGroup"><div class="categoryHeader"><b>${esc(cat)}</b><span class="categoryCount mono">${items.length}</span></div><div style="padding:0 14px">`+items.map(s=>`<div class="adminService"><div><strong>${esc(s.name)}</strong><small>Member: ${money(getMemberPrice(s))} · Reseller: ${money(getResellerPrice(s))}</small></div><button class="btn sm" type="button" data-toggle-s="${esc(s.id)}" data-a="${s.is_active}">${s.is_active?"Nonaktifkan":"Aktifkan"}</button></div>`).join("")+"</div></div>").join(""));
-  document.querySelectorAll("[data-toggle-s]").forEach(b=>b.addEventListener("click",async()=>{
-    await client.from("services").update({is_active:b.dataset.a!=="true"}).eq("id",b.dataset.toggleS);
-    loadAdminServices();loadDashboard();
+
+async function loadAdminUsers(){
+  const {data} = await sb.from("profiles").select("id,display_name,role").order("created_at",{ascending:false}).limit(100);
+  document.getElementById("adminUsersBody").innerHTML = (data||[]).map(u=>`<tr>
+    <td>${esc(u.display_name||u.id)}</td><td>${esc(u.role)}</td>
+    <td><select data-uid="${esc(u.id)}"><option value="customer"${u.role==="customer"?" selected":""}>customer</option><option value="reseller"${u.role==="reseller"?" selected":""}>reseller</option><option value="admin"${u.role==="admin"?" selected":""}>admin</option></select></td>
+  </tr>`).join("");
+  document.querySelectorAll("#adminUsersBody select").forEach(sel=>sel.addEventListener("change",async()=>{
+    await sb.from("profiles").update({role:sel.value}).eq("id",sel.dataset.uid);
+    document.getElementById("adminMsg").textContent = "Role diperbarui.";
   }));
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
-  setMode("login");refreshWhatsAppLinks();
-  const topBtn=document.getElementById("backToTopBtn");
-  window.addEventListener("scroll",()=>topBtn?.classList.toggle("show",window.scrollY>350));
-  topBtn?.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true}});
+  const waText = encodeURIComponent("Halo Admin SOSMEDIA, saya ingin info reseller / bantuan.");
+  document.getElementById("waFloat").href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+  document.getElementById("waResellerGuest").href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
 
-  if(window.supabase?.createClient){
-    client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    window.sb=client;
-    client.auth.onAuthStateChange((ev,s)=>{if(ev==="PASSWORD_RECOVERY")isPasswordRecovery=true;showSession(s);});
-    client.auth.getSession().then(({data})=>{if(window.location.hash.includes("type=recovery"))isPasswordRecovery=true;showSession(data?.session||null);});
-  }
-
-  document.getElementById("loginTab")?.addEventListener("click",()=>setMode("login"));
-  document.getElementById("signupTab")?.addEventListener("click",()=>setMode("signup"));
-  document.querySelectorAll("[data-coming-soon]").forEach(b=>b.addEventListener("click",()=>{setMode("login");document.getElementById("akun")?.scrollIntoView({behavior:"smooth"});}));
-  document.getElementById("search")?.addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#cards .card").forEach(c=>c.style.display=!q||c.textContent.toLowerCase().includes(q)?"":"none");});
-
-  document.getElementById("authForm")?.addEventListener("submit",async e=>{
-    e.preventDefault();if(!client)return;
-    const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,name=document.getElementById("name").value.trim();
-    if(mode==="signup"){
-      const {data,error}=await withTimeout(client.auth.signUp({email,password,options:{data:{display_name:name,username:generateUsernameFromInput(name,email),role:"customer"}}}));
-      if(error)return setAuthMessage(error.message,true);
-      if(data?.session)showSession(data.session);else{setMode("login");setAuthMessage("Cek email untuk verifikasi lalu masuk.");}
-    }else{
-      const {data,error}=await withTimeout(client.auth.signInWithPassword({email,password}));
-      if(error)return setAuthMessage(error.message,true);
-      showSession(data.session);
-    }
-  });
-
-  const logout=async()=>{await client?.auth.signOut();isPasswordRecovery=false;showSession(null);};
-  document.getElementById("logoutBtn")?.addEventListener("click",logout);
-  document.getElementById("dashboardLogout")?.addEventListener("click",logout);
-  document.getElementById("refreshDashboard")?.addEventListener("click",loadDashboard);
-  document.getElementById("syncOrderStatusBtn")?.addEventListener("click",()=>syncOrderStatusesFromPrm4u(true));
-
-  document.getElementById("changePasswordForm")?.addEventListener("submit",async e=>{
-    e.preventDefault();
-    const p1=document.getElementById("newPasswordInput").value,p2=document.getElementById("confirmPasswordInput").value,msg=document.getElementById("changePasswordMessage");
-    if(p1.length<8||p1!==p2){msg.textContent="Kata sandi minimal 8 karakter dan harus sama.";msg.style.color="#ff9b9b";return;}
-    const {error}=await client.auth.updateUser({password:p1});
-    msg.textContent=error?error.message:"Kata sandi berhasil diubah.";msg.style.color=error?"#ff9b9b":"#86efac";
-  });
-
-  document.getElementById("payWithMidtransBtn")?.addEventListener("click",async()=>{
-    const btn=document.getElementById("payWithMidtransBtn"),msg=document.getElementById("depositMessage");
-    const amount=Number(document.getElementById("depositAmount").value||0);
-    if(!amount||amount<10000){msg.textContent="Minimal deposit Rp 10.000.";msg.style.color="#ff9b9b";return;}
-    btn.disabled=true;btn.textContent="Memproses pembayaran...";
-    try{
-      const {data:authData}=await client.auth.getUser();
-      const user=authData?.user;if(!user)throw new Error("Silakan login ulang.");
-      const orderId="DEP-"+Date.now()+"-"+Math.floor(Math.random()*1000);
-      const {error:insErr}=await client.from("deposits").insert({user_id:user.id,amount_idr:amount,status:"PENDING",payment_provider:"Midtrans",provider_reference:orderId});
-      if(insErr)throw new Error(insErr.message);
-      const res=await fetch(SUPABASE_URL+"/functions/v1/create-midtrans-payment",{
-        method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({order_id:orderId,amount,customer_name:user.user_metadata?.display_name||user.email,customer_email:user.email})
-      });
-      const data=await res.json();
-      if(!res.ok||!data.snap_token)throw new Error(data.error||"Gagal membuat transaksi Midtrans.");
-      window.snap.pay(data.snap_token,{
-        onSuccess:()=>{showToast("Pembayaran berhasil! Saldo segera masuk.");loadDashboard();},
-        onPending:()=>{showToast("Menunggu pembayaran Midtrans.");loadDashboard();},
-        onError:()=>showToast("Pembayaran gagal.")
-      });
-    }catch(err){msg.textContent=err.message;msg.style.color="#ff9b9b";}
-    finally{btn.disabled=false;btn.textContent="Bayar Otomatis (Midtrans)";}
-  });
-
-  document.querySelectorAll("#dashPlatformBar [data-platform]").forEach(btn=>btn.addEventListener("click",()=>{
-    document.querySelectorAll("#dashPlatformBar [data-platform]").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");dashSelectedPlatform=btn.dataset.platform;renderCustomerCatalog();
+  document.querySelectorAll("#roleSwitch button").forEach(b=>b.addEventListener("click",()=>{viewRole=b.dataset.role;applyRoleUI();}));
+  document.querySelectorAll("#platformChips .chip").forEach(c=>c.addEventListener("click",()=>{
+    document.querySelectorAll("#platformChips .chip").forEach(x=>x.classList.remove("active"));
+    c.classList.add("active"); activePlatform=c.dataset.platform; renderServices();
   }));
-  ["dashServiceSearch","dashCategoryFilter","dashSortOrder"].forEach(id=>document.getElementById(id)?.addEventListener("input",renderCustomerCatalog));
-  document.getElementById("orderQuantity")?.addEventListener("input",updateOrderEstimate);
-  document.getElementById("orderStatusFilter")?.addEventListener("change",renderCustomerOrders);
-  document.getElementById("dashToggleAllCats")?.addEventListener("click",()=>{allCatsCollapsed=!allCatsCollapsed;renderCustomerCatalog();});
-  document.getElementById("dashResetFilter")?.addEventListener("click",()=>{
-    dashSelectedPlatform="ALL";allCatsCollapsed=false;
-    document.getElementById("dashServiceSearch").value="";document.getElementById("dashCategoryFilter").value="ALL";document.getElementById("dashSortOrder").value="DEFAULT";
-    renderCustomerCatalog();
-  });
+  ["svcSearch","svcSort"].forEach(id=>document.getElementById(id).addEventListener("input",renderServices));
+  document.getElementById("orderQty").addEventListener("input",calcEstimate);
 
-  document.getElementById("submitOrderBtn")?.addEventListener("click",async()=>{
-    const msg=document.getElementById("orderMessage"),btn=document.getElementById("submitOrderBtn");
-    if(!selectedOrderService){msg.textContent="Pilih layanan terlebih dahulu.";msg.style.color="#ff9b9b";return;}
-    let target=document.getElementById("orderTargetUrl").value.trim();
-    if(!target){msg.textContent="Target wajib diisi.";msg.style.color="#ff9b9b";return;}
-    if(!/^https?:\/\//i.test(target)){
-      const clean=target.replace(/^@+/,""),hay=((selectedOrderService.category||"")+" "+(selectedOrderService.name||"")).toLowerCase();
-      if(hay.includes("tiktok"))target="https://www.tiktok.com/@"+clean;
-      else if(hay.includes("instagram"))target="https://www.instagram.com/"+clean;
-      else if(hay.includes("twitter")||/\bx\b/.test(hay))target="https://x.com/"+clean;
-    }
-    const qty=Math.max(1,Number(document.getElementById("orderQuantity").value||0));
-    const total=Math.ceil((getEffectivePrice(selectedOrderService)*qty)/1000);
-    btn.disabled=true;
-    try{
-      const {data:orderId,error}=await withTimeout(client.rpc("create_order_with_wallet",{p_service_id:selectedOrderService.id,p_target_url:target,p_quantity:qty,p_total_price_idr:total}));
-      if(error)throw error;
-      const {data:fnData,error:fnErr}=await client.functions.invoke("place-prm4u-order",{body:{order_id:orderId}});
-      if(fnErr||fnData?.ok===false){msg.textContent="Order tersimpan, cek status PRM4U di riwayat.";msg.style.color="#fde68a";}
-      else{msg.textContent="Pesanan berhasil diteruskan ke PRM4U (#"+(fnData?.supplier_order_id||"-")+").";msg.style.color="#86efac";}
-      loadDashboard();
-    }catch(err){msg.textContent=err.message;msg.style.color="#ff9b9b";}
-    finally{btn.disabled=false;}
-  });
+  document.getElementById("tabLogin").addEventListener("click",()=>{authMode="login";document.getElementById("tabLogin").classList.add("on");document.getElementById("tabSignup").classList.remove("on");document.getElementById("nameField").hidden=true;document.getElementById("authSubmit").textContent="Masuk";});
+  document.getElementById("tabSignup").addEventListener("click",()=>{authMode="signup";document.getElementById("tabSignup").classList.add("on");document.getElementById("tabLogin").classList.remove("on");document.getElementById("nameField").hidden=false;document.getElementById("authSubmit").textContent="Daftar";});
 
-  document.getElementById("adminToggle")?.addEventListener("click",()=>showAdminPanel(true));
-  document.getElementById("backToCustomer")?.addEventListener("click",()=>showAdminPanel(false));
-  document.getElementById("refreshAdminOverview")?.addEventListener("click",loadAdminOverview);
-  document.getElementById("loadAdminCustomers")?.addEventListener("click",loadAdminCustomers);
-  document.getElementById("showDeposits")?.addEventListener("click",()=>{document.getElementById("showDeposits").classList.add("active");document.getElementById("showOrders").classList.remove("active");document.getElementById("adminDepositsSection").classList.add("active");document.getElementById("adminOrdersSection").classList.remove("active");loadAdminDeposits();});
-  document.getElementById("showOrders")?.addEventListener("click",()=>{document.getElementById("showOrders").classList.add("active");document.getElementById("showDeposits").classList.remove("active");document.getElementById("adminOrdersSection").classList.add("active");document.getElementById("adminDepositsSection").classList.remove("active");loadAdminOrders();});
-  document.getElementById("reloadAdminDeposits")?.addEventListener("click",loadAdminDeposits);
-  document.getElementById("reloadAdminOrders")?.addEventListener("click",loadAdminOrders);
-  document.getElementById("depositSearch")?.addEventListener("input",loadAdminDeposits);
-  document.getElementById("orderSearch")?.addEventListener("input",loadAdminOrders);
-  document.getElementById("reloadAdminServices")?.addEventListener("click",loadAdminServices);
-  document.getElementById("resetServiceForm")?.addEventListener("click",()=>document.getElementById("serviceForm").reset());
-  document.getElementById("serviceForm")?.addEventListener("submit",async e=>{
+  document.getElementById("authForm").addEventListener("submit",async e=>{
     e.preventDefault();
-    const payload={name:document.getElementById("serviceName").value.trim(),price_idr:Number(document.getElementById("servicePrice").value||0),description:document.getElementById("serviceDescription").value.trim(),is_active:!!document.getElementById("serviceActive").checked};
-    const {error}=await client.from("services").insert(payload);
-    document.getElementById("adminMessage").textContent=error?error.message:"Layanan disimpan.";
-    loadAdminServices();loadDashboard();
-  });
-  document.getElementById("syncPrm4uCatalog")?.addEventListener("click",async()=>{
-    const st=document.getElementById("syncPrm4uMessage");st.textContent="Menyinkronkan...";
-    const {data,error}=await client.functions.invoke("sync-prm4u-catalog");
-    st.textContent=error?error.message:"Selesai: "+(data?.synced??"OK");
-    loadAdminServices();loadDashboard();
-  });
-  document.getElementById("saveUsdRateBtn")?.addEventListener("click",async()=>{
-    const rate=document.getElementById("usdRateSelect").value,st=document.getElementById("usdRateStatus");
-    await client.from("app_settings").upsert({key:"usd_to_idr",value:rate,updated_at:new Date().toISOString()},{onConflict:"key"});
-    await client.functions.invoke("prm4u-sync-catalog");
-    st.textContent="Rate tersimpan & disinkronkan.";
+    const email=document.getElementById("authEmail").value.trim(), password=document.getElementById("authPassword").value, name=document.getElementById("authName").value.trim();
+    const res = authMode==="signup"
+      ? await sb.auth.signUp({email,password,options:{data:{display_name:name,role:"customer"}}})
+      : await sb.auth.signInWithPassword({email,password});
+    document.getElementById("authMsg").textContent = res.error ? res.error.message : (authMode==="signup"?"Cek email verifikasi / masuk.":"Berhasil masuk.");
   });
 
-  // PWA Install
-  let deferredPrompt=null;
+  document.getElementById("logoutBtn").addEventListener("click",()=>sb.auth.signOut());
+  document.getElementById("refreshAppBtn").addEventListener("click",loadAll);
+  document.getElementById("syncOrdersBtn").addEventListener("click",async()=>{await sb.functions.invoke("sync-prm4u-order-status");loadAll();});
+
+  document.getElementById("orderSubmitBtn").addEventListener("click",async()=>{
+    const msg = document.getElementById("orderMsg");
+    if (!selectedSvc) return msg.textContent="Pilih layanan dulu.";
+    let target = document.getElementById("orderTarget").value.trim();
+    if (!target) return msg.textContent="Isi target dulu.";
+    if (!/^https?:\/\//i.test(target) && ((selectedSvc.name||"").toLowerCase().includes("instagram"))) target="https://www.instagram.com/"+target.replace(/^@+/,"");
+    const qty = Math.max(1,Number(document.getElementById("orderQty").value||0));
+    const total = Math.ceil((unitPrice(selectedSvc)*qty)/1000);
+    const {data:orderId,error} = await sb.rpc("create_order_with_wallet",{p_service_id:selectedSvc.id,p_target_url:target,p_quantity:qty,p_total_price_idr:total});
+    if (error) return msg.textContent=error.message;
+    await sb.functions.invoke("place-prm4u-order",{body:{order_id:orderId}});
+    msg.textContent="Pesanan dibuat & dikirim."; loadAll();
+  });
+
+  document.getElementById("midtransPayBtn").addEventListener("click",async()=>{
+    const msg = document.getElementById("depositMsg");
+    const amount = Number(document.getElementById("depositAmount").value||0);
+    if (amount < 10000) return msg.textContent="Minimal deposit Rp 10.000.";
+    const orderId = "DEP-"+Date.now()+"-"+Math.floor(Math.random()*999);
+    const {error:insErr} = await sb.from("deposits").insert({user_id:user.id,amount_idr:amount,status:"PENDING",payment_provider:"Midtrans",provider_reference:orderId});
+    if (insErr) return msg.textContent=insErr.message;
+    const res = await fetch(SUPABASE_URL+"/functions/v1/create-midtrans-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_id:orderId,amount,customer_name:user.email,customer_email:user.email})});
+    const data = await res.json();
+    if (!data.snap_token) return msg.textContent=data.error||"Gagal ambil snap_token.";
+    window.snap.pay(data.snap_token,{onSuccess:()=>{msg.textContent="Pembayaran sukses, saldo masuk otomatis.";loadAll();},onPending:()=>{msg.textContent="Menunggu pembayaran.";loadAll();}});
+  });
+
+  document.getElementById("adminToggleBtn").addEventListener("click",()=>{document.getElementById("adminPanel").classList.add("show");loadAdminUsers();});
+  document.getElementById("closeAdminBtn").addEventListener("click",()=>document.getElementById("adminPanel").classList.remove("show"));
+  document.getElementById("syncCatalogBtn").addEventListener("click",async()=>{const {error}=await sb.functions.invoke("sync-prm4u-catalog");document.getElementById("adminMsg").textContent=error?error.message:"Katalog tersinkron.";loadAll();});
+
+  document.getElementById("closeDrawerBtn").addEventListener("click",()=>document.getElementById("drawerBackdrop").classList.remove("open"));
+  document.getElementById("drawerBackdrop").addEventListener("click",e=>{if(e.target.id==="drawerBackdrop")e.currentTarget.classList.remove("open");});
+
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
-  ["installAppBtn","installPwaBtn"].forEach(id=>document.getElementById(id)?.addEventListener("click",async()=>{
-    if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
-    else showToast("Gunakan menu browser → Install / Add to Home Screen.");
-  }));
+  document.getElementById("installPwaBtn").addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}});
+
+  sb.auth.onAuthStateChange((_,s)=>{user=s?.user||null;document.body.classList.toggle("loggedIn",!!user);if(user)loadAll();});
+  sb.auth.getSession().then(({data})=>{user=data?.session?.user||null;document.body.classList.toggle("loggedIn",!!user);if(user)loadAll();});
 });
-
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
-}
-
-(function(){
-  const drawer=document.getElementById("sosHistoryDrawer"),body=document.getElementById("sosHistoryBody"),titleEl=document.getElementById("sosHistoryTitle");
-  const home=document.createElement("div");home.style.display="none";document.body.appendChild(home);
-  const sections={
-    ledger:{el:document.getElementById("riwayatSaldoSection"),title:"Riwayat Mutasi Saldo"},
-    deposits:{el:document.getElementById("riwayatDepositSection"),title:"Riwayat Deposit"},
-    orders:{el:document.getElementById("riwayatPesananSection"),title:"Riwayat Pesanan"}
-  };
-  Object.values(sections).forEach(s=>s.el&&home.appendChild(s.el));
-  window.openDrawer=tab=>{
-    const s=sections[tab]||sections.orders;if(!s.el)return;
-    Object.values(sections).forEach(x=>x.el&&home.appendChild(x.el));
-    titleEl.textContent=s.title;body.appendChild(s.el);s.el.style.display="block";drawer.style.display="flex";
-  };
-  window.closeDrawer=()=>{drawer.style.display="none";Object.values(sections).forEach(x=>x.el&&home.appendChild(x.el));};
-  drawer?.addEventListener("click",e=>{if(e.target===drawer)window.closeDrawer();});
-})();
 </script>
 </body>
 </html>
