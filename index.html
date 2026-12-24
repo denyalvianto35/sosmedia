@@ -499,6 +499,21 @@
       return 'Lainnya';
     }
 
+    async function invokeEdgeFunction(name, body = undefined) {
+      if (!sb) throw new Error('Klien Supabase belum siap.');
+      const { data: sessData } = await sb.auth.getSession();
+      const token = sessData?.session?.access_token;
+      if (!token) throw new Error('Sesi login habis, silakan login ulang.');
+      const opts = { headers: { Authorization: `Bearer ${token}` } };
+      if (body !== undefined) opts.body = body;
+      const { data, error } = await sb.functions.invoke(name, opts);
+      if (error) {
+        console.error(`Edge function ${name} error:`, error);
+        throw new Error(error.message || `Gagal memanggil ${name} (cek koneksi/CORS/ad-blocker).`);
+      }
+      return data;
+    }
+
     function renderStaticUI() {
       const tHtml = [...tickerItems, ...tickerItems].map((x) => `<div class="shrink-0 px-3.5 py-2 rounded-xl bg-navy-800 border border-slate-700/80 text-xs font-bold text-white whitespace-nowrap">${esc(x)}</div>`).join('');
       ['social-hero-ticker', 'landing-social-ticker'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = tHtml; });
@@ -690,7 +705,7 @@
       try {
         const { data: orderId, error } = await sb.rpc('create_order_with_wallet', { p_service_id: s.id, p_target_url: target, p_quantity: qty, p_total_price_idr: total });
         if (error) throw error;
-        await sb.functions.invoke('place-prm4u-order', { body: { order_id: orderId } });
+        await invokeEdgeFunction('place-prm4u-order', { order_id: orderId });
         showToast('Pesanan dibuat & dikirim otomatis.');
         await loadDashboard(false);
       } catch (e) { showToast(e.message, 'error'); }
@@ -698,9 +713,13 @@
     }
 
     async function syncOrderStatuses(notify) {
-      await sb.functions.invoke('sync-prm4u-order-status');
-      await loadDashboard(false);
-      if (notify) showToast('Status order diperbarui.');
+      try {
+        await invokeEdgeFunction('sync-prm4u-order-status');
+        await loadDashboard(false);
+        if (notify) showToast('Status order diperbarui.');
+      } catch (e) {
+        if (notify) showToast(e.message, 'error');
+      }
     }
 
     function selectAmount(v) { document.getElementById('deposit-amount').value = v; }
@@ -771,7 +790,9 @@
       localStorage.setItem(USD_RATE_STORAGE_KEY, String(rate));
       if (sb) {
         const { error } = await sb.from('app_settings').upsert({ key: 'usd_to_idr_rate', value: String(rate) }, { onConflict: 'key' });
-        if (error) return showToast('Gagal menyimpan rate ke server: ' + error.message, 'error');
+        if (error) {
+          showToast('Rate tersimpan lokal, lanjut sync katalog...', 'error');
+        }
       }
       await syncPrm4uCatalog();
     }
@@ -808,10 +829,14 @@
     }
 
     async function syncPrm4uCatalog() {
-      const { error } = await sb.functions.invoke('sync-prm4u-catalog');
-      showToast(error ? error.message : 'Katalog PRM4U tersinkron.', error ? 'error' : 'success');
-      await loadDashboard(false);
-      await loadAdmin();
+      try {
+        await invokeEdgeFunction('sync-prm4u-catalog');
+        showToast('Katalog PRM4U tersinkron.', 'success');
+        await loadDashboard(false);
+        await loadAdmin();
+      } catch (e) {
+        showToast('Sync gagal: ' + e.message, 'error');
+      }
     }
 
     function openAuthModal(tab = 'login') { switchAuthTab(tab); document.getElementById('auth-modal').classList.remove('hidden'); }
