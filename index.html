@@ -544,6 +544,21 @@ input, select, textarea {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
+  /* === EXTRA PLATFORM CHIPS (SHOPEE, DISCORD, LAINNYA) === */
+.platform-chip[data-platform="shopee"]     { background: rgba(249, 115, 22, 0.18); color: #fdba74; border-color: rgba(249, 115, 22, 0.35); }
+.platform-chip[data-platform="discord"]    { background: rgba(88, 101, 242, 0.20); color: #c7d2fe; border-color: rgba(88, 101, 242, 0.40); }
+.platform-chip[data-platform="spotify"]    { background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+.platform-chip[data-platform="threads"]    { background: rgba(148, 163, 184, 0.16); color: #f1f5f9; border-color: rgba(148, 163, 184, 0.32); }
+.platform-chip[data-platform="snackvideo"] { background: rgba(251, 146, 60, 0.18); color: #fed7aa; border-color: rgba(251, 146, 60, 0.35); }
+.platform-chip[data-platform="soundcloud"] { background: rgba(255, 85, 0, 0.18); color: #fdba74; border-color: rgba(255, 85, 0, 0.35); }
+.platform-chip[data-platform="traffic"]    { background: rgba(6, 182, 212, 0.18); color: #67e8f9; border-color: rgba(6, 182, 212, 0.35); }
+.platform-chip[data-platform="lainnya"]    { background: rgba(99, 102, 241, 0.18); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.35); }
+
+.platform-chip svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
 </style>
 </head>
 <body>
