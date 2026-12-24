@@ -2506,5 +2506,43 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
 })();
 </script>
+    <script>
+(function () {
+  const SOS_PLATFORM_ICONS = {
+    instagram:  { label: 'Instagram',  icon: '📸' },
+    tiktok:     { label: 'TikTok',     icon: '🎵' },
+    youtube:    { label: 'YouTube',    icon: '▶️' },
+    telegram:   { label: 'Telegram',   icon: '✈️' },
+    facebook:   { label: 'Facebook',   icon: '📘' },
+    x:          { label: 'X/Twitter',  icon: '𝕏'  },
+    shopee:     { label: 'Shopee',     icon: '🛍️' },
+    discord:    { label: 'Discord',    icon: '🎮' },
+    spotify:    { label: 'Spotify',    icon: '🎧' },
+    threads:    { label: 'Threads',    icon: '🧵' },
+    snackvideo: { label: 'SnackVideo', icon: '🍿' },
+    soundcloud: { label: 'SoundCloud', icon: '☁️' },
+    traffic:    { label: 'Web Traffic',icon: '🌐' },
+    lainnya:    { label: 'Lainnya',    icon: '✨' }
+  };
+
+  window.getSosPlatformMeta = function (rawName = '') {
+    const s = String(rawName).toLowerCase();
+    if (s.includes('shopee')) return { key: 'shopee', ...SOS_PLATFORM_ICONS.shopee };
+    if (s.includes('discord')) return { key: 'discord', ...SOS_PLATFORM_ICONS.discord };
+    if (s.includes('spotify')) return { key: 'spotify', ...SOS_PLATFORM_ICONS.spotify };
+    if (s.includes('threads')) return { key: 'threads', ...SOS_PLATFORM_ICONS.threads };
+    if (s.includes('snack')) return { key: 'snackvideo', ...SOS_PLATFORM_ICONS.snackvideo };
+    if (s.includes('soundcloud')) return { key: 'soundcloud', ...SOS_PLATFORM_ICONS.soundcloud };
+    if (s.includes('traffic') || s.includes('web')) return { key: 'traffic', ...SOS_PLATFORM_ICONS.traffic };
+    if (s.includes('tiktok')) return { key: 'tiktok', ...SOS_PLATFORM_ICONS.tiktok };
+    if (s.includes('instagram') || s.includes('ig ')) return { key: 'instagram', ...SOS_PLATFORM_ICONS.instagram };
+    if (s.includes('youtube') || s.includes('yt ')) return { key: 'youtube', ...SOS_PLATFORM_ICONS.youtube };
+    if (s.includes('telegram')) return { key: 'telegram', ...SOS_PLATFORM_ICONS.telegram };
+    if (s.includes('facebook') || s.includes('fb ')) return { key: 'facebook', ...SOS_PLATFORM_ICONS.facebook };
+    if (s.includes('twitter') || /\bx\b/.test(s)) return { key: 'x', ...SOS_PLATFORM_ICONS.x };
+    return { key: 'lainnya', ...SOS_PLATFORM_ICONS.lainnya };
+  };
+})();
+</script>
 </body>
 </html>
