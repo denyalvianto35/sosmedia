@@ -492,6 +492,58 @@ html, body {
   align-items: center;
   gap: 6px;
 }
+  /* === SOSMEDIA DEMO SKIN (ui-upgrade-v2) === */
+:root {
+  --bg-main: #060B14;
+  --bg-card: #0B1120;
+  --bg-card-2: #111A2E;
+  --line: rgba(148, 163, 184, 0.22);
+  --accent: #4f46e5;
+  --accent-2: #10b981;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg-main) !important;
+  color: #f1f5f9 !important;
+  touch-action: pan-y;
+}
+
+@media (max-width: 768px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+/* Samakan surface kartu, panel admin, dan form login/order */
+.card, .panel, .box, .dashCard,
+[class*="card"], [class*="panel"], .admin-panel, .auth-box {
+  background: linear-gradient(145deg, rgba(17, 26, 46, 0.94), rgba(11, 17, 32, 0.96)) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+}
+
+/* Tombol utama & aksi agar seragam */
+button, .btn, [type="submit"] {
+  border-radius: 12px;
+  position: relative;
+  z-index: 3;
+}
+
+input, select, textarea {
+  color-scheme: dark;
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  border-color: rgba(71, 85, 105, 0.85) !important;
+  color: #ffffff !important;
+}
+
+/* Cegah riwayat memanjang penuh di layar utama */
+#orderList, #depositList, #ledgerList,
+#riwayatPesananSection .list, #riwayatDepositSection .list, #riwayatSaldoSection .list {
+  max-height: 340px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 </style>
 </head>
 <body>
