@@ -311,7 +311,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
             <div>
               <h1 class="text-base sm:text-lg font-bold text-white">Dashboard Khusus Admin</h1>
-              <p class="text-[11px] text-slate-400">Auto-sync cron jam 03:00 tetap aktif · Simpan rate terpisah dari sync manual</p>
+              <p class="text-[11px] text-slate-400">Auto-sync cron jam 03:00 tetap aktif · Simpan Rate langsung sync harga</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="adm-usd-rate" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-semibold text-white cursor-pointer">
@@ -323,7 +323,7 @@
                 <option value="17500">1 USD = Rp 17.500</option>
                 <option value="18000">1 USD = Rp 18.000</option>
               </select>
-              <button type="button" onclick="saveUsdRateOnly()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-navy-950 text-xs font-bold cursor-pointer">Simpan Rate</button>
+              <button type="button" onclick="saveUsdRateAndSync()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-navy-950 text-xs font-bold cursor-pointer">Simpan Rate</button>
               <button type="button" onclick="syncPrm4uCatalog()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Sync Katalog</button>
               <button type="button" onclick="switchRole('member')" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-semibold cursor-pointer">Mode User</button>
             </div>
@@ -502,8 +502,20 @@
       ['social-hero-ticker', 'landing-social-ticker'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = tHtml; });
       const pHtml = paymentMethods.map((p) => `<span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-navy-800 text-[10px] sm:text-[11px] font-bold text-slate-200">${esc(p)}</span>`).join('');
       ['payment-logos-footer', 'landing-payment-logos'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = pHtml; });
+    }
+
+    async function loadLandingServiceCount() {
       const countEl = document.getElementById('landing-service-count');
-      if (countEl) countEl.textContent = '—';
+      if (!countEl || !sb) return;
+      const { count, error } = await sb
+        .from('services')
+        .select('id', { count: 'exact', head: true })
+        .eq('is_active', true);
+      if (!error && typeof count === 'number') {
+        countEl.textContent = count.toLocaleString('id-ID');
+      } else {
+        countEl.textContent = '—';
+      }
     }
 
     function switchLandingAuthTab(tab) {
@@ -538,7 +550,7 @@
         loadDashboard(userChanged);
       } else {
         activeUserId = null;
-        document.getElementById('landing-service-count').textContent = '—';
+        loadLandingServiceCount();
         if (roleChannel) { try { sb.removeChannel(roleChannel); } catch (_) {} roleChannel = null; }
       }
     }
@@ -592,6 +604,9 @@
       orders = o.data || [];
       deposits = d.data || [];
       ledger = l.data || [];
+
+      const countEl = document.getElementById('landing-service-count');
+      if (countEl && services.length) countEl.textContent = services.length.toLocaleString('id-ID');
 
       document.getElementById('wallet-balance').textContent = money(balance);
       document.getElementById('count-orders').textContent = String(orders.length);
@@ -765,15 +780,15 @@
       if (sel) sel.value = String(rate);
     }
 
-    async function saveUsdRateOnly() {
+    async function saveUsdRateAndSync() {
       const sel = document.getElementById('adm-usd-rate');
       const rate = normalizeRatePreset(sel?.value);
       localStorage.setItem(USD_RATE_STORAGE_KEY, String(rate));
       if (sb) {
         const { error } = await sb.from('app_settings').upsert({ key: 'usd_to_idr_rate', value: String(rate) }, { onConflict: 'key' });
-        if (error) return showToast('Rate tersimpan lokal (cek tabel app_settings).', 'error');
+        if (error) showToast('Gagal simpan ke app_settings, lanjut sync dengan rate dipilih...', 'error');
       }
-      showToast(`Rate USD ke IDR diset ke Rp ${rate.toLocaleString('id-ID')}.`);
+      await syncPrm4uCatalog(rate);
     }
 
     async function loadAdmin() {
@@ -807,10 +822,16 @@
       document.getElementById('adm-panel-' + tab).classList.remove('hidden');
     }
 
-    async function syncPrm4uCatalog() {
-      const { error } = await sb.functions.invoke('sync-prm4u-catalog');
+    async function syncPrm4uCatalog(overrideRate = null) {
+      const sel = document.getElementById('adm-usd-rate');
+      const rate = normalizeRatePreset(
+        overrideRate ?? sel?.value ?? localStorage.getItem(USD_RATE_STORAGE_KEY)
+      );
+      const { error } = await sb.functions.invoke('sync-prm4u-catalog', {
+        body: { usd_to_idr_rate: rate },
+      });
       if (error) return showToast('Sync gagal: ' + (error.message || 'cek Edge Function'), 'error');
-      showToast('Katalog PRM4U tersinkron.', 'success');
+      showToast(`Katalog PRM4U tersinkron (1 USD = Rp ${rate.toLocaleString('id-ID')}).`, 'success');
       await loadDashboard(false);
       await loadAdmin();
     }
