@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <title>sosmedia.digital — SMM Panel &amp; Auto Top-Up</title>
-  <link rel="icon" type="image/jpeg" href="/favicon.jpeg" />
-  <link rel="apple-touch-icon" href="/favicon.jpeg" />
-  <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#060B14" />
-  <script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-r3YksU4vQJ3oIexW"></script>
+  <title>sosmedia.digital — Dashboard &amp; Order SMM Otomatis</title>
+  <!-- Supabase JS v2 CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,7 +19,12 @@
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            navy: { 950: '#060B14', 900: '#0B1120', 800: '#111A2E', 700: '#1E293B' },
+            navy: {
+              950: '#060B14',
+              900: '#0B1120',
+              800: '#111A2E',
+              700: '#1E293B',
+            },
           },
         },
       },
@@ -33,14 +35,18 @@
     @media (max-width: 768px) { input, select, textarea { font-size: 16px !important; } }
     .overflow-x-auto { -webkit-overflow-scrolling: touch; }
     .break-anywhere { overflow-wrap: anywhere; word-break: break-word; }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0B1120; }
     ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     @keyframes slideUp { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
     .animate-toast { animation: toastIn 0.25s ease-out forwards; }
     @keyframes spinOnce { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -48,28 +54,9 @@
     @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .animate-marquee { display: flex; width: max-content; animation: marqueeScroll 26s linear infinite; }
     .animate-marquee:hover { animation-play-state: paused; }
-
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(-2deg); }
-    }
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes floatBtn {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-    .animate-float { animation: floatLogo 2.8s ease-in-out infinite; will-change: transform; }
-    .animate-float-card { animation: floatCard 4.2s ease-in-out infinite; will-change: transform; }
-    .animate-float-delay { animation: floatCard 4.8s ease-in-out 1.1s infinite; will-change: transform; }
-    .animate-float-btn { animation: floatBtn 3.2s ease-in-out infinite; will-change: transform; }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.24); }
-      50% { box-shadow: 0 0 22px 3px rgba(99, 102, 241, 0.45); }
-    }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    .animate-float { animation: floatY 3.2s ease-in-out infinite; }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.22); } 50% { box-shadow: 0 0 18px 2px rgba(99, 102, 241, 0.42); } }
     .animate-pulse-glow { animation: pulseGlow 2.8s ease-in-out infinite; }
 
     input, select, textarea { color-scheme: dark; }
@@ -82,131 +69,137 @@
 </head>
 <body class="bg-navy-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
 
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== VIEW 1: LANDING ==================== -->
-  <div id="landing-view" class="flex flex-col min-h-screen w-full overflow-x-hidden">
+  <!-- ==================== VIEW 1: PRE-LOGIN LANDING PAGE ==================== -->
+  <div id="landing-view" class="hidden flex-col min-h-screen w-full overflow-x-hidden">
     <header class="sticky top-0 z-30 bg-navy-950/90 backdrop-blur-md border-b border-slate-800/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-blue-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0 animate-float animate-pulse-glow">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
           </div>
-          <span class="font-bold text-base sm:text-lg tracking-tight text-white truncate">sosmedia<span class="text-indigo-400">.digital</span></span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-bold text-base sm:text-lg tracking-tight text-white truncate">sosmedia<span class="text-indigo-400">.digital</span></span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-medium text-emerald-300 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Otomatis 24/7
+            </span>
+          </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="openFaqModal()" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-semibold text-slate-200 cursor-pointer">FAQ</button>
-          <button type="button" onclick="focusLandingAuth('login')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700 text-xs font-semibold text-white cursor-pointer">Masuk</button>
-          <button type="button" onclick="focusLandingAuth('register')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-xs font-bold text-white cursor-pointer">Daftar Gratis</button>
+          <button type="button" onclick="refreshPage(this)" title="Perbarui Halaman" aria-label="Perbarui Halaman" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700/80 text-cyan-300 flex items-center justify-center transition-all cursor-pointer shrink-0">
+            <svg class="w-4 h-4 refresh-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+          </button>
+          <button type="button" onclick="openFaqModal()" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-semibold text-slate-200 transition-colors cursor-pointer">FAQ</button>
+          <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700 text-xs font-semibold text-white transition-all cursor-pointer">Masuk</button>
+          <button type="button" onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 transition-all cursor-pointer">Daftar Gratis</button>
         </div>
       </div>
     </header>
 
-    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-6 sm:gap-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section class="lg:col-span-7 relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-800 via-navy-900 to-indigo-950/80 border border-indigo-500/30 p-6 sm:p-8 shadow-2xl animate-float-card">
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col gap-6 sm:gap-8 overflow-x-hidden">
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-800 via-navy-900 to-indigo-950/80 border border-indigo-500/30 p-6 sm:p-10 text-center shadow-2xl">
+        <div class="pointer-events-none absolute -top-20 -left-20 w-56 h-56 rounded-full bg-indigo-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -right-20 w-56 h-56 rounded-full bg-emerald-500/15 blur-3xl"></div>
+        <div class="relative flex flex-col items-center">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-[11px] font-semibold text-indigo-300 mb-4">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Platform SMM Panel Otomatis 24/7
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Platform SMM Panel Otomatis #1 di Indonesia
           </span>
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            Tingkatkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-emerald-400">Followers, Likes &amp; Views</span> Otomatis
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight max-w-2xl">
+            Tingkatkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-400 to-emerald-400">Followers, Likes &amp; Views</span> Secara Otomatis
           </h1>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mt-3">
-            Deposit otomatis via Midtrans tanpa konfirmasi admin, katalog tersinkron langsung, dan pemrosesan pesanan instan.
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl mt-3">
+            <strong>sosmedia.digital</strong> adalah platform optimasi media sosial otomatis untuk kreator, online shop, dan agensi — tanpa password akun Anda.
           </p>
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mt-6 pt-5 border-t border-slate-700/60">
-            <div class="p-2.5 rounded-2xl bg-navy-950/60 border border-slate-800 text-center">
-              <div id="landing-service-count" class="text-base sm:text-xl font-extrabold text-white tabular-nums">—</div>
-              <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Total Layanan</div>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-navy-950/60 border border-slate-800 text-center">
-              <div class="text-base sm:text-xl font-extrabold text-emerald-400">24/7</div>
-              <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Proses Otomatis</div>
-            </div>
-            <div class="p-2.5 rounded-2xl bg-navy-950/60 border border-slate-800 text-center">
-              <div class="text-base sm:text-xl font-extrabold text-indigo-300">Instan</div>
-              <div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Midtrans Auto</div>
-            </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mt-6">
+            <button type="button" onclick="openAuthModal('register')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-sm shadow-lg shadow-emerald-500/25 cursor-pointer">Mulai Sekarang — Daftar Gratis</button>
+            <button type="button" onclick="openAuthModal('login')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-navy-800 border border-slate-600 text-white font-semibold text-sm cursor-pointer">Masuk ke Dashboard</button>
           </div>
-        </section>
-
-        <section id="landing-auth-card" class="lg:col-span-5 rounded-3xl bg-navy-900/95 border border-slate-700/80 p-5 sm:p-6 shadow-2xl animate-float-delay">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <div>
-              <h2 id="landing-auth-title" class="text-base sm:text-lg font-bold text-white">Masuk ke Akun</h2>
-              <p class="text-[11px] text-slate-400">Akses saldo, katalog, dan order otomatis</p>
-            </div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Supabase</span>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full max-w-lg mt-7 pt-6 border-t border-slate-700/60">
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-navy-950/60 border border-slate-800"><div id="landing-service-count" class="text-base sm:text-xl font-extrabold text-white tabular-nums">3.428+</div><div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Layanan Aktif</div></div>
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-navy-950/60 border border-slate-800"><div class="text-base sm:text-xl font-extrabold text-emerald-400">24/7</div><div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Proses Otomatis</div></div>
+            <div class="p-2.5 sm:p-3 rounded-2xl bg-navy-950/60 border border-slate-800"><div class="text-base sm:text-xl font-extrabold text-indigo-300">Instan</div><div class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Deposit Midtrans</div></div>
           </div>
-
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-navy-950 border border-slate-800 mb-4">
-            <button type="button" id="landing-tab-login" onclick="switchLandingAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">Masuk</button>
-            <button type="button" id="landing-tab-register" onclick="switchLandingAuthTab('register')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white cursor-pointer">Daftar</button>
-          </div>
-
-          <form id="landing-login-form" onsubmit="submitLogin(event, 'landing')" class="flex flex-col gap-3">
-            <input id="landing-login-email" type="email" required placeholder="Email akun" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-            <input id="landing-login-password" type="password" required minlength="8" placeholder="Password (min. 8 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-            <button type="submit" id="landing-login-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm cursor-pointer">Masuk Sekarang</button>
-          </form>
-
-          <form id="landing-register-form" onsubmit="submitRegister(event, 'landing')" class="hidden flex-col gap-3">
-            <input id="landing-reg-name" type="text" required placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-            <input id="landing-reg-email" type="email" required placeholder="Email akun" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-            <input id="landing-reg-password" type="password" required minlength="8" placeholder="Password (min. 8 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-            <button type="submit" id="landing-reg-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-sm cursor-pointer">Daftar Akun Baru</button>
-          </form>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <section class="relative overflow-hidden rounded-2xl bg-navy-900/90 border border-indigo-500/30 py-3 px-3 shadow-lg animate-pulse-glow">
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-navy-900 to-transparent z-10"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-navy-900 to-transparent z-10"></div>
         <div id="landing-social-ticker" class="animate-marquee items-center gap-3"></div>
       </section>
 
-      <section class="rounded-2xl bg-navy-900/80 border border-slate-800/90 p-3.5 sm:p-4 shadow-md animate-float-delay">
+      <section class="rounded-2xl bg-navy-900/80 border border-slate-800/90 p-3.5 sm:p-4 shadow-md">
         <div class="flex items-center justify-between gap-2 mb-2.5">
-          <h3 class="text-xs font-bold text-white">Metode Pembayaran Otomatis (Midtrans)</h3>
-          <span class="text-[10px] sm:text-[11px] font-medium text-emerald-400">Tanpa konfirmasi manual</span>
+          <div class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-4 rounded-full bg-amber-400 shrink-0"></span><h2 class="text-xs sm:text-sm font-bold text-white truncate">Pratinjau Layanan Unggulan</h2></div>
+          <button type="button" onclick="openAuthModal('register')" class="text-[11px] font-semibold text-indigo-300 cursor-pointer shrink-0">Daftar untuk Order →</button>
+        </div>
+        <div id="landing-featured-strip" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
+      <section class="rounded-2xl bg-navy-900/80 border border-slate-800/90 p-3.5 sm:p-4 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5">
+          <div class="flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-emerald-400"></span><h3 class="text-xs font-bold text-white">Metode Pembayaran Otomatis Tersedia</h3></div>
+          <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-medium text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Verifikasi Otomatis 24/7 via Midtrans</span>
         </div>
         <div id="landing-payment-logos" class="flex flex-wrap items-center gap-1.5 sm:gap-2"></div>
       </section>
 
-      <footer class="mt-auto pt-2 pb-16 text-center text-[11px] text-slate-500">© 2026 sosmedia.digital</footer>
+      <section class="rounded-2xl bg-navy-900/80 border border-slate-800/90 p-3.5 sm:p-4 shadow-md">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-4 rounded-full bg-amber-400 shrink-0"></span><h3 class="text-xs font-bold text-white truncate">Testimoni Pelanggan</h3><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/25 text-[10px] font-semibold text-amber-300 shrink-0">★ 4.9 / 5.0</span></div>
+          <button type="button" onclick="openFaqModal()" class="text-[11px] font-semibold text-indigo-300 cursor-pointer shrink-0">Info &amp; FAQ →</button>
+        </div>
+        <div id="landing-testimonials-strip" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
+      <footer class="mt-auto pt-2 pb-16 text-center text-[11px] text-slate-500">© 2026 sosmedia.digital • Platform SMM Panel Otomatis &amp; Deposit Midtrans</footer>
     </main>
   </div>
 
-  <!-- ==================== VIEW 2: DASHBOARD ==================== -->
-  <div id="dashboard-wrapper" class="hidden flex-col min-h-screen w-full overflow-x-hidden">
+  <!-- ==================== VIEW 2: DASHBOARD APP ==================== -->
+  <div id="dashboard-wrapper" class="flex flex-col min-h-screen w-full overflow-x-hidden">
     <header id="dashboard-header" class="sticky top-0 z-30 bg-navy-950/90 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 md:gap-4">
         <div class="order-1 flex items-center gap-2.5 min-w-0 shrink-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-blue-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0 animate-float animate-pulse-glow">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
           </div>
-          <span class="font-bold text-base sm:text-lg tracking-tight text-white whitespace-nowrap">sosmedia<span class="text-indigo-400">.digital</span></span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-bold text-base sm:text-lg tracking-tight text-white whitespace-nowrap">sosmedia<span class="text-indigo-400">.digital</span></span>
+            <span id="header-24h-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-medium text-emerald-300 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Otomatis 24/7
+            </span>
+          </div>
         </div>
 
         <div class="order-3 md:order-2 w-full md:w-auto flex justify-center md:justify-end md:ml-auto shrink-0">
-          <div class="w-full md:w-auto grid grid-cols-3 md:flex items-center bg-navy-900 border border-slate-700/80 rounded-xl p-1 md:p-0.5 text-[11px] font-semibold">
-            <button type="button" onclick="switchRole('member')" id="role-btn-member" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white cursor-pointer text-center">Member</button>
-            <button type="button" onclick="switchRole('reseller')" id="role-btn-reseller" class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer text-center">Reseller</button>
-            <button type="button" onclick="switchRole('admin')" id="role-btn-admin" class="hidden px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer text-center">Admin</button>
+          <div id="role-switcher-wrap" class="w-full md:w-auto grid grid-cols-3 md:flex items-center bg-navy-900 border border-slate-700/80 rounded-xl p-1 md:p-0.5 text-[11px] font-semibold">
+            <button type="button" onclick="switchRole('member')" id="role-btn-member" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white transition-all cursor-pointer text-center">Member</button>
+            <button type="button" onclick="switchRole('reseller')" id="role-btn-reseller" class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer text-center">Reseller</button>
+            <button type="button" onclick="switchRole('admin')" id="role-btn-admin" class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer text-center">Admin</button>
           </div>
         </div>
 
         <div class="order-2 md:order-3 flex items-center flex-nowrap gap-1.5 sm:gap-2 shrink-0">
-          <button id="header-admin-btn" type="button" onclick="switchRole('admin')" class="hidden px-2.5 h-8 sm:h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold items-center gap-1 cursor-pointer shrink-0">Dashboard Admin</button>
-          <button id="header-faq-btn" type="button" onclick="openFaqModal()" title="Info & FAQ" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-navy-800 border border-slate-700/80 text-indigo-300 flex items-center justify-center cursor-pointer shrink-0">?</button>
-          <button type="button" onclick="openAccountModal()" title="Pengaturan Akun" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-navy-800 border border-slate-700/80 text-emerald-300 flex items-center justify-center cursor-pointer shrink-0">⚙</button>
-          <button type="button" onclick="refreshPage(this)" title="Perbarui" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-navy-800 border border-slate-700/80 text-cyan-300 flex items-center justify-center cursor-pointer shrink-0">
+          <button id="header-faq-btn" type="button" onclick="openFaqModal()" title="Info & FAQ" aria-label="Info & FAQ" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-navy-800 border border-slate-700/80 text-indigo-300 flex items-center justify-center cursor-pointer shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" /></svg>
+          </button>
+          <button type="button" onclick="openAccountModal()" title="Pengaturan Akun" aria-label="Pengaturan Akun" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-navy-800 border border-slate-700/80 text-emerald-300 flex items-center justify-center cursor-pointer shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+          </button>
+          <button type="button" onclick="refreshPage(this)" title="Perbarui Halaman" aria-label="Perbarui Halaman" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-navy-800 border border-slate-700/80 text-cyan-300 flex items-center justify-center cursor-pointer shrink-0">
             <svg class="w-4 h-4 refresh-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
           </button>
-          <button type="button" onclick="openLogoutModal()" class="px-2.5 h-8 sm:h-9 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold cursor-pointer shrink-0">Keluar</button>
+          <button type="button" onclick="openLogoutModal()" title="Keluar" aria-label="Keluar" class="w-8 h-8 sm:w-auto sm:h-9 sm:px-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>
+            <span class="hidden sm:inline text-xs font-semibold">Keluar</span>
+          </button>
           <div onclick="openAccountModal()" class="hidden md:flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-navy-800 border border-slate-700/80 cursor-pointer shrink-0">
-            <div id="user-avatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-xs font-bold text-white">U</div>
+            <div id="user-avatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-xs font-bold text-white">M</div>
             <div class="leading-tight">
-              <div id="user-name-label" class="text-xs font-semibold text-white max-w-[110px] truncate">Akun</div>
+              <div id="user-display-name" class="text-xs font-semibold text-white">Sultan Digital</div>
               <div id="user-badge" class="text-[10px] text-indigo-300 font-medium">Member</div>
             </div>
           </div>
@@ -214,688 +207,1046 @@
       </div>
     </header>
 
-    <main id="dashboard-main" class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
+    <main id="dashboard-main" class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5 overflow-x-hidden">
       <!-- CLIENT VIEW -->
       <div id="client-view" class="flex flex-col gap-4 sm:gap-5 w-full min-w-0">
         <section class="relative overflow-hidden rounded-2xl bg-navy-900/90 border border-indigo-500/30 py-3 px-3 shadow-lg animate-pulse-glow">
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-navy-900 to-transparent z-10"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-navy-900 to-transparent z-10"></div>
           <div id="social-hero-ticker" class="animate-marquee items-center gap-3"></div>
         </section>
 
-        <section class="rounded-2xl bg-gradient-to-br from-navy-800 via-navy-900 to-indigo-950/60 border border-slate-700/80 p-4 sm:p-5 shadow-xl animate-float-card">
+        <section class="rounded-2xl bg-gradient-to-br from-navy-800 via-navy-900 to-indigo-950/60 border border-slate-700/80 p-4 sm:p-5 shadow-xl">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="flex items-center gap-2 mb-1">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
                 <span class="text-xs font-medium text-slate-400">Saldo Dompet Anda</span>
-                <span id="role-price-pill" class="text-[11px] text-indigo-300 font-medium bg-indigo-500/10 border border-indigo-500/25 px-2 py-0.5 rounded-full">Member</span>
+                <span id="role-price-pill" class="inline-flex items-center gap-1 text-[11px] text-indigo-300 font-medium bg-indigo-500/10 border border-indigo-500/25 px-2 py-0.5 rounded-full">Member</span>
+                <span id="sync-status-pill" class="inline-flex items-center gap-1 text-[10px] text-slate-400 bg-slate-800/80 border border-slate-700 px-2 py-0.5 rounded-full">Mode Demo</span>
               </div>
-              <div id="wallet-balance" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">Rp 0</div>
+              <div id="wallet-balance" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight tabular-nums">Rp 50.143</div>
             </div>
-            <button type="button" onclick="openDepositModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-sm cursor-pointer">+ Top Up Saldo</button>
+            <button type="button" onclick="openDepositModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-sm shadow-lg shadow-emerald-500/25 cursor-pointer flex items-center justify-center gap-2 shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+              <span>Top Up Saldo</span>
+            </button>
           </div>
           <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-4 pt-4 border-t border-slate-700/60">
-            <button type="button" onclick="openDrawer('orders')" class="p-2.5 rounded-xl bg-navy-900/90 border border-slate-700/70 text-left cursor-pointer">
-              <div class="text-[10px] sm:text-[11px] text-slate-400">Transaksi</div>
-              <div class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5"><span id="count-orders">0</span> →</div>
+            <button type="button" onclick="openDrawer('orders')" class="p-2.5 rounded-xl bg-navy-900/90 hover:bg-navy-800 border border-slate-700/70 text-left cursor-pointer min-w-0">
+              <div class="text-[10px] sm:text-[11px] text-slate-400 truncate">Transaksi</div>
+              <div class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5"><span id="count-orders">3</span> <span class="text-[10px] font-medium text-indigo-300">→</span></div>
             </button>
-            <button type="button" onclick="openDrawer('deposits')" class="p-2.5 rounded-xl bg-navy-900/90 border border-slate-700/70 text-left cursor-pointer">
-              <div class="text-[10px] sm:text-[11px] text-slate-400">Deposit</div>
-              <div class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5"><span id="count-deposits">0</span> →</div>
+            <button type="button" onclick="openDrawer('deposits')" class="p-2.5 rounded-xl bg-navy-900/90 hover:bg-navy-800 border border-slate-700/70 text-left cursor-pointer min-w-0">
+              <div class="text-[10px] sm:text-[11px] text-slate-400 truncate">Deposit</div>
+              <div class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5"><span id="count-deposits">4</span> <span class="text-[10px] font-medium text-emerald-300">→</span></div>
             </button>
-            <button type="button" onclick="openDrawer('ledger')" class="p-2.5 rounded-xl bg-navy-900/90 border border-slate-700/70 text-left cursor-pointer">
-              <div class="text-[10px] sm:text-[11px] text-slate-400">Mutasi Saldo</div>
-              <div class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5"><span id="count-ledger">0</span> →</div>
+            <button type="button" onclick="openDrawer('ledger')" class="p-2.5 rounded-xl bg-navy-900/90 hover:bg-navy-800 border border-slate-700/70 text-left cursor-pointer min-w-0">
+              <div class="text-[10px] sm:text-[11px] text-slate-400 truncate">Mutasi Saldo</div>
+              <div class="text-sm sm:text-base font-extrabold text-white tabular-nums mt-0.5"><span id="count-ledger">5</span> <span class="text-[10px] font-medium text-amber-300">→</span></div>
             </button>
           </div>
         </section>
 
-        <section id="join-reseller-banner" class="rounded-2xl bg-gradient-to-r from-emerald-950/70 via-navy-800 to-teal-950/70 border border-emerald-500/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-float-delay">
-          <div>
-            <h3 class="text-sm font-bold text-white">Ingin Harga Reseller Lebih Hemat?</h3>
-            <p class="text-xs text-slate-300">Ajukan upgrade tier Reseller untuk kebutuhan rutin maupun jual kembali.</p>
+        <section id="join-reseller-banner" class="rounded-2xl bg-gradient-to-r from-emerald-950/70 via-navy-800 to-teal-950/70 border border-emerald-500/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-0.5"><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">Peluang Usaha</span><h3 class="text-sm font-bold text-white truncate">Ingin Harga Lebih Hemat?</h3></div>
+            <p class="text-xs text-slate-300">Bergabung sebagai Reseller untuk mendapatkan harga khusus lebih hemat &amp; akses prioritas untuk dijual kembali.</p>
           </div>
-          <button type="button" onclick="openWhatsAppSupport('Join Reseller')" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-bold text-xs sm:text-sm cursor-pointer">Join Reseller</button>
+          <button type="button" onclick="openJoinReseller()" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs sm:text-sm cursor-pointer">Join Reseller</button>
+        </section>
+
+        <section class="rounded-2xl bg-navy-900/80 border border-slate-800/90 p-3.5 sm:p-4 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-4 rounded-full bg-amber-400 shrink-0"></span><h2 class="text-xs sm:text-sm font-bold text-white truncate">Katalog Unggulan</h2></div>
+            <button type="button" onclick="openCatalogModal()" class="text-[11px] font-semibold text-indigo-300 cursor-pointer shrink-0">Semua Layanan →</button>
+          </div>
+          <div id="featured-catalog-strip" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
         </section>
 
         <section class="rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4 sm:p-5 shadow-xl">
           <div class="flex items-center justify-between gap-2 mb-3.5">
-            <h2 class="text-base sm:text-lg font-bold text-white">Order Layanan Baru</h2>
-            <button type="button" onclick="syncOrderStatuses(true)" class="px-3 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-500/35 text-[11px] font-bold text-indigo-200 cursor-pointer">Cek Status Order</button>
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2"><span class="w-2 h-5 rounded-full bg-indigo-500"></span>Order Layanan Baru</h2>
+            <button type="button" onclick="openCatalogModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-500/35 text-[11px] font-bold text-indigo-200 cursor-pointer shrink-0">Semua Layanan / Lainnya</button>
           </div>
-
           <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3"></div>
-
           <div class="mb-3">
-            <input id="service-quick-search" type="text" oninput="renderServices()" placeholder="Cari layanan, kategori, atau ID..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm" />
+            <label for="service-quick-search" class="block text-xs font-medium text-slate-400 mb-1.5">Cari Cepat Layanan (Lintas Kategori)</label>
+            <div class="relative">
+              <input id="service-quick-search" type="text" oninput="onQuickSearchInput()" placeholder="Ketik layanan (mis: Spotify, Shopee, Discord, SP-1)..." class="w-full px-3.5 pr-16 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-indigo-500 outline-none text-white text-sm placeholder-slate-400" />
+              <button id="quick-search-clear" type="button" onclick="clearQuickSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg bg-slate-800 text-[10px] font-semibold text-slate-300 cursor-pointer">Reset</button>
+            </div>
+            <p id="quick-search-hint" class="hidden text-[11px] text-indigo-300 mt-1"></p>
           </div>
-
           <div class="mb-3">
-            <select id="service-select" onchange="onServiceChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm cursor-pointer"></select>
+            <label for="service-select" class="block text-xs font-medium text-slate-400 mb-1.5">Pilih Layanan</label>
+            <select id="service-select" onchange="onServiceChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-indigo-500 outline-none text-white text-sm cursor-pointer"></select>
           </div>
-
-          <div id="service-info" class="p-3 rounded-xl bg-navy-900/90 border border-slate-700/70 mb-3 text-xs text-slate-300"></div>
-
+          <div id="service-info" class="p-3 rounded-xl bg-navy-900/90 border border-slate-700/70 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
           <div class="mb-3">
-            <input id="order-target" type="text" oninput="previewTargetLink()" onblur="applyTargetLinkNormalization()" placeholder="Ketik @username atau paste link target" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white text-sm" />
+            <div class="flex items-center justify-between mb-1.5"><label for="order-target" class="text-xs font-medium text-slate-400">Target / Link</label><span class="text-[10px] text-emerald-400 font-medium">Auto-format https://</span></div>
+            <input id="order-target" type="text" oninput="previewTargetLink()" onblur="applyTargetLinkNormalization()" placeholder="Ketik @username atau paste link lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-indigo-500 outline-none text-white text-sm placeholder-slate-400" />
             <div id="target-link-preview" class="hidden mt-1.5 text-[11px] break-anywhere"></div>
           </div>
-
-          <div class="mb-4 flex flex-col sm:flex-row gap-2">
-            <input id="order-qty" type="number" min="1" value="100" oninput="calculateOrderTotal()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white font-semibold text-sm tabular-nums" />
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="addQty(100)" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold cursor-pointer">+100</button>
-              <button type="button" onclick="addQty(500)" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold cursor-pointer">+500</button>
-              <button type="button" onclick="addQty(1000)" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold cursor-pointer">+1.000</button>
+          <div class="mb-4">
+            <div class="flex items-center justify-between mb-1.5"><label for="order-qty" class="text-xs font-medium text-slate-400">Jumlah Pesanan</label><span id="qty-hint" class="text-[11px] text-slate-500">Min: 100 • Max: 50.000</span></div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="order-qty" type="number" min="10" value="1000" oninput="calculateOrderTotal()" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-indigo-500 outline-none text-white font-semibold text-sm tabular-nums" />
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="addQty(100)" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">+100</button>
+                <button type="button" onclick="addQty(500)" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">+500</button>
+                <button type="button" onclick="addQty(1000)" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">+1.000</button>
+              </div>
             </div>
           </div>
-
-          <div class="p-3.5 rounded-xl bg-indigo-950/35 border border-indigo-500/25 mb-4 flex items-center justify-between text-sm">
-            <span class="text-slate-300 font-medium">Total Harga</span>
-            <span id="order-total" class="text-lg font-extrabold text-white tabular-nums">Rp 0</span>
+          <div class="p-3.5 rounded-xl bg-indigo-950/35 border border-indigo-500/25 mb-4 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-sm"><span class="text-slate-300 font-medium">Total Harga</span><span id="order-total" class="text-lg font-extrabold text-white tabular-nums">Rp 0</span></div>
+            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-indigo-500/20"><span class="text-slate-400">Sisa Saldo Setelah Order</span><span id="order-remaining" class="font-bold text-emerald-400 tabular-nums">Rp 50.143</span></div>
           </div>
-
-          <button type="button" id="submit-order-btn" onclick="submitOrder()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold text-sm sm:text-base cursor-pointer">Pesan Sekarang</button>
+          <button id="order-submit-btn" type="button" onclick="submitOrder()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <span>Pesan Sekarang</span>
+          </button>
         </section>
 
-        <section class="rounded-2xl bg-navy-900/80 border border-slate-800/90 p-3.5 sm:p-4">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
-            <h3 class="text-xs font-bold text-white">Metode Pembayaran Otomatis (Midtrans)</h3>
-            <span class="text-[10px] sm:text-[11px] font-medium text-emerald-400">24/7 Otomatis</span>
+        <section class="rounded-2xl bg-navy-900/80 border border-slate-800/90 p-3.5 sm:p-4 shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5">
+            <div class="flex items-center gap-2"><span class="w-1.5 h-4 rounded-full bg-emerald-400"></span><h3 class="text-xs font-bold text-white">Metode Pembayaran Otomatis Tersedia</h3></div>
+            <span class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-medium text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Verifikasi Otomatis 24/7 via Midtrans</span>
           </div>
           <div id="payment-logos-footer" class="flex flex-wrap items-center gap-1.5 sm:gap-2"></div>
         </section>
+
+        <section class="rounded-2xl bg-navy-900/80 border border-slate-800/90 p-3.5 sm:p-4 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-4 rounded-full bg-amber-400 shrink-0"></span><h3 class="text-xs font-bold text-white truncate">Testimoni Pelanggan</h3><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/25 text-[10px] font-semibold text-amber-300 shrink-0">★ 4.9 / 5.0</span></div>
+            <button type="button" onclick="openFaqModal()" class="text-[11px] font-semibold text-indigo-300 cursor-pointer shrink-0">Info &amp; FAQ →</button>
+          </div>
+          <div id="testimonials-strip" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </section>
       </div>
 
-      <!-- ADMIN VIEW (ONLY FOR DB ADMIN) -->
+      <!-- ADMIN VIEW -->
       <div id="admin-view" class="hidden flex-col gap-4 w-full min-w-0">
-        <section class="rounded-2xl bg-navy-800/90 border border-amber-500/35 p-4 shadow-xl">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
-            <div>
-              <h1 class="text-base sm:text-lg font-bold text-white">Dashboard Khusus Admin</h1>
-              <p class="text-[11px] text-slate-400">Auto-sync cron jam 03:00 tetap aktif · Simpan Rate langsung sync harga</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="adm-usd-rate" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-semibold text-white cursor-pointer">
-                <option value="15000">1 USD = Rp 15.000</option>
-                <option value="15500">1 USD = Rp 15.500</option>
-                <option value="16000">1 USD = Rp 16.000</option>
-                <option value="16500">1 USD = Rp 16.500</option>
-                <option value="17000">1 USD = Rp 17.000</option>
-                <option value="17500">1 USD = Rp 17.500</option>
-                <option value="18000">1 USD = Rp 18.000</option>
-              </select>
-              <button type="button" onclick="saveUsdRateAndSync()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-navy-950 text-xs font-bold cursor-pointer">Simpan Rate</button>
-              <button type="button" onclick="syncPrm4uCatalog()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Sync Katalog</button>
-              <button type="button" onclick="switchRole('member')" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-semibold cursor-pointer">Mode User</button>
-            </div>
+        <section class="rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+            <div><h1 class="text-base sm:text-lg font-bold text-white flex items-center gap-2"><span class="w-2 h-5 rounded-full bg-amber-500"></span>Admin Panel sosmedia.digital</h1><p class="text-[11px] text-slate-400">Monitoring otomatis Midtrans, pesanan, user/reseller, dan konfigurasi markup</p></div>
+            <span class="self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-[11px] font-semibold text-amber-300">Super Admin</span>
           </div>
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-            <button type="button" onclick="switchAdminTab('summary')" id="adm-tab-summary" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-navy-950 cursor-pointer">Ringkasan</button>
-            <button type="button" onclick="switchAdminTab('deposits')" id="adm-tab-deposits" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-slate-300 border border-slate-700 cursor-pointer">Deposit</button>
-            <button type="button" onclick="switchAdminTab('orders')" id="adm-tab-orders" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-slate-300 border border-slate-700 cursor-pointer">Pesanan</button>
-            <button type="button" onclick="switchAdminTab('users')" id="adm-tab-users" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-slate-300 border border-slate-700 cursor-pointer">User &amp; Tier</button>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="switchAdminTab('summary')" id="adm-tab-summary" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-amber-500 text-navy-950 border-amber-400">Ringkasan</button>
+            <button type="button" onclick="switchAdminTab('deposits')" id="adm-tab-deposits" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-navy-900 text-slate-300 border-slate-700">Deposit</button>
+            <button type="button" onclick="switchAdminTab('orders')" id="adm-tab-orders" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-navy-900 text-slate-300 border-slate-700">Pesanan</button>
+            <button type="button" onclick="switchAdminTab('users')" id="adm-tab-users" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-navy-900 text-slate-300 border-slate-700">User &amp; Reseller</button>
+            <button type="button" onclick="switchAdminTab('settings')" id="adm-tab-settings" class="adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-navy-900 text-slate-300 border-slate-700">Pengaturan</button>
           </div>
         </section>
 
-        <section id="adm-panel-summary" class="adm-panel grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70"><div class="text-[11px] text-slate-400">Layanan Aktif</div><div id="adm-kpi-services" class="text-xl font-extrabold text-white mt-1 tabular-nums">0</div></div>
-          <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70"><div class="text-[11px] text-slate-400">Saldo Beredar</div><div id="adm-kpi-wallet" class="text-xl font-extrabold text-emerald-400 mt-1 tabular-nums">Rp 0</div></div>
-          <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70"><div class="text-[11px] text-slate-400">Total User</div><div id="adm-kpi-users" class="text-xl font-extrabold text-indigo-300 mt-1 tabular-nums">0</div></div>
-          <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70"><div class="text-[11px] text-slate-400">Total Order</div><div id="adm-kpi-orders" class="text-xl font-extrabold text-amber-400 mt-1 tabular-nums">0</div></div>
+        <section id="adm-panel-summary" class="adm-panel grid grid-cols-2 gap-3">
+          <div class="col-span-2 p-4 rounded-2xl bg-gradient-to-br from-navy-800 via-navy-800 to-indigo-950/60 border border-indigo-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-indigo-300 uppercase tracking-wider">Layanan Tersedia</div>
+              <div id="adm-kpi-services" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums mt-1">3.428</div>
+              <div id="adm-sync-time" class="text-[11px] text-slate-400 mt-1">Sinkron terakhir: Menunggu</div>
+            </div>
+            <button type="button" onclick="refreshPage()" class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">Muat Ulang Data</button>
+          </div>
+          <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70"><div class="text-[11px] text-slate-400">Deposit Sukses</div><div id="adm-kpi-deposit" class="text-xl font-extrabold text-emerald-400 mt-1 tabular-nums">2 Trx</div></div>
+          <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70"><div class="text-[11px] text-slate-400">Total User</div><div id="adm-kpi-users" class="text-xl font-extrabold text-indigo-300 mt-1 tabular-nums">4 User</div></div>
+          <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70"><div class="text-[11px] text-slate-400">Order Pending</div><div id="adm-kpi-pending" class="text-xl font-extrabold text-amber-400 mt-1 tabular-nums">1 Order</div></div>
         </section>
 
-        <section id="adm-panel-deposits" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4"><div id="adm-deposits-list" class="flex flex-col gap-2.5 max-h-[420px] overflow-y-auto"></div></section>
-        <section id="adm-panel-orders" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4"><div id="adm-orders-list" class="flex flex-col gap-2.5 max-h-[420px] overflow-y-auto"></div></section>
-        <section id="adm-panel-users" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4"><div id="adm-users-list" class="flex flex-col gap-2.5 max-h-[420px] overflow-y-auto"></div></section>
+        <section id="adm-panel-deposits" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-3"><h2 class="text-sm font-bold text-white">Monitoring Deposit</h2><select id="adm-dep-filter" onchange="renderAdminDeposits()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200"><option value="ALL">Semua</option><option value="APPROVED">APPROVED</option><option value="PENDING">PENDING</option><option value="REJECTED">REJECTED</option></select></div>
+          <div id="adm-deposits-list" class="flex flex-col gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+        </section>
+        <section id="adm-panel-orders" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-3"><h2 class="text-sm font-bold text-white">Daftar Order</h2><select id="adm-ord-filter" onchange="renderAdminOrders()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200"><option value="ALL">Semua</option><option value="COMPLETED">COMPLETED</option><option value="PROCESSING">PROCESSING</option><option value="CANCELLED">CANCELLED</option></select></div>
+          <div id="adm-orders-list" class="flex flex-col gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+        </section>
+        <section id="adm-panel-users" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4 shadow-xl">
+          <h2 class="text-sm font-bold text-white mb-3">Manajemen User &amp; Reseller</h2>
+          <div id="adm-users-list" class="flex flex-col gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+        </section>
+        <section id="adm-panel-settings" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4 sm:p-5 shadow-xl">
+          <h2 class="text-sm font-bold text-white mb-3">Pengaturan Harga &amp; Markup (Tampilan)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+            <div><label class="block text-xs text-slate-400 mb-1">Kurs USD → IDR</label><input id="cfg-usd-rate" type="number" value="16200" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm" /></div>
+            <div><label class="block text-xs text-slate-400 mb-1">Markup Member (%)</label><input id="cfg-markup-member" type="number" value="50" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm" /></div>
+            <div><label class="block text-xs text-slate-400 mb-1">Markup Reseller (%)</label><input id="cfg-markup-reseller" type="number" value="20" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm" /></div>
+            <div><label class="block text-xs text-slate-400 mb-1">Markup Child Panel (%)</label><input id="cfg-markup-child" type="number" value="10" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm" /></div>
+          </div>
+          <button type="button" onclick="saveSettings()" class="px-6 py-2.5 rounded-xl bg-amber-500 text-navy-950 font-bold text-sm cursor-pointer">Simpan Pengaturan</button>
+        </section>
       </div>
+
+      <footer class="mt-auto pt-2 pb-16 text-center text-[11px] text-slate-500">© 2026 sosmedia.digital • Sistem Order &amp; Deposit Otomatis Midtrans</footer>
     </main>
   </div>
 
   <!-- DRAWER RIWAYAT -->
-  <div id="drawer-overlay" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target.id==='drawer-overlay')closeDrawer()">
-    <div class="animate-slide-up w-full sm:max-w-2xl max-h-[88vh] bg-navy-900 border border-slate-700/80 rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-800 bg-navy-800/80 flex items-center justify-between">
-        <div><h3 id="drawer-title" class="text-base font-bold text-white">Riwayat</h3><p id="drawer-subtitle" class="text-[11px] text-slate-400">Aktivitas akun</p></div>
-        <button type="button" onclick="closeDrawer()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-200 cursor-pointer">Tutup</button>
+  <div id="drawer-overlay" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in" onclick="closeDrawerOnBackdrop(event)">
+    <div class="animate-slide-up w-full sm:max-w-2xl max-h-[88vh] bg-navy-900 border border-slate-700/80 rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 bg-navy-800/80 flex items-center justify-between gap-3">
+        <div><h3 id="drawer-title" class="text-base font-bold text-white">Riwayat</h3><p id="drawer-subtitle" class="text-[11px] text-slate-400">Detail aktivitas akun</p></div>
+        <button type="button" onclick="closeDrawer()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">✕</button>
+      </div>
+      <div class="px-5 py-3 border-b border-slate-800/80 flex flex-col sm:flex-row gap-2">
+        <input id="drawer-search" type="text" oninput="renderDrawerContent()" placeholder="Cari Ref, ID, atau keterangan..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white" />
+        <select id="drawer-filter" onchange="renderDrawerContent()" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-slate-200"></select>
       </div>
       <div id="drawer-list" class="p-4 sm:p-5 overflow-y-auto flex-1 flex flex-col gap-2.5"></div>
     </div>
   </div>
 
-  <!-- MODAL DEPOSIT MIDTRANS -->
-  <div id="deposit-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target.id==='deposit-modal')closeDepositModal()">
-    <div class="animate-slide-up w-full sm:max-w-md bg-navy-900 border border-slate-700/80 rounded-t-3xl sm:rounded-2xl overflow-hidden">
+  <!-- MODAL TOP UP DEPOSIT -->
+  <div id="deposit-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in" onclick="closeDepositOnBackdrop(event)">
+    <div class="animate-slide-up w-full sm:max-w-md bg-navy-900 border border-slate-700/80 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-800 bg-navy-800/70 flex items-center justify-between">
-        <div><h3 class="text-base font-bold text-white">Top Up Saldo Otomatis</h3><p class="text-[11px] text-slate-400">QRIS, GoPay, ShopeePay &amp; VA via Midtrans</p></div>
-        <button type="button" onclick="closeDepositModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-200 cursor-pointer">Tutup</button>
+        <div><h3 class="text-base font-bold text-white">Top Up Saldo Otomatis</h3><p class="text-[11px] text-slate-400">Tanpa kode unik &amp; tanpa konfirmasi admin</p></div>
+        <button type="button" onclick="closeDepositModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">✕</button>
       </div>
       <div class="p-5 flex flex-col gap-4">
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="selectAmount(10000)" class="py-2.5 rounded-xl border border-slate-700 bg-navy-800 text-xs font-semibold cursor-pointer">Rp 10.000</button>
-          <button type="button" onclick="selectAmount(25000)" class="py-2.5 rounded-xl border border-slate-700 bg-navy-800 text-xs font-semibold cursor-pointer">Rp 25.000</button>
-          <button type="button" onclick="selectAmount(50000)" class="py-2.5 rounded-xl border border-slate-700 bg-navy-800 text-xs font-semibold cursor-pointer">Rp 50.000</button>
-          <button type="button" onclick="selectAmount(100000)" class="py-2.5 rounded-xl border border-slate-700 bg-navy-800 text-xs font-semibold cursor-pointer">Rp 100.000</button>
+          <button type="button" onclick="selectAmount(10000, this)" class="preset-btn py-2.5 rounded-xl border border-slate-700 bg-navy-800 text-slate-200 font-semibold text-xs cursor-pointer">Rp 10.000</button>
+          <button type="button" onclick="selectAmount(25000, this)" class="preset-btn py-2.5 rounded-xl border border-slate-700 bg-navy-800 text-slate-200 font-semibold text-xs cursor-pointer">Rp 25.000</button>
+          <button type="button" onclick="selectAmount(50000, this)" class="preset-btn py-2.5 rounded-xl border border-emerald-500/60 bg-emerald-500/15 text-emerald-200 font-semibold text-xs cursor-pointer">Rp 50.000</button>
+          <button type="button" onclick="selectAmount(100000, this)" class="preset-btn py-2.5 rounded-xl border border-slate-700 bg-navy-800 text-slate-200 font-semibold text-xs cursor-pointer">Rp 100.000</button>
         </div>
-        <input id="deposit-amount" type="number" min="10000" value="25000" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm tabular-nums" />
-        <button type="button" id="pay-midtrans-btn" onclick="payWithMidtrans()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-sm cursor-pointer">Bayar Otomatis (Midtrans)</button>
+        <input id="deposit-amount" type="number" min="10000" value="50000" oninput="clearPresetHighlight()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm" />
+        <div id="payment-logos-modal" class="flex flex-wrap items-center gap-1.5"></div>
+        <button type="button" onclick="handleDepositSubmit()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-sm cursor-pointer">Bayar Sekarang (Midtrans)</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL ACCOUNT & LOGOUT -->
-  <div id="account-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target.id==='account-modal')closeAccountModal()">
-    <div class="animate-slide-up w-full sm:max-w-md bg-navy-900 border border-slate-700/80 rounded-t-3xl sm:rounded-2xl p-5 flex flex-col gap-3">
-      <div class="flex items-center justify-between"><h3 class="text-base font-bold text-white">Ubah Password</h3><button type="button" onclick="closeAccountModal()" class="text-xs text-slate-400 cursor-pointer">Tutup</button></div>
-      <form onsubmit="submitPasswordChange(event)" class="flex flex-col gap-3">
-        <input id="pw-new" type="password" minlength="8" required placeholder="Password baru (min. 8 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-        <input id="pw-confirm" type="password" minlength="8" required placeholder="Konfirmasi password baru" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm cursor-pointer">Simpan Password</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="logout-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="animate-slide-up w-full max-w-sm bg-navy-900 border border-slate-700/80 rounded-2xl p-6 text-center">
-      <h3 class="text-lg font-bold text-white mb-2">Keluar dari Akun?</h3>
-      <div class="flex gap-2.5 mt-4">
-        <button type="button" onclick="closeLogoutModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-sm font-semibold cursor-pointer">Batal</button>
-        <button type="button" onclick="confirmLogout()" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-bold cursor-pointer">Ya, Keluar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL AUTH (CADANGAN) -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target.id==='auth-modal')closeAuthModal()">
-    <div class="animate-slide-up w-full sm:max-w-md bg-navy-900 border border-slate-700/80 rounded-t-3xl sm:rounded-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-800 bg-navy-800/80 flex items-center justify-between">
-        <h3 id="auth-modal-title" class="text-base font-bold text-white">Masuk ke sosmedia.digital</h3>
-        <button type="button" onclick="closeAuthModal()" class="text-xs text-slate-400 cursor-pointer">Tutup</button>
-      </div>
-      <div class="p-5 flex flex-col gap-3">
-        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-navy-950 border border-slate-800">
-          <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">Masuk</button>
-          <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 cursor-pointer">Daftar</button>
-        </div>
-        <form id="auth-login-form" onsubmit="submitLogin(event, 'modal')" class="flex flex-col gap-3">
-          <input id="login-email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-          <input id="login-password" type="password" required minlength="8" placeholder="Password (min. 8 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm cursor-pointer">Masuk</button>
-        </form>
-        <form id="auth-register-form" onsubmit="submitRegister(event, 'modal')" class="hidden flex-col gap-3">
-          <input id="reg-name" type="text" required placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-          <input id="reg-email" type="email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-          <input id="reg-password" type="password" required minlength="8" placeholder="Password (min. 8 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
-          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm cursor-pointer">Daftar Akun</button>
-        </form>
-      </div>
+  <!-- MODAL STATUS PEMBAYARAN -->
+  <div id="payment-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+    <div class="animate-slide-up w-full max-w-sm bg-navy-900 border border-slate-700 rounded-2xl p-6 text-center shadow-2xl">
+      <div id="pay-modal-icon" class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center"></div>
+      <h3 id="pay-modal-title" class="text-lg font-bold text-white mb-1">Memproses...</h3>
+      <p id="pay-modal-desc" class="text-xs sm:text-sm text-slate-400 mb-5"></p>
+      <button id="pay-modal-close" type="button" onclick="closePaymentModal()" class="hidden w-full py-2.5 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm cursor-pointer">Selesai</button>
     </div>
   </div>
 
   <!-- MODAL FAQ -->
-  <div id="faq-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target.id==='faq-modal')closeFaqModal()">
-    <div class="animate-slide-up w-full sm:max-w-lg bg-navy-900 border border-slate-700/80 rounded-t-3xl sm:rounded-2xl p-5 flex flex-col gap-3">
-      <div class="flex items-center justify-between"><h3 class="text-base font-bold text-white">Info &amp; FAQ</h3><button type="button" onclick="closeFaqModal()" class="text-xs text-slate-400 cursor-pointer">Tutup</button></div>
-      <div class="text-xs text-slate-300 space-y-2">
-        <p><b>Deposit:</b> Otomatis via Midtrans tanpa konfirmasi admin.</p>
-        <p><b>Target Order:</b> Masukkan @username atau link publik, otomatis dirapikan.</p>
+  <div id="faq-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in" onclick="closeFaqOnBackdrop(event)">
+    <div class="animate-slide-up w-full sm:max-w-lg max-h-[88vh] bg-navy-900 border border-slate-700 rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 bg-navy-800/70 flex items-center justify-between"><h3 class="text-base font-bold text-white">Info &amp; FAQ</h3><button type="button" onclick="closeFaqModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">✕</button></div>
+      <div id="faq-list" class="p-4 sm:p-5 overflow-y-auto flex-1 flex flex-col gap-2.5"></div>
+      <div class="px-5 py-3.5 border-t border-slate-800 bg-navy-800/60 flex items-center justify-end gap-2">
+        <button type="button" onclick="openWhatsAppSupport('Info & FAQ')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">Hubungi Support</button>
+        <button type="button" onclick="openJoinReseller()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-navy-950 font-bold text-xs cursor-pointer">Join Reseller</button>
       </div>
-      <button type="button" onclick="openWhatsAppSupport('FAQ')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs cursor-pointer">Hubungi WhatsApp Support</button>
     </div>
   </div>
 
-  <button type="button" onclick="openWhatsAppSupport('Bantuan')" class="fixed bottom-5 right-4 sm:right-6 z-30 px-4 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-xs sm:text-sm shadow-xl cursor-pointer animate-float-btn">Butuh Bantuan</button>
+  <!-- MODAL AKUN -->
+  <div id="account-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in" onclick="closeAccountOnBackdrop(event)">
+    <div class="animate-slide-up w-full sm:max-w-md bg-navy-900 border border-slate-700 rounded-t-3xl sm:rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 bg-navy-800/70 flex items-center justify-between"><h3 class="text-base font-bold text-white">Pengaturan Akun</h3><button type="button" onclick="closeAccountModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">✕</button></div>
+      <div class="p-5 flex flex-col gap-4">
+        <div class="p-3.5 rounded-xl bg-navy-800 border border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-3 min-w-0"><div id="acc-avatar" class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-white">M</div><div class="min-w-0"><div id="acc-display-name" class="text-sm font-bold text-white truncate">Sultan Digital</div><div id="acc-email" class="text-[11px] text-slate-400 truncate">sultan@sosmedia.digital</div></div></div>
+          <span id="acc-role-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Member</span>
+        </div>
+        <form id="change-password-form" onsubmit="submitPasswordChange(event)" class="flex flex-col gap-3">
+          <input id="pw-new" type="password" placeholder="Password Baru (Min. 6 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <input id="pw-confirm" type="password" placeholder="Konfirmasi Password Baru" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm cursor-pointer">Simpan Password Baru</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGOUT -->
+  <div id="logout-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in" onclick="closeLogoutOnBackdrop(event)">
+    <div class="animate-slide-up w-full max-w-sm bg-navy-900 border border-slate-700 rounded-2xl p-6 text-center shadow-2xl">
+      <h3 class="text-lg font-bold text-white mb-1">Keluar dari Akun?</h3>
+      <p class="text-xs text-slate-400 mb-5">Sesi Anda akan diakhiri agar dapat masuk kembali dengan akun lain.</p>
+      <div class="flex gap-2.5"><button type="button" onclick="closeLogoutModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 text-slate-200 font-semibold text-sm cursor-pointer">Batal</button><button type="button" onclick="confirmLogout()" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white font-bold text-sm cursor-pointer">Ya, Keluar</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL AUTH -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in" onclick="closeAuthOnBackdrop(event)">
+    <div class="animate-slide-up w-full sm:max-w-md bg-navy-900 border border-slate-700 rounded-t-3xl sm:rounded-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 bg-navy-800/80 flex items-center justify-between"><h3 id="auth-modal-title" class="text-base font-bold text-white">Masuk ke sosmedia.digital</h3><button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">✕</button></div>
+      <div class="px-5 pt-4"><div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-navy-950 border border-slate-800"><button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">Masuk</button><button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 cursor-pointer">Daftar Akun</button></div></div>
+      <div class="p-5">
+        <form id="auth-login-form" onsubmit="submitLogin(event)" class="flex flex-col gap-3">
+          <input id="login-email" type="email" placeholder="Email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <input id="login-password" type="password" placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="loginAsDemo('member')" class="py-2 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-[11px] font-bold text-indigo-300 cursor-pointer">Demo Member</button>
+            <button type="button" onclick="loginAsDemo('reseller')" class="py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 cursor-pointer">Demo Reseller</button>
+            <button type="button" onclick="loginAsDemo('admin')" class="py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-300 cursor-pointer">Demo Admin</button>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold text-sm cursor-pointer">Masuk ke Dashboard</button>
+        </form>
+        <form id="auth-register-form" onsubmit="submitRegister(event)" class="hidden flex-col gap-3">
+          <input id="reg-name" type="text" placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <input id="reg-email" type="email" placeholder="Email Aktif" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <input id="reg-phone" type="tel" placeholder="Nomor WhatsApp" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <input id="reg-password" type="password" placeholder="Password (Min. 6 karakter)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <input id="reg-confirm" type="password" placeholder="Konfirmasi Password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+          <label class="flex items-start gap-2 text-[11px] text-slate-300"><input id="reg-agree" type="checkbox" class="mt-0.5 accent-emerald-500" /><span>Saya menyetujui Syarat &amp; Ketentuan sosmedia.digital.</span></label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm cursor-pointer">Daftar Akun Gratis</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SEMUA LAYANAN -->
+  <div id="catalog-modal" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in" onclick="closeCatalogOnBackdrop(event)">
+    <div class="animate-slide-up w-full sm:max-w-3xl max-h-[90vh] bg-navy-900 border border-slate-700 rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 bg-navy-800/80 flex items-center justify-between"><div class="flex items-center gap-2"><h3 class="text-base font-bold text-white">Semua Layanan &amp; Lainnya</h3><span id="catalog-role-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/15 text-indigo-300">Member</span></div><button type="button" onclick="closeCatalogModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 cursor-pointer">✕</button></div>
+      <div class="px-5 py-3 border-b border-slate-800 flex flex-col gap-2">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="catalog-search-input" type="text" oninput="renderCatalogModalList()" placeholder="Cari layanan, platform, atau ID..." class="flex-1 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white" />
+          <select id="catalog-sort-select" onchange="renderCatalogModalList()" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-slate-200"><option value="popular">Urutkan: Terpopuler</option><option value="price_asc">Harga Termurah</option><option value="price_desc">Harga Termahal</option></select>
+        </div>
+        <div id="catalog-filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      </div>
+      <div class="px-5 py-2 text-[11px] text-slate-400">Menampilkan <b id="catalog-result-count" class="text-white">0</b> layanan</div>
+      <div id="catalog-modal-list" class="p-4 sm:p-5 overflow-y-auto flex-1 flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING SUPPORT -->
+  <button id="floating-support-btn" type="button" onclick="openWhatsAppSupport('Bantuan Umum')" class="fixed bottom-5 right-4 sm:right-6 z-30 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-navy-950 font-bold text-xs sm:text-sm shadow-xl shadow-emerald-500/30 border border-emerald-300/50 cursor-pointer">
+    <span>Butuh Bantuan</span>
+  </button>
 
   <script>
-    const SUPABASE_URL = 'https://dlshoadpiaivlnuuxrsk.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_yTrRQ6L47CdhV-ZA-pff5g_Zi0c1YK1';
-    const WA_NUMBER = '6289671206291';
-    const USD_RATE_PRESETS = [15000, 15500, 16000, 16500, 17000, 17500, 18000];
-    const USD_RATE_STORAGE_KEY = 'sosmedia_usd_to_idr_rate';
+    // ==================== 1. KONFIGURASI SUPABASE (ISI DARI WEB LAMA) ====================
+    const SB_CFG = {
+      url: '', // <-- tempel SUPABASE_URL kamu di sini
+      anonKey: '', // <-- tempel SUPABASE_ANON_KEY kamu di sini
+      waNumber: '6289671206291',
+      tables: {
+        profiles: 'profiles',
+        wallets: 'wallets',
+        services: 'services',
+        orders: 'orders',
+        deposits: 'deposits',
+        ledger: 'wallet_ledger',
+      },
+      rpcs: {
+        createOrder: 'create_order_with_wallet',
+      },
+      functions: {
+        placeOrderProvider: 'place-prm4u-order',
+        createDeposit: null, // isi jika ada Edge Function deposit Midtrans
+      },
+    };
 
-    const money = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(n) || 0);
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const client = (() => {
+      const sbLib = window.supabase;
+      if (!SB_CFG.url || !SB_CFG.anonKey || !sbLib || typeof sbLib.createClient !== 'function') return null;
+      const c = sbLib.createClient(SB_CFG.url, SB_CFG.anonKey, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      });
+      window.sb = c;
+      return c;
+    })();
 
-    const paymentMethods = ['QRIS', 'GoPay', 'ShopeePay', 'DANA', 'OVO', 'Mandiri VA', 'BNI VA', 'BRI VA', 'Permata VA', 'CIMB Niaga'];
-    const tickerItems = ['Instagram', 'TikTok', 'YouTube', 'Telegram', 'Facebook', 'X / Twitter', 'Shopee', 'Spotify', 'Discord'];
-    const categories = ['ALL', 'Instagram', 'TikTok', 'YouTube', 'Telegram', 'Facebook', 'X', 'Lainnya'];
+    const withTimeout = (promise, ms = 15000) =>
+      Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Koneksi timeout. Silakan coba lagi.')), ms)),
+      ]);
 
-    let sb = null, user = null, activeUserId = null, dbRole = 'member', viewRole = 'member', roleChannel = null;
-    let balance = 0, services = [], orders = [], deposits = [], ledger = [], activeCategory = 'ALL', activeDrawer = 'orders';
+    // ==================== 2. STATE & DATA DEMO (FALLBACK) ====================
+    let currentUser = null;
+    let currentRole = 'member';
+    let isCurrentAdmin = false;
+    let balance = 50143;
+    let activeTab = null;
+    let activeCategory = 'Instagram';
+    let catalogModalCategory = 'Semua';
 
-    function showToast(msg, type = 'success') {
-      const box = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = `animate-toast pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium ${type === 'error' ? 'bg-rose-950/95 border-rose-500/40 text-rose-200' : 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200'}`;
-      el.innerHTML = msg;
-      box.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
-    }
+    const settings = { usdRate: 16200, markupMember: 50, markupReseller: 20, markupChild: 10 };
 
-    function openWhatsAppSupport(topic) {
-      const tag = user ? ` (${user.email})` : '';
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo Admin sosmedia.digital${tag}, bantuan ${topic}.`)}`, '_blank', 'noopener,noreferrer');
-    }
+    const deposits = [
+      { id: 'DEP-1798096650216-253', amount: 50000, status: 'APPROVED', method: 'QRIS Midtrans', date: '24/12/2026, 14.17.05' },
+      { id: 'DEP-1798095120441-108', amount: 25000, status: 'APPROVED', method: 'GoPay Midtrans', date: '23/12/2026, 19.42.10' },
+      { id: 'DEP-1798092004112-877', amount: 100000, status: 'PENDING', method: 'Mandiri VA', date: '22/12/2026, 10.15.33' },
+      { id: 'DEP-1798089112004-419', amount: 15000, status: 'REJECTED', method: 'QRIS Midtrans', date: '21/12/2026, 08.05.49' },
+    ];
+    const orders = [
+      { id: '36018421', service: 'Instagram Followers HQ [Refill 30H]', target: 'https://instagram.com/tokosultan.id', qty: 1000, price: 22500, status: 'COMPLETED', date: '24/12/2026, 15.02.11' },
+      { id: '36018310', service: 'TikTok Views FYP [Super Cepat]', target: 'https://vt.tiktok.com/ZS2k9xQ1', qty: 5000, price: 9000, status: 'PROCESSING', date: '24/12/2026, 13.45.20' },
+      { id: '36017988', service: 'YouTube Views High Retention', target: 'https://youtube.com/watch?v=dQw4w9', qty: 1000, price: 27000, status: 'COMPLETED', date: '22/12/2026, 21.18.04' },
+    ];
+    const ledger = [
+      { id: 'LDG-9021', type: 'DEBIT', amount: 22500, desc: 'Order Instagram (#36018421)', date: '24/12/2026, 15.02.11' },
+      { id: 'LDG-9018', type: 'CREDIT', amount: 50000, desc: 'Deposit Midtrans #DEP-1798096650216-253', date: '24/12/2026, 14.17.05' },
+      { id: 'LDG-8995', type: 'DEBIT', amount: 9000, desc: 'Order TikTok (#36018310)', date: '24/12/2026, 13.45.20' },
+      { id: 'LDG-8950', type: 'CREDIT', amount: 25000, desc: 'Deposit Midtrans #DEP-1798095120441-108', date: '23/12/2026, 19.42.10' },
+      { id: 'LDG-8912', type: 'DEBIT', amount: 27000, desc: 'Order YouTube (#36017988)', date: '22/12/2026, 21.18.04' },
+    ];
+    const users = [
+      { id: 'USR-01', name: 'Sultan Digital', email: 'sultan@sosmedia.digital', role: 'Reseller', balance: 50143 },
+      { id: 'USR-02', name: 'Nadia Akhz', email: 'nadia@gmail.com', role: 'Member', balance: 9857 },
+      { id: 'USR-03', name: 'Raka Pratama', email: 'raka.smm@gmail.com', role: 'Reseller', balance: 125000 },
+      { id: 'USR-04', name: 'Budi Santoso', email: 'budi@yahoo.com', role: 'Member', balance: 1114 },
+    ];
 
+    let catalog = {
+      Instagram: [
+        { id: 'IG-1', name: 'Instagram Followers HQ [Refill 30H]', baseUsd: 0.92, priceIdr: null, min: 100, max: 50000, speed: 'Cepat', refill: 'Refill 30H', placeholder: 'https://instagram.com/username' },
+        { id: 'IG-2', name: 'Instagram Likes Real [Instan]', baseUsd: 0.25, priceIdr: null, min: 50, max: 20000, speed: 'Instan', refill: 'No Refill', placeholder: 'https://instagram.com/p/xxxxx' },
+        { id: 'IG-3', name: 'Instagram Reels Views [Super Fast]', baseUsd: 0.08, priceIdr: null, min: 100, max: 500000, speed: 'Instan', refill: 'No Refill', placeholder: 'https://instagram.com/reel/xxxxx' },
+      ],
+      TikTok: [
+        { id: 'TT-1', name: 'TikTok Followers Real [Refill 30H]', baseUsd: 1.15, priceIdr: null, min: 100, max: 30000, speed: 'Sedang', refill: 'Refill 30H', placeholder: 'https://tiktok.com/@username' },
+        { id: 'TT-2', name: 'TikTok Likes [Instan]', baseUsd: 0.30, priceIdr: null, min: 50, max: 50000, speed: 'Instan', refill: 'No Refill', placeholder: 'https://vt.tiktok.com/xxxxx' },
+        { id: 'TT-3', name: 'TikTok Views FYP [Super Cepat]', baseUsd: 0.07, priceIdr: null, min: 100, max: 1000000, speed: 'Instan', refill: 'No Refill', placeholder: 'https://vt.tiktok.com/xxxxx' },
+      ],
+      YouTube: [
+        { id: 'YT-1', name: 'YouTube Views High Retention', baseUsd: 1.10, priceIdr: null, min: 500, max: 100000, speed: 'Stabil', refill: 'Refill 30H', placeholder: 'https://youtube.com/watch?v=xxxxx' },
+        { id: 'YT-2', name: 'YouTube Subscribers [Non-Drop]', baseUsd: 4.50, priceIdr: null, min: 100, max: 10000, speed: 'Bertahap', refill: 'Refill 30H', placeholder: 'https://youtube.com/@channel' },
+      ],
+      Telegram: [
+        { id: 'TG-1', name: 'Telegram Channel Members [Global]', baseUsd: 0.85, priceIdr: null, min: 100, max: 50000, speed: 'Cepat', refill: 'Refill 30H', placeholder: 'https://t.me/namachannel' },
+        { id: 'TG-2', name: 'Telegram Post Views [Instan]', baseUsd: 0.05, priceIdr: null, min: 100, max: 500000, speed: 'Instan', refill: 'No Refill', placeholder: 'https://t.me/namachannel/123' },
+      ],
+      Facebook: [{ id: 'FB-1', name: 'Facebook Page Followers [HQ]', baseUsd: 1.05, priceIdr: null, min: 100, max: 50000, speed: 'Sedang', refill: 'Refill 30H', placeholder: 'https://facebook.com/namapage' }],
+      X: [
+        { id: 'X-1', name: 'X / Twitter Followers [Global]', baseUsd: 1.40, priceIdr: null, min: 100, max: 20000, speed: 'Cepat', refill: 'Refill 30H', placeholder: 'https://x.com/username' },
+        { id: 'X-2', name: 'X / Twitter Likes & Repost [Instan]', baseUsd: 0.45, priceIdr: null, min: 50, max: 25000, speed: 'Instan', refill: 'No Refill', placeholder: 'https://x.com/username/status/123' },
+      ],
+      'Shopee/Lainnya': [
+        { id: 'SH-1', name: 'Shopee Followers Toko Indonesia', baseUsd: 0.95, priceIdr: null, min: 100, max: 20000, speed: 'Cepat', refill: 'Refill 30H', placeholder: 'https://shopee.co.id/namatoko' },
+        { id: 'SP-1', name: 'Spotify Plays Track / Podcast [Global]', baseUsd: 0.35, priceIdr: null, min: 500, max: 500000, speed: 'Cepat', refill: 'Refill 30H', placeholder: 'https://open.spotify.com/track/xxxxx' },
+        { id: 'DC-1', name: 'Discord Server Members [Offline]', baseUsd: 1.60, priceIdr: null, min: 100, max: 25000, speed: 'Cepat', refill: 'Refill 30H', placeholder: 'https://discord.gg/invitecode' },
+      ],
+    };
+
+    const paymentMethods = [
+      { name: 'QRIS', color: 'bg-rose-500/15 border-rose-500/35 text-rose-200', dot: 'bg-rose-400' },
+      { name: 'GoPay', color: 'bg-cyan-500/15 border-cyan-500/35 text-cyan-200', dot: 'bg-cyan-400' },
+      { name: 'ShopeePay', color: 'bg-orange-500/15 border-orange-500/35 text-orange-200', dot: 'bg-orange-400' },
+      { name: 'DANA', color: 'bg-blue-500/15 border-blue-500/35 text-blue-200', dot: 'bg-blue-400' },
+      { name: 'OVO', color: 'bg-purple-500/15 border-purple-500/35 text-purple-200', dot: 'bg-purple-400' },
+      { name: 'Mandiri VA', color: 'bg-amber-500/15 border-amber-500/35 text-amber-200', dot: 'bg-amber-400' },
+      { name: 'BNI VA', color: 'bg-orange-600/15 border-orange-500/35 text-orange-200', dot: 'bg-orange-400' },
+      { name: 'BRI VA', color: 'bg-sky-500/15 border-sky-500/35 text-sky-200', dot: 'bg-sky-400' },
+      { name: 'Permata VA', color: 'bg-emerald-500/15 border-emerald-500/35 text-emerald-200', dot: 'bg-emerald-400' },
+      { name: 'CIMB Niaga', color: 'bg-red-500/15 border-red-500/35 text-red-200', dot: 'bg-red-400' },
+    ];
+    const testimonials = [
+      { name: 'Raka P.', role: 'Reseller VIP', service: 'TikTok Views', rating: 5, text: 'Orderan klien masuk hitungan detik, saldo QRIS Midtrans juga langsung otomatis bertambah!' },
+      { name: 'Nadia A.', role: 'Member', service: 'IG Followers HQ', rating: 5, text: 'Tampilannya rapi banget, gampang cari layanan, dan harganya bersahabat untuk olshop.' },
+      { name: 'Dimas S.', role: 'Reseller VIP', service: 'YouTube Views', rating: 5, text: 'Stabil dan ada garansi refill. Cocok banget buat dijual kembali setiap hari.' },
+    ];
+    const faqItems = [
+      { q: 'Bagaimana cara melakukan order layanan?', a: 'Pilih kategori atau cari layanan, masukkan target/link yang valid, isi jumlah pesanan, lalu klik Pesan Sekarang.' },
+      { q: 'Apakah deposit saldo otomatis 24/7?', a: 'Ya! Seluruh pembayaran melalui QRIS, E-Wallet, dan Virtual Account diproses otomatis via Midtrans tanpa konfirmasi admin.' },
+      { q: 'Apa keuntungan bergabung menjadi Reseller?', a: 'Akun Reseller mendapatkan akses harga khusus yang lebih hemat dan dukungan prioritas.' },
+    ];
+    const socialTickerItems = ['Instagram', 'TikTok', 'YouTube', 'Telegram', 'Facebook', 'X / Twitter', 'Shopee', 'Spotify', 'Discord'];
+
+    // ==================== 3. FUNGSI SUPABASE (SESUAI DB KAMU) ====================
     function normalizeRole(role) {
-      const r = String(role || 'member').toLowerCase();
-      if (r === 'admin') return 'admin';
-      if (r === 'reseller') return 'reseller';
+      const r = String(role || 'customer').toLowerCase();
+      if (r === 'admin' || r === 'super_admin') return 'admin';
+      if (r === 'reseller' || r === 'vip') return 'reseller';
       return 'member';
     }
 
-    function displayServicePrice(s) {
-      return Number(s?.price_idr || 0);
+    async function resolveUserRoleAuto(user) {
+      if (!client || !user) return 'member';
+      try {
+        const { data: prof } = await client.from(SB_CFG.tables.profiles).select('role').eq('id', user.id).maybeSingle();
+        if (prof?.role) return normalizeRole(prof.role);
+      } catch (_) {}
+      return normalizeRole(user?.user_metadata?.role || user?.app_metadata?.role || 'customer');
     }
 
-    function detectCat(s) {
-      const t = `${s.category || ''} ${s.name || ''}`.toLowerCase();
-      if (t.includes('instagram')) return 'Instagram';
-      if (t.includes('tiktok')) return 'TikTok';
-      if (t.includes('youtube')) return 'YouTube';
-      if (t.includes('telegram')) return 'Telegram';
-      if (t.includes('facebook')) return 'Facebook';
-      if (t.includes('twitter') || /\bx\b/.test(t)) return 'X';
-      return 'Lainnya';
-    }
-
-    function renderStaticUI() {
-      const tHtml = [...tickerItems, ...tickerItems].map((x) => `<div class="shrink-0 px-3.5 py-2 rounded-xl bg-navy-800 border border-slate-700/80 text-xs font-bold text-white whitespace-nowrap">${esc(x)}</div>`).join('');
-      ['social-hero-ticker', 'landing-social-ticker'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = tHtml; });
-      const pHtml = paymentMethods.map((p) => `<span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-navy-800 text-[10px] sm:text-[11px] font-bold text-slate-200">${esc(p)}</span>`).join('');
-      ['payment-logos-footer', 'landing-payment-logos'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = pHtml; });
-    }
-
-    async function loadLandingServiceCount() {
-      const countEl = document.getElementById('landing-service-count');
-      if (!countEl || !sb) return;
-      const { count, error } = await sb
-        .from('services')
-        .select('id', { count: 'exact', head: true })
-        .eq('is_active', true);
-      if (!error && typeof count === 'number') {
-        countEl.textContent = count.toLocaleString('id-ID');
-      } else {
-        countEl.textContent = '—';
-      }
-    }
-
-    function switchLandingAuthTab(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('landing-auth-title').textContent = isLogin ? 'Masuk ke Akun' : 'Daftar Akun Baru';
-      document.getElementById('landing-tab-login').className = `py-2 rounded-lg text-xs cursor-pointer ${isLogin ? 'font-bold bg-indigo-600 text-white' : 'font-semibold text-slate-400 hover:text-white'}`;
-      document.getElementById('landing-tab-register').className = `py-2 rounded-lg text-xs cursor-pointer ${!isLogin ? 'font-bold bg-emerald-500 text-navy-950' : 'font-semibold text-slate-400 hover:text-white'}`;
-      document.getElementById('landing-login-form').classList.toggle('hidden', !isLogin);
-      document.getElementById('landing-register-form').classList.toggle('hidden', isLogin);
-      document.getElementById('landing-register-form').classList.toggle('flex', !isLogin);
-    }
-
-    function focusLandingAuth(tab) {
-      switchLandingAuthTab(tab);
-      const card = document.getElementById('landing-auth-card');
-      card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      const inputId = tab === 'login' ? 'landing-login-email' : 'landing-reg-name';
-      setTimeout(() => document.getElementById(inputId)?.focus(), 250);
-    }
-
-    function applySessionUI(session) {
-      user = session?.user || null;
-      const logged = !!user;
-      document.getElementById('landing-view').classList.toggle('hidden', logged);
-      document.getElementById('dashboard-wrapper').classList.toggle('hidden', !logged);
-      if (logged) {
-        const userChanged = activeUserId !== user.id;
-        activeUserId = user.id;
-        document.getElementById('user-name-label').textContent = user.user_metadata?.display_name || user.email;
-        document.getElementById('user-avatar').textContent = (user.email || 'U')[0].toUpperCase();
-        subscribeRole();
-        loadDashboard(userChanged);
-      } else {
-        activeUserId = null;
-        loadLandingServiceCount();
-        if (roleChannel) { try { sb.removeChannel(roleChannel); } catch (_) {} roleChannel = null; }
-      }
-    }
-
-    function subscribeRole() {
-      if (!sb || !user) return;
-      if (roleChannel) { try { sb.removeChannel(roleChannel); } catch (_) {} }
-      roleChannel = sb.channel('role-' + user.id)
-        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles', filter: 'id=eq.' + user.id }, () => loadDashboard(false))
-        .subscribe();
-    }
-
-    function switchRole(role) {
-      if (role === 'admin' && dbRole !== 'admin') return showToast('Akses Admin hanya untuk akun ber-role admin.', 'error');
-      viewRole = role;
-      const isAdmin = role === 'admin';
-      document.getElementById('client-view').classList.toggle('hidden', isAdmin);
-      document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
-      ['member', 'reseller', 'admin'].forEach((r) => {
-        const b = document.getElementById('role-btn-' + r);
-        if (!b) return;
-        b.className = `px-2.5 py-1.5 rounded-lg cursor-pointer text-center ${r === role ? (r === 'admin' ? 'bg-amber-500 text-navy-950 font-bold' : r === 'reseller' ? 'bg-emerald-500 text-navy-950 font-bold' : 'bg-indigo-600 text-white font-bold') : 'text-slate-400 hover:text-white'}`;
+    async function fetchAllServicesRows() {
+      if (!client) return null;
+      const { data, error } = await client.from(SB_CFG.tables.services).select('*').limit(1000);
+      if (error || !Array.isArray(data) || !data.length) return null;
+      const grouped = {};
+      data.forEach((row) => {
+        const cat = String(row.category || row.platform || 'Lainnya').trim() || 'Lainnya';
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push({
+          id: row.id,
+          name: row.name || row.service_name || `Layanan #${row.id}`,
+          baseUsd: Number(row.base_usd ?? row.rate_usd ?? row.rate ?? 0),
+          priceIdr: Number(row.price_idr ?? row.rate_idr ?? row.price ?? 0) || null,
+          min: Number(row.min_qty ?? row.min ?? 100),
+          max: Number(row.max_qty ?? row.max ?? 50000),
+          speed: row.speed || 'Otomatis',
+          refill: row.refill ? 'Refill' : 'No Refill',
+          placeholder: row.placeholder || 'https://...',
+        });
       });
-      document.getElementById('user-badge').textContent = isAdmin ? 'Admin' : viewRole === 'reseller' ? 'Reseller' : 'Member';
-      document.getElementById('role-price-pill').textContent = viewRole === 'reseller' ? 'Reseller' : 'Member';
-      document.getElementById('join-reseller-banner').classList.toggle('hidden', viewRole !== 'member');
-      renderServices();
-      calculateOrderTotal();
-      if (isAdmin) loadAdmin();
+      return grouped;
     }
 
-    async function loadDashboard(syncViewWithDbRole = false) {
-      if (!sb || !user) return;
-      const prevDbRole = dbRole;
-      const [prof, w, s, o, d, l] = await Promise.all([
-        sb.from('profiles').select('role,display_name').eq('id', user.id).maybeSingle(),
-        sb.from('wallets').select('balance').eq('user_id', user.id).maybeSingle(),
-        sb.from('services').select('*').eq('is_active', true).order('id', { ascending: true }).limit(1000),
-        sb.from('orders').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),
-        sb.from('deposits').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),
-        sb.from('wallet_ledger').select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(50),
+    async function loadDashboard() {
+      if (!client || !currentUser) return false;
+      const u = currentUser;
+      const [roleVal, profRes, w, d, o, sMap, l] = await Promise.all([
+        resolveUserRoleAuto(u),
+        client.from(SB_CFG.tables.profiles).select('display_name,role').eq('id', u.id).maybeSingle(),
+        client.from(SB_CFG.tables.wallets).select('balance').eq('user_id', u.id).maybeSingle(),
+        client.from(SB_CFG.tables.deposits).select('id,amount_idr,status,payment_provider,provider_reference,created_at').eq('user_id', u.id).order('created_at', { ascending: false }).limit(20),
+        client.from(SB_CFG.tables.orders).select('*').eq('user_id', u.id).order('created_at', { ascending: false }).limit(30),
+        fetchAllServicesRows(),
+        client.from(SB_CFG.tables.ledger).select('amount_idr,entry_type,description,created_at').eq('user_id', u.id).order('created_at', { ascending: false }).limit(30),
       ]);
-      dbRole = normalizeRole(prof.data?.role);
-      const isAdmin = dbRole === 'admin';
-      document.getElementById('role-btn-admin').classList.toggle('hidden', !isAdmin);
-      document.getElementById('header-admin-btn').classList.toggle('hidden', !isAdmin);
-      document.getElementById('header-admin-btn').classList.toggle('flex', isAdmin);
 
-      balance = Number(w.data?.balance || 0);
-      services = s.data || [];
-      orders = o.data || [];
-      deposits = d.data || [];
-      ledger = l.data || [];
+      currentRole = normalizeRole(roleVal || profRes.data?.role || 'customer');
+      isCurrentAdmin = currentRole === 'admin';
 
-      const countEl = document.getElementById('landing-service-count');
-      if (countEl && services.length) countEl.textContent = services.length.toLocaleString('id-ID');
+      if (w.data) balance = Number(w.data.balance ?? 0);
 
-      document.getElementById('wallet-balance').textContent = money(balance);
-      document.getElementById('count-orders').textContent = String(orders.length);
-      document.getElementById('count-deposits').textContent = String(deposits.length);
-      document.getElementById('count-ledger').textContent = String(ledger.length);
+      const displayName = profRes.data?.display_name || u.email || 'Pengguna';
+      const nameEl = document.getElementById('user-display-name');
+      const accNameEl = document.getElementById('acc-display-name');
+      const accEmailEl = document.getElementById('acc-email');
+      if (nameEl) nameEl.textContent = displayName;
+      if (accNameEl) accNameEl.textContent = displayName;
+      if (accEmailEl) accEmailEl.textContent = u.email || '';
 
-      if (syncViewWithDbRole || prevDbRole !== dbRole) {
-        viewRole = dbRole === 'reseller' ? 'reseller' : 'member';
+      if (Array.isArray(d.data)) {
+        deposits.splice(0, deposits.length, ...d.data.map((r) => ({
+          id: String(r.provider_reference || r.id || ''),
+          amount: Number(r.amount_idr ?? 0),
+          status: String(r.status || 'PENDING').toUpperCase(),
+          method: r.payment_provider || 'Midtrans',
+          date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : getCurrentTimestamp(),
+        })));
       }
-      document.getElementById('user-badge').textContent = viewRole === 'admin' ? 'Admin' : viewRole === 'reseller' ? 'Reseller' : 'Member';
-      document.getElementById('role-price-pill').textContent = viewRole === 'reseller' ? 'Reseller' : 'Member';
-      document.getElementById('join-reseller-banner').classList.toggle('hidden', viewRole !== 'member');
+      if (Array.isArray(o.data)) {
+        orders.splice(0, orders.length, ...o.data.map((r) => ({
+          id: String(r.id ?? ''),
+          service: r.service_name || r.service || `Layanan #${r.service_id ?? ''}`,
+          target: r.target_url || r.target || '',
+          qty: Number(r.quantity ?? r.qty ?? 0),
+          price: Number(r.total_price_idr ?? r.price ?? 0),
+          status: String(r.status || 'PROCESSING').toUpperCase(),
+          date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : getCurrentTimestamp(),
+        })));
+      }
+      if (Array.isArray(l.data)) {
+        ledger.splice(0, ledger.length, ...l.data.map((r, i) => {
+          const et = String(r.entry_type || '').toUpperCase();
+          const isCredit = et.includes('CREDIT') || et.includes('TOPUP') || et.includes('DEPOSIT') || et.includes('REFUND');
+          return {
+            id: `LDG-${i + 1}`,
+            type: isCredit ? 'CREDIT' : 'DEBIT',
+            amount: Number(r.amount_idr ?? 0),
+            desc: r.description || 'Mutasi Saldo',
+            date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : getCurrentTimestamp(),
+          };
+        }));
+      }
+      if (sMap && Object.keys(sMap).length) {
+        catalog = sMap;
+        activeCategory = Object.keys(catalog)[0];
+        const totalSvc = Object.values(catalog).reduce((acc, arr) => acc + arr.length, 0);
+        const admSvcEl = document.getElementById('adm-kpi-services');
+        if (admSvcEl) admSvcEl.textContent = totalSvc.toLocaleString('id-ID');
+      }
 
+      const syncPill = document.getElementById('sync-status-pill');
+      if (syncPill) {
+        syncPill.textContent = 'Terhubung Supabase';
+        syncPill.className = 'inline-flex items-center gap-1 text-[10px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full';
+      }
+
+      switchRole(currentRole);
       renderCategoryTabs();
       renderServices();
-      calculateOrderTotal();
+      renderFeaturedCatalog();
+      updateCounters();
+      return true;
     }
 
-    function renderCategoryTabs() {
-      const box = document.getElementById('category-tabs');
-      box.innerHTML = categories.map((c) => `<button type="button" onclick="activeCategory='${c}';renderCategoryTabs();renderServices();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${activeCategory === c ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-navy-900 text-slate-300 border-slate-700'}">${c === 'ALL' ? 'Semua' : c}</button>`).join('');
-    }
+    // ==================== 4. HELPERS & RENDER ====================
+    const formatRupiah = (n) => `${Math.round(Number(n) || 0) < 0 ? '-' : ''}Rp ${Math.abs(Math.round(Number(n) || 0)).toLocaleString('id-ID')}`;
+    const getCurrentTimestamp = () => new Date().toLocaleString('id-ID');
+    const getServicePrice = (svc) => {
+      if (svc.priceIdr && svc.priceIdr > 0) return Math.ceil(svc.priceIdr);
+      const markup = currentRole === 'reseller' ? settings.markupReseller : settings.markupMember;
+      return Math.ceil((svc.baseUsd || 0) * settings.usdRate * (1 + markup / 100));
+    };
+    const showToast = (msg, type = 'success') => {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `animate-toast pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-xl ${type === 'error' ? 'bg-rose-950/95 border-rose-500/40 text-rose-200' : 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200'}`;
+      el.innerHTML = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3200);
+    };
+    const openWhatsAppSupport = (topic = 'Bantuan Umum') => {
+      window.open(`https://wa.me/${SB_CFG.waNumber}?text=${encodeURIComponent(`Halo Admin sosmedia.digital, saya butuh bantuan terkait ${topic}.`)}`, '_blank', 'noopener,noreferrer');
+    };
+    const openJoinReseller = () => openWhatsAppSupport('Join Reseller');
 
-    function renderServices() {
-      const q = (document.getElementById('service-quick-search').value || '').toLowerCase().trim();
-      const list = services.filter((s) => (activeCategory === 'ALL' || detectCat(s) === activeCategory) && (!q || `${s.name} ${s.category} ${s.supplier_service_id || ''}`.toLowerCase().includes(q)));
+    function renderSocialTicker() {
+      const html = [...socialTickerItems, ...socialTickerItems].map((k) => `<div class="animate-float shrink-0 px-3.5 py-2 rounded-xl bg-navy-800/95 border border-slate-700/80 text-xs font-bold text-white whitespace-nowrap">${k}</div>`).join('');
+      ['social-hero-ticker', 'landing-social-ticker'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
+    }
+    function renderPaymentBadges() {
+      const html = paymentMethods.map((p) => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10px] sm:text-[11px] font-bold ${p.color}"><span class="w-1.5 h-1.5 rounded-full ${p.dot}"></span>${p.name}</span>`).join('');
+      ['payment-logos-footer', 'payment-logos-modal', 'landing-payment-logos'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
+    }
+    function renderTestimonials() {
+      const html = testimonials.map((t) => `<div class="shrink-0 w-[235px] p-3 rounded-xl bg-navy-800/85 border border-slate-700/70 flex flex-col justify-between gap-2"><div><div class="text-amber-400 text-[11px]">${'★'.repeat(t.rating)}</div><p class="text-[11px] text-slate-300 leading-relaxed mt-1">“${t.text}”</p></div><div class="pt-1.5 border-t border-slate-700/60 flex justify-between text-[10px]"><span class="font-bold text-white">${t.name}</span><span class="text-emerald-400">${t.role}</span></div></div>`).join('');
+      ['testimonials-strip', 'landing-testimonials-strip'].forEach((id) => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
+    }
+    function renderFaqList() {
+      const el = document.getElementById('faq-list');
+      if (el) el.innerHTML = faqItems.map((f) => `<div class="rounded-xl bg-navy-800/80 border border-slate-700/70 p-3.5"><div class="text-xs sm:text-sm font-semibold text-white">${f.q}</div><div class="text-xs text-slate-300 mt-1.5 leading-relaxed">${f.a}</div></div>`).join('');
+    }
+    function renderFeaturedCatalog() {
+      const strip = document.getElementById('featured-catalog-strip');
+      const lStrip = document.getElementById('landing-featured-strip');
+      if (strip) strip.innerHTML = '';
+      if (lStrip) lStrip.innerHTML = '';
+      const picks = [];
+      Object.keys(catalog).forEach((cat) => {
+        if (catalog[cat][0] && picks.length < 5) picks.push({ cat, svc: catalog[cat][0] });
+      });
+      picks.forEach(({ cat, svc }) => {
+        const inner = `<div class="text-[10px] font-semibold text-slate-400 mb-1">${cat}</div><div class="text-xs font-bold text-white truncate">${svc.name}</div><div class="pt-1.5 mt-1.5 border-t border-slate-800 flex justify-between items-baseline"><span class="text-xs font-extrabold text-emerald-400 tabular-nums">${formatRupiah(getServicePrice(svc))}</span><span class="text-[10px] text-slate-500">/1K</span></div>`;
+        if (strip) { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => selectFeaturedService(cat, svc.id); b.className = 'shrink-0 w-[170px] p-3 rounded-xl bg-navy-900/90 border border-slate-700/70 hover:border-indigo-500/60 text-left cursor-pointer'; b.innerHTML = inner; strip.appendChild(b); }
+        if (lStrip) { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => openAuthModal('register'); b.className = 'shrink-0 w-[170px] p-3 rounded-xl bg-navy-900/90 border border-slate-700/70 hover:border-emerald-500/60 text-left cursor-pointer'; b.innerHTML = inner; lStrip.appendChild(b); }
+      });
+    }
+    function selectFeaturedService(cat, id) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderServices();
       const sel = document.getElementById('service-select');
-      if (!list.length) {
-        sel.innerHTML = '<option value="">Tidak ada layanan</option>';
-        document.getElementById('service-info').textContent = 'Katalog kosong atau tidak cocok.';
-        return;
+      if (sel) { sel.value = String(id); onServiceChange(); sel.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
+    function renderCategoryTabs() {
+      const c = document.getElementById('category-tabs');
+      if (!c) return;
+      c.innerHTML = '';
+      Object.keys(catalog).forEach((cat) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${cat === activeCategory ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-navy-900 text-slate-300 border-slate-700 hover:border-slate-500'}`;
+        b.textContent = cat;
+        b.onclick = () => { activeCategory = cat; renderCategoryTabs(); renderServices(); };
+        c.appendChild(b);
+      });
+    }
+    function findServiceById(id) {
+      for (const cat of Object.keys(catalog)) {
+        const found = (catalog[cat] || []).find((s) => String(s.id) === String(id));
+        if (found) return { service: found, category: cat };
       }
-      sel.innerHTML = list.slice(0, 300).map((s) => `<option value="${esc(s.id)}">#${esc(s.supplier_service_id || s.id)} — ${esc(s.name)} (${money(displayServicePrice(s))}/1K)</option>`).join('');
+      return null;
+    }
+    function getSelectedService() {
+      const v = document.getElementById('service-select')?.value;
+      return (v && findServiceById(v)?.service) || (catalog[activeCategory] || [])[0];
+    }
+    function renderServices() {
+      const sel = document.getElementById('service-select');
+      const q = (document.getElementById('service-quick-search')?.value || '').trim().toLowerCase();
+      const hint = document.getElementById('quick-search-hint');
+      const clearBtn = document.getElementById('quick-search-clear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+      if (!sel) return;
+      const items = [];
+      Object.keys(catalog).forEach((cat) => {
+        (catalog[cat] || []).forEach((s) => {
+          if (!q ? cat === activeCategory : `${s.id} ${s.name} ${cat}`.toLowerCase().includes(q)) items.push({ ...s, _cat: cat });
+        });
+      });
+      sel.innerHTML = items.length ? items.map((s) => `<option value="${s.id}">${q ? `[${s._cat}] ` : ''}${s.name} — ${formatRupiah(getServicePrice(s))} / 1.000</option>`).join('') : `<option value="">Tidak ditemukan</option>`;
+      if (hint) { hint.classList.toggle('hidden', !q); hint.textContent = q ? `Menampilkan ${items.length} hasil pencarian lintas kategori.` : ''; }
       onServiceChange();
     }
-
-    function getSelectedService() {
-      const id = document.getElementById('service-select').value;
-      return services.find((s) => String(s.id) === String(id)) || null;
-    }
-
+    function onQuickSearchInput() { renderServices(); }
+    function clearQuickSearch() { const el = document.getElementById('service-quick-search'); if (el) el.value = ''; renderServices(); }
     function onServiceChange() {
       const s = getSelectedService();
       if (!s) return;
-      document.getElementById('service-info').textContent = `Min: ${s.min_qty || 10} · Max: ${s.max_qty || 100000} · Harga: ${money(displayServicePrice(s))}/1K`;
+      document.getElementById('order-target').placeholder = s.placeholder || 'https://...';
+      document.getElementById('qty-hint').textContent = `Min: ${s.min.toLocaleString('id-ID')} • Max: ${s.max.toLocaleString('id-ID')}`;
+      document.getElementById('service-info').innerHTML = `<span>Harga: <b class="text-white">${formatRupiah(getServicePrice(s))}</b> / 1.000</span><div class="flex gap-1.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">${s.speed}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${s.refill}</span></div>`;
+      previewTargetLink();
       calculateOrderTotal();
     }
-
-    function addQty(d) {
-      const el = document.getElementById('order-qty');
-      el.value = Math.max(1, (Number(el.value) || 0) + d);
-      calculateOrderTotal();
-    }
-
-    function calculateOrderTotal() {
-      const s = getSelectedService();
-      const qty = Math.max(0, Number(document.getElementById('order-qty').value || 0));
-      document.getElementById('order-total').textContent = money(s ? Math.ceil((displayServicePrice(s) * qty) / 1000) : 0);
-    }
-
-    function normalizeTarget(raw, s) {
+    function normalizeTargetLink(raw, platform = '') {
       const v = (raw || '').trim();
-      if (!v || /^https?:\/\//i.test(v)) return v;
-      const u = v.replace(/^@+/, '');
-      const cat = s ? detectCat(s) : '';
-      if (cat === 'Instagram') return `https://www.instagram.com/${u}`;
-      if (cat === 'TikTok') return `https://www.tiktok.com/@${u}`;
-      if (cat === 'Telegram') return `https://t.me/${u}`;
-      if (cat === 'X') return `https://x.com/${u}`;
+      if (!v) return '';
+      if (/^https?:\/\//i.test(v)) return v;
+      if (/^(www\.)?[a-z0-9-]+\.[a-z]{2,}(\/|$)/i.test(v)) return `https://${v}`;
+      const u = v.replace(/^@+/, '').trim();
+      const k = (platform || '').toLowerCase();
+      if (k.includes('instagram')) return `https://www.instagram.com/${u}`;
+      if (k.includes('tiktok')) return `https://www.tiktok.com/@${u}`;
+      if (k.includes('telegram')) return `https://t.me/${u}`;
+      if (k.includes('twitter') || k === 'x') return `https://x.com/${u}`;
+      if (k.includes('facebook')) return `https://www.facebook.com/${u}`;
+      if (k.includes('youtube')) return `https://www.youtube.com/@${u}`;
+      if (k.includes('shopee')) return `https://shopee.co.id/${u}`;
       return `https://${u}`;
     }
     function previewTargetLink() {
+      const el = document.getElementById('target-link-preview');
       const raw = document.getElementById('order-target').value.trim();
-      const p = document.getElementById('target-link-preview');
-      const norm = normalizeTarget(raw, getSelectedService());
-      if (norm && norm !== raw) { p.classList.remove('hidden'); p.textContent = 'Auto-format: ' + norm; }
-      else p.classList.add('hidden');
+      const norm = normalizeTargetLink(raw, activeCategory);
+      if (norm && norm !== raw) { el.classList.remove('hidden'); el.innerHTML = `<span class="text-slate-400">Otomatis jadi:</span> <span class="font-semibold text-emerald-300 font-mono">${norm}</span>`; }
+      else el.classList.add('hidden');
     }
     function applyTargetLinkNormalization() {
-      const el = document.getElementById('order-target');
-      el.value = normalizeTarget(el.value, getSelectedService());
+      const inp = document.getElementById('order-target');
+      const norm = normalizeTargetLink(inp.value, activeCategory);
+      if (norm) inp.value = norm;
       previewTargetLink();
+      return norm;
     }
-
-    async function submitOrder() {
+    function addQty(d) { const el = document.getElementById('order-qty'); el.value = (Number(el.value) || 0) + d; calculateOrderTotal(); }
+    function calculateOrderTotal() {
       const s = getSelectedService();
-      if (!s) return showToast('Pilih layanan dulu.', 'error');
-      const target = normalizeTarget(document.getElementById('order-target').value, s);
-      const qty = Math.max(1, Number(document.getElementById('order-qty').value || 0));
-      const total = Math.ceil((displayServicePrice(s) * qty) / 1000);
-      if (!target) return showToast('Target wajib diisi.', 'error');
-      const btn = document.getElementById('submit-order-btn');
+      const qty = Math.max(0, Math.round(Number(document.getElementById('order-qty')?.value) || 0));
+      const total = s ? Math.ceil((qty / 1000) * getServicePrice(s)) : 0;
+      const rem = balance - total;
+      document.getElementById('order-total').textContent = formatRupiah(total);
+      const remEl = document.getElementById('order-remaining');
+      remEl.textContent = formatRupiah(rem);
+      remEl.className = `font-bold tabular-nums ${rem < 0 ? 'text-rose-400' : 'text-emerald-400'}`;
+    }
+    function updateCounters() {
+      document.getElementById('wallet-balance').textContent = formatRupiah(balance);
+      document.getElementById('count-orders').textContent = orders.length;
+      document.getElementById('count-deposits').textContent = deposits.length;
+      document.getElementById('count-ledger').textContent = ledger.length;
+      calculateOrderTotal();
+    }
+
+    // ==================== 5. SUBMIT ORDER (2-TAHAP: RPC + EDGE FUNCTION) ====================
+    async function submitOrder() {
+      const selectedOrderService = getSelectedService();
+      if (!selectedOrderService) return;
+      const targetUrl = applyTargetLinkNormalization();
+      const qty = Math.round(Number(document.getElementById('order-qty').value) || 0);
+      const totalPrice = Math.ceil((qty / 1000) * getServicePrice(selectedOrderService));
+
+      if (!targetUrl) return showToast('Masukkan Target / Link pesanan terlebih dahulu.', 'error');
+      if (qty < selectedOrderService.min || qty > selectedOrderService.max) return showToast(`Jumlah harus antara ${selectedOrderService.min.toLocaleString('id-ID')} – ${selectedOrderService.max.toLocaleString('id-ID')}.`, 'error');
+      if (totalPrice > balance) return showToast('Saldo tidak cukup. Silakan Top Up Saldo terlebih dahulu.', 'error');
+
+      const btn = document.getElementById('order-submit-btn');
+      const oldText = btn.innerHTML;
       btn.disabled = true;
+      btn.innerHTML = '<span>Memproses Order...</span>';
+
       try {
-        const { data: orderId, error } = await sb.rpc('create_order_with_wallet', { p_service_id: s.id, p_target_url: target, p_quantity: qty, p_total_price_idr: total });
-        if (error) throw error;
-        const { error: fnErr } = await sb.functions.invoke('place-prm4u-order', { body: { order_id: orderId } });
-        if (fnErr) throw fnErr;
-        showToast('Pesanan dibuat & dikirim otomatis.');
-        await loadDashboard(false);
-      } catch (e) { showToast(e.message, 'error'); }
-      finally { btn.disabled = false; }
-    }
+        if (client && currentUser) {
+          const { data: orderId, error } = await withTimeout(client.rpc(SB_CFG.rpcs.createOrder, {
+            p_service_id: selectedOrderService.id,
+            p_target_url: targetUrl,
+            p_quantity: qty,
+            p_total_price_idr: totalPrice,
+          }));
+          if (error) throw error;
 
-    async function syncOrderStatuses(notify) {
-      const { error } = await sb.functions.invoke('sync-prm4u-order-status');
-      if (error) {
-        if (notify) showToast(error.message, 'error');
-        return;
+          const { data: fnData, error: fnErr } = await client.functions.invoke(SB_CFG.functions.placeOrderProvider, {
+            body: { order_id: orderId },
+          });
+          if (fnErr || fnData?.ok === false) {
+            throw new Error(fnData?.error || fnErr?.message || 'Gagal meneruskan order ke PRM4U.');
+          }
+
+          document.getElementById('order-target').value = '';
+          previewTargetLink();
+          await loadDashboard();
+          showToast(`Order <b>#${orderId}</b> berhasil diproses otomatis!`);
+          return;
+        }
+
+        // Fallback mode demo jika Supabase belum dikonfigurasi
+        const orderId = String(Math.floor(36019000 + Math.random() * 80000));
+        const dt = getCurrentTimestamp();
+        balance -= totalPrice;
+        orders.unshift({ id: orderId, service: selectedOrderService.name, target: targetUrl, qty, price: totalPrice, status: 'PROCESSING', date: dt });
+        ledger.unshift({ id: `LDG-${Date.now().toString().slice(-4)}`, type: 'DEBIT', amount: totalPrice, desc: `Order ${activeCategory} (#${orderId})`, date: dt });
+        document.getElementById('order-target').value = '';
+        previewTargetLink();
+        updateCounters();
+        showToast(`Order <b>#${orderId}</b> berhasil (Mode Demo).`);
+      } catch (err) {
+        showToast(`Gagal order: ${err.message || err}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = oldText;
       }
-      await loadDashboard(false);
-      if (notify) showToast('Status order diperbarui.');
     }
 
-    function selectAmount(v) { document.getElementById('deposit-amount').value = v; }
+    // ==================== 6. DEPOSIT MIDTRANS ====================
     function openDepositModal() { document.getElementById('deposit-modal').classList.remove('hidden'); }
     function closeDepositModal() { document.getElementById('deposit-modal').classList.add('hidden'); }
+    function closeDepositOnBackdrop(e) { if (e.target.id === 'deposit-modal') closeDepositModal(); }
+    function selectAmount(amount, btn) { document.getElementById('deposit-amount').value = amount; clearPresetHighlight(); btn.classList.add('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200'); }
+    function clearPresetHighlight() { document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('border-emerald-500/60', 'bg-emerald-500/15', 'text-emerald-200')); }
 
-    async function payWithMidtrans() {
-      const amount = Number(document.getElementById('deposit-amount').value || 0);
-      if (amount < 10000) return showToast('Minimal deposit Rp 10.000.', 'error');
-      const btn = document.getElementById('pay-midtrans-btn');
-      btn.disabled = true;
-      try {
-        const ref = `DEP-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-        const { error } = await sb.from('deposits').insert({ user_id: user.id, amount_idr: amount, status: 'PENDING', payment_provider: 'Midtrans', provider_reference: ref });
-        if (error) throw error;
-        const { data, error: fnErr } = await sb.functions.invoke('create-midtrans-payment', {
-          body: { order_id: ref, amount, customer_name: user.email, customer_email: user.email },
-        });
-        if (fnErr || !data?.snap_token) throw new Error(fnErr?.message || data?.error || 'Gagal membuat transaksi Midtrans.');
-        closeDepositModal();
-        window.snap.pay(data.snap_token, {
-          onSuccess: () => { showToast('Pembayaran sukses, saldo masuk otomatis.'); loadDashboard(false); },
-          onPending: () => { showToast('Menunggu pembayaran Midtrans.'); loadDashboard(false); },
-          onError: () => showToast('Pembayaran gagal.', 'error'),
-        });
-      } catch (e) { showToast(e.message, 'error'); }
-      finally { btn.disabled = false; }
+    async function handleDepositSubmit() {
+      const amount = Math.round(Number(document.getElementById('deposit-amount').value));
+      if (!amount || amount < 10000) return showToast('Minimal deposit adalah Rp 10.000.', 'error');
+      closeDepositModal();
+      const modal = document.getElementById('payment-modal');
+      const title = document.getElementById('pay-modal-title');
+      const desc = document.getElementById('pay-modal-desc');
+      const closeBtn = document.getElementById('pay-modal-close');
+      title.textContent = 'Memproses Midtrans...';
+      desc.textContent = `Memverifikasi nominal ${formatRupiah(amount)}...`;
+      closeBtn.classList.add('hidden');
+      modal.classList.remove('hidden');
+
+      if (client && currentUser && SB_CFG.functions.createDeposit) {
+        try {
+          const { data, error } = await client.functions.invoke(SB_CFG.functions.createDeposit, { body: { amount } });
+          if (error) throw error;
+          if (data?.snap_redirect_url) {
+            window.open(data.snap_redirect_url, '_blank', 'noopener,noreferrer');
+            title.textContent = 'Invoice Midtrans Dibuat';
+            desc.textContent = 'Selesaikan pembayaran, lalu tekan Refresh untuk memperbarui saldo.';
+            closeBtn.classList.remove('hidden');
+            return;
+          }
+        } catch (err) {
+          title.textContent = 'Gagal Deposit';
+          desc.textContent = err.message || 'Terjadi kesalahan saat membuat invoice.';
+          closeBtn.classList.remove('hidden');
+          return;
+        }
+      }
+
+      setTimeout(() => {
+        const dt = getCurrentTimestamp();
+        const id = `DEP-${Date.now()}`;
+        balance += amount;
+        deposits.unshift({ id, amount, status: 'APPROVED', method: 'QRIS Midtrans', date: dt });
+        ledger.unshift({ id: `LDG-${Date.now().toString().slice(-4)}`, type: 'CREDIT', amount, desc: `Deposit Midtrans #${id}`, date: dt });
+        updateCounters();
+        title.textContent = 'Deposit Berhasil!';
+        desc.innerHTML = `Saldo <b class="text-emerald-400">+${formatRupiah(amount)}</b> masuk (Mode Demo).`;
+        closeBtn.classList.remove('hidden');
+      }, 700);
+    }
+    function closePaymentModal() { document.getElementById('payment-modal').classList.add('hidden'); }
+
+    // ==================== 7. ROLE, ADMIN, DRAWER & MODALS ====================
+    function switchRole(role) {
+      currentRole = role;
+      ['member', 'reseller', 'admin'].forEach((r) => {
+        const btn = document.getElementById(`role-btn-${r}`);
+        if (!btn) return;
+        btn.className = r === role
+          ? (r === 'admin' ? 'px-2.5 py-1.5 rounded-lg bg-amber-500 text-navy-950 font-bold cursor-pointer text-center' : r === 'reseller' ? 'px-2.5 py-1.5 rounded-lg bg-emerald-500 text-navy-950 font-bold cursor-pointer text-center' : 'px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-bold cursor-pointer text-center')
+          : 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer text-center';
+      });
+      const isAdmin = role === 'admin';
+      document.getElementById('client-view').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
+      document.getElementById('join-reseller-banner').classList.toggle('hidden', role !== 'member');
+      document.getElementById('role-price-pill').textContent = role === 'reseller' ? 'Reseller' : 'Member';
+      document.getElementById('user-badge').textContent = isAdmin ? 'Super Admin' : role === 'reseller' ? 'Reseller VIP' : 'Member';
+      document.getElementById('user-avatar').textContent = isAdmin ? 'A' : role === 'reseller' ? 'R' : 'M';
+      document.getElementById('acc-role-badge').textContent = isAdmin ? 'Super Admin' : role === 'reseller' ? 'Reseller VIP' : 'Member';
+      renderFeaturedCatalog(); renderServices(); if (isAdmin) renderAdminAll();
+    }
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.adm-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById(`adm-panel-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.adm-tab-btn').forEach((b) => { b.className = 'adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-navy-900 text-slate-300 border-slate-700'; });
+      document.getElementById(`adm-tab-${tab}`).className = 'adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-amber-500 text-navy-950 border-amber-400';
+      if (tab === 'deposits') renderAdminDeposits(); if (tab === 'orders') renderAdminOrders(); if (tab === 'users') renderAdminUsers();
+    }
+    function renderAdminAll() {
+      document.getElementById('adm-kpi-deposit').textContent = `${deposits.filter((d) => d.status === 'APPROVED').length} Trx`;
+      document.getElementById('adm-kpi-users').textContent = `${users.length} User`;
+      document.getElementById('adm-kpi-pending').textContent = `${orders.filter((o) => o.status === 'PROCESSING').length} Order`;
+      renderAdminDeposits(); renderAdminOrders(); renderAdminUsers();
+    }
+    function renderAdminDeposits() {
+      const f = document.getElementById('adm-dep-filter').value;
+      document.getElementById('adm-deposits-list').innerHTML = deposits.filter((d) => f === 'ALL' || d.status === f).map((d) => `<div class="p-3.5 rounded-xl bg-navy-900 border border-slate-700/70 flex justify-between items-center text-xs"><div><div class="font-bold text-white">${formatRupiah(d.amount)} • ${d.status}</div><div class="text-slate-400">${d.id} • ${d.date}</div></div></div>`).join('') || '<div class="py-6 text-center text-xs text-slate-500">Kosong</div>';
+    }
+    function renderAdminOrders() {
+      const f = document.getElementById('adm-ord-filter').value;
+      document.getElementById('adm-orders-list').innerHTML = orders.filter((o) => f === 'ALL' || o.status === f).map((o) => `<div class="p-3.5 rounded-xl bg-navy-900 border border-slate-700/70 flex justify-between items-center text-xs"><div><div class="font-bold text-white">${o.service} • ${o.status}</div><div class="text-slate-400">#${o.id} • ${o.qty} unit • ${formatRupiah(o.price)}</div></div></div>`).join('') || '<div class="py-6 text-center text-xs text-slate-500">Kosong</div>';
+    }
+    function renderAdminUsers() {
+      document.getElementById('adm-users-list').innerHTML = users.map((u) => `<div class="p-3.5 rounded-xl bg-navy-900 border border-slate-700/70 flex justify-between items-center text-xs"><div><div class="font-bold text-white">${u.name} (${u.role})</div><div class="text-slate-400">${u.email}</div></div><div class="font-bold text-emerald-400">${formatRupiah(u.balance)}</div></div>`).join('');
+    }
+    function saveSettings() {
+      settings.usdRate = Number(document.getElementById('cfg-usd-rate').value) || 16200;
+      settings.markupMember = Number(document.getElementById('cfg-markup-member').value) || 50;
+      settings.markupReseller = Number(document.getElementById('cfg-markup-reseller').value) || 20;
+      settings.markupChild = Number(document.getElementById('cfg-markup-child').value) || 10;
+      renderFeaturedCatalog(); renderServices(); showToast('Pengaturan tampilan disimpan.');
     }
 
     function openDrawer(tab) {
-      activeDrawer = tab;
-      const list = document.getElementById('drawer-list');
-      if (tab === 'deposits') {
-        document.getElementById('drawer-title').textContent = 'Riwayat Deposit Midtrans';
-        list.innerHTML = deposits.length ? deposits.map((d) => `<div class="p-3 rounded-xl bg-navy-800 border border-slate-700 flex justify-between text-xs"><div><b>${money(d.amount_idr)}</b><div class="text-slate-400">${esc(d.provider_reference || '-')}</div></div><span class="text-emerald-400 font-bold">${esc(d.status)}</span></div>`).join('') : '<p class="text-xs text-slate-400">Belum ada deposit.</p>';
-      } else if (tab === 'ledger') {
-        document.getElementById('drawer-title').textContent = 'Riwayat Mutasi Saldo';
-        list.innerHTML = ledger.length ? ledger.map((l) => `<div class="p-3 rounded-xl bg-navy-800 border border-slate-700 flex justify-between text-xs"><div><b>${esc(l.entry_type)}</b><div class="text-slate-400">${esc(l.description || '')}</div></div><b class="text-cyan-300">${money(l.amount_idr)}</b></div>`).join('') : '<p class="text-xs text-slate-400">Belum ada mutasi.</p>';
-      } else {
-        document.getElementById('drawer-title').textContent = 'Riwayat Pesanan';
-        list.innerHTML = orders.length ? orders.map((o) => `<div class="p-3 rounded-xl bg-navy-800 border border-slate-700 flex justify-between text-xs"><div><b>${esc(o.target_url)}</b><div class="text-slate-400">${o.quantity} unit · ${money(o.total_price_idr)}</div></div><span class="text-indigo-300 font-bold">${esc(o.status)}</span></div>`).join('') : '<p class="text-xs text-slate-400">Belum ada pesanan.</p>';
-      }
+      activeTab = tab;
+      document.getElementById('drawer-search').value = '';
+      const sel = document.getElementById('drawer-filter');
+      document.getElementById('drawer-title').textContent = tab === 'deposits' ? 'Riwayat Deposit' : tab === 'orders' ? 'Riwayat Transaksi' : 'Mutasi Saldo';
+      sel.innerHTML = tab === 'ledger' ? '<option value="ALL">Semua Mutasi</option><option value="CREDIT">Masuk (+)</option><option value="DEBIT">Keluar (-)</option>' : '<option value="ALL">Semua Status</option><option value="APPROVED">APPROVED</option><option value="COMPLETED">COMPLETED</option><option value="PROCESSING">PROCESSING</option><option value="PENDING">PENDING</option><option value="REJECTED">REJECTED</option>';
+      renderDrawerContent();
       document.getElementById('drawer-overlay').classList.remove('hidden');
     }
     function closeDrawer() { document.getElementById('drawer-overlay').classList.add('hidden'); }
-
-    function normalizeRatePreset(v) {
-      const n = Number(v);
-      return USD_RATE_PRESETS.includes(n) ? n : 16000;
+    function closeDrawerOnBackdrop(e) { if (e.target.id === 'drawer-overlay') closeDrawer(); }
+    function renderDrawerContent() {
+      const q = (document.getElementById('drawer-search').value || '').toLowerCase();
+      const f = document.getElementById('drawer-filter').value;
+      const rows = activeTab === 'deposits' ? deposits : activeTab === 'orders' ? orders : ledger;
+      document.getElementById('drawer-list').innerHTML = rows.filter((r) => (f === 'ALL' || r.status === f || r.type === f) && (!q || JSON.stringify(r).toLowerCase().includes(q))).map((r) => {
+        const isCredit = r.type === 'CREDIT' || activeTab === 'deposits';
+        return `<div class="p-4 rounded-xl bg-navy-800/80 border border-slate-700/70 flex items-center justify-between gap-3"><div class="min-w-0"><div class="text-xs sm:text-sm font-bold text-white truncate">${r.service || r.desc || r.id}</div><div class="text-[11px] text-slate-400 mt-0.5">${r.date}${r.status ? ' • ' + r.status : ''}</div></div><div class="font-bold text-sm tabular-nums ${isCredit ? 'text-emerald-400' : 'text-rose-400'}">${r.amount !== undefined ? formatRupiah(r.amount) : formatRupiah(r.price)}</div></div>`;
+      }).join('') || '<div class="py-10 text-center text-sm text-slate-500">Tidak ada data.</div>';
     }
 
-    async function loadPricingRate() {
-      let rate = normalizeRatePreset(localStorage.getItem(USD_RATE_STORAGE_KEY));
-      if (sb) {
-        const { data, error } = await sb.from('app_settings').select('value').eq('key', 'usd_to_idr_rate').maybeSingle();
-        if (!error && data?.value) rate = normalizeRatePreset(data.value);
-      }
-      const sel = document.getElementById('adm-usd-rate');
-      if (sel) sel.value = String(rate);
-    }
-
-    async function saveUsdRateAndSync() {
-      const sel = document.getElementById('adm-usd-rate');
-      const rate = normalizeRatePreset(sel?.value);
-      localStorage.setItem(USD_RATE_STORAGE_KEY, String(rate));
-      if (sb) {
-        const { error } = await sb.from('app_settings').upsert({ key: 'usd_to_idr_rate', value: String(rate) }, { onConflict: 'key' });
-        if (error) showToast('Gagal simpan ke app_settings, lanjut sync dengan rate dipilih...', 'error');
-      }
-      await syncPrm4uCatalog(rate);
-    }
-
-    async function loadAdmin() {
-      if (dbRole !== 'admin') return;
-      await loadPricingRate();
-      const [profs, wallets, deps, ords] = await Promise.all([
-        sb.from('profiles').select('id,display_name,role').limit(200),
-        sb.from('wallets').select('balance'),
-        sb.from('deposits').select('*').order('created_at', { ascending: false }).limit(50),
-        sb.from('orders').select('*').order('created_at', { ascending: false }).limit(50),
-      ]);
-      document.getElementById('adm-kpi-services').textContent = String(services.length);
-      document.getElementById('adm-kpi-wallet').textContent = money((wallets.data || []).reduce((a, b) => a + Number(b.balance || 0), 0));
-      document.getElementById('adm-kpi-users').textContent = String((profs.data || []).length);
-      document.getElementById('adm-kpi-orders').textContent = String((ords.data || []).length);
-
-      document.getElementById('adm-deposits-list').innerHTML = (deps.data || []).map((d) => `<div class="p-3 rounded-xl bg-navy-900 border border-slate-700 flex justify-between text-xs"><span>${esc(d.provider_reference || '-')} · <b>${money(d.amount_idr)}</b></span><span>${esc(d.status)}</span></div>`).join('');
-      document.getElementById('adm-orders-list').innerHTML = (ords.data || []).map((o) => `<div class="p-3 rounded-xl bg-navy-900 border border-slate-700 flex justify-between text-xs"><span>${esc(o.target_url)} · <b>${money(o.total_price_idr)}</b></span><span>${esc(o.status)}</span></div>`).join('');
-      document.getElementById('adm-users-list').innerHTML = (profs.data || []).map((u) => {
-        const r = normalizeRole(u.role);
-        return `<div class="p-3 rounded-xl bg-navy-900 border border-slate-700 flex justify-between items-center text-xs"><span>${esc(u.display_name || u.id)}</span><select data-uid="${esc(u.id)}" class="bg-slate-800 border border-slate-600 rounded px-2 py-1"><option value="member"${r==='member'?' selected':''}>member</option><option value="reseller"${r==='reseller'?' selected':''}>reseller</option><option value="admin"${r==='admin'?' selected':''}>admin</option></select></div>`;
-      }).join('');
-      document.querySelectorAll('#adm-users-list select').forEach((sel) => sel.addEventListener('change', async () => {
-        await sb.from('profiles').update({ role: sel.value }).eq('id', sel.dataset.uid);
-        showToast('Role diperbarui.');
-      }));
-    }
-
-    function switchAdminTab(tab) {
-      document.querySelectorAll('.adm-panel').forEach((p) => p.classList.add('hidden'));
-      document.getElementById('adm-panel-' + tab).classList.remove('hidden');
-    }
-
-    async function syncPrm4uCatalog(overrideRate = null) {
-      const sel = document.getElementById('adm-usd-rate');
-      const rate = normalizeRatePreset(
-        overrideRate ?? sel?.value ?? localStorage.getItem(USD_RATE_STORAGE_KEY)
-      );
-      const { error } = await sb.functions.invoke('sync-prm4u-catalog', {
-        body: { usd_to_idr_rate: rate },
-      });
-      if (error) return showToast('Sync gagal: ' + (error.message || 'cek Edge Function'), 'error');
-      showToast(`Katalog PRM4U tersinkron (1 USD = Rp ${rate.toLocaleString('id-ID')}).`, 'success');
-      await loadDashboard(false);
-      await loadAdmin();
-    }
-
-    function openAuthModal(tab = 'login') { switchAuthTab(tab); document.getElementById('auth-modal').classList.remove('hidden'); }
-    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
-    function switchAuthTab(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('auth-login-form').classList.toggle('hidden', !isLogin);
-      document.getElementById('auth-register-form').classList.toggle('hidden', isLogin);
-      document.getElementById('auth-register-form').classList.toggle('flex', !isLogin);
-    }
-    async function submitLogin(e, source = 'modal') {
-      e.preventDefault();
-      const prefix = source === 'landing' ? 'landing-' : '';
-      const email = document.getElementById(`${prefix}login-email`).value.trim();
-      const password = document.getElementById(`${prefix}login-password`).value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return showToast(error.message, 'error');
-      closeAuthModal();
-    }
-    async function submitRegister(e, source = 'modal') {
-      e.preventDefault();
-      const prefix = source === 'landing' ? 'landing-' : '';
-      const name = document.getElementById(`${prefix}reg-name`).value.trim();
-      const email = document.getElementById(`${prefix}reg-email`).value.trim();
-      const password = document.getElementById(`${prefix}reg-password`).value;
-      const { error } = await sb.auth.signUp({ email, password, options: { data: { display_name: name, role: 'member' } } });
-      if (error) return showToast(error.message, 'error');
-      closeAuthModal();
-      showToast('Pendaftaran berhasil. Cek email jika perlu verifikasi.');
-    }
-
+    function openFaqModal() { renderFaqList(); document.getElementById('faq-modal').classList.remove('hidden'); }
+    function closeFaqModal() { document.getElementById('faq-modal').classList.add('hidden'); }
+    function closeFaqOnBackdrop(e) { if (e.target.id === 'faq-modal') closeFaqModal(); }
     function openAccountModal() { document.getElementById('account-modal').classList.remove('hidden'); }
     function closeAccountModal() { document.getElementById('account-modal').classList.add('hidden'); }
+    function closeAccountOnBackdrop(e) { if (e.target.id === 'account-modal') closeAccountModal(); }
     async function submitPasswordChange(e) {
       e.preventDefault();
-      const pwNew = document.getElementById('pw-new').value;
-      const pwConfirm = document.getElementById('pw-confirm').value;
-      if (pwNew !== pwConfirm) return showToast('Konfirmasi password tidak cocok.', 'error');
-      const { error } = await sb.auth.updateUser({ password: pwNew });
-      if (error) return showToast(error.message, 'error');
+      const pw = document.getElementById('pw-new').value.trim();
+      const cf = document.getElementById('pw-confirm').value.trim();
+      if (pw.length < 6 || pw !== cf) return showToast('Password minimal 6 karakter dan harus cocok.', 'error');
+      if (client && currentUser) {
+        const { error } = await client.auth.updateUser({ password: pw });
+        if (error) return showToast(error.message, 'error');
+      }
+      document.getElementById('change-password-form').reset();
       closeAccountModal();
-      showToast('Password diperbarui.');
+      showToast('Password berhasil diperbarui.');
     }
 
     function openLogoutModal() { document.getElementById('logout-modal').classList.remove('hidden'); }
     function closeLogoutModal() { document.getElementById('logout-modal').classList.add('hidden'); }
-    async function confirmLogout() { closeLogoutModal(); await sb.auth.signOut(); }
-
-    function openFaqModal() { document.getElementById('faq-modal').classList.remove('hidden'); }
-    function closeFaqModal() { document.getElementById('faq-modal').classList.add('hidden'); }
-
-    function refreshPage(btn) {
-      const icon = btn?.querySelector('.refresh-icon');
-      if (icon) { icon.classList.remove('animate-spin-once'); void icon.offsetWidth; icon.classList.add('animate-spin-once'); }
-      if (user) loadDashboard(false);
+    function closeLogoutOnBackdrop(e) { if (e.target.id === 'logout-modal') closeLogoutModal(); }
+    async function confirmLogout() {
+      closeLogoutModal();
+      if (client) await client.auth.signOut();
+      currentUser = null;
+      document.getElementById('dashboard-wrapper').classList.add('hidden');
+      document.getElementById('landing-view').classList.remove('hidden');
+      showToast('Anda telah keluar.');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderStaticUI();
-      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
-      sb.auth.onAuthStateChange((_, s) => applySessionUI(s));
-      sb.auth.getSession().then(({ data }) => applySessionUI(data?.session || null));
+    function openAuthModal(tab = 'login') { switchAuthTab(tab); document.getElementById('auth-modal').classList.remove('hidden'); }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+    function closeAuthOnBackdrop(e) { if (e.target.id === 'auth-modal') closeAuthModal(); }
+    function switchAuthTab(tab) {
+      const isL = tab === 'login';
+      document.getElementById('auth-login-form').classList.toggle('hidden', !isL);
+      document.getElementById('auth-register-form').classList.toggle('hidden', isL);
+      document.getElementById('auth-tab-login').className = isL ? 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer' : 'py-2 rounded-lg text-xs font-semibold text-slate-400 cursor-pointer';
+      document.getElementById('auth-tab-register').className = !isL ? 'py-2 rounded-lg text-xs font-bold bg-emerald-500 text-navy-950 cursor-pointer' : 'py-2 rounded-lg text-xs font-semibold text-slate-400 cursor-pointer';
+    }
+    function loginAsDemo(role) {
+      closeAuthModal();
+      document.getElementById('landing-view').classList.add('hidden');
+      document.getElementById('dashboard-wrapper').classList.remove('hidden');
+      switchRole(role);
+    }
+    async function submitLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      if (!email || !password) return showToast('Email dan password wajib diisi.', 'error');
+      if (client) {
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        if (error) return showToast(error.message, 'error');
+        currentUser = data.user;
+        closeAuthModal();
+        document.getElementById('landing-view').classList.add('hidden');
+        document.getElementById('dashboard-wrapper').classList.remove('hidden');
+        await loadDashboard();
+        showToast('Login berhasil!');
+        return;
+      }
+      loginAsDemo('member');
+    }
+    async function submitRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+      const confirm = document.getElementById('reg-confirm').value.trim();
+      const agree = document.getElementById('reg-agree').checked;
+      if (!name || !email || !password || password !== confirm || !agree) return showToast('Lengkapi semua kolom & setujui S&K.', 'error');
+      if (client) {
+        const { error } = await client.auth.signUp({ email, password, options: { data: { display_name: name, phone } } });
+        if (error) return showToast(error.message, 'error');
+        closeAuthModal();
+        showToast('Registrasi berhasil! Silakan cek email untuk verifikasi.');
+        return;
+      }
+      loginAsDemo('member');
+    }
+
+    function openCatalogModal() { catalogModalCategory = 'Semua'; renderCatalogFilterPills(); renderCatalogModalList(); document.getElementById('catalog-modal').classList.remove('hidden'); }
+    function closeCatalogModal() { document.getElementById('catalog-modal').classList.add('hidden'); }
+    function closeCatalogOnBackdrop(e) { if (e.target.id === 'catalog-modal') closeCatalogModal(); }
+    function renderCatalogFilterPills() {
+      const cats = ['Semua', ...Object.keys(catalog)];
+      document.getElementById('catalog-filter-pills').innerHTML = cats.map((c) => `<button type="button" onclick="catalogModalCategory='${c}';renderCatalogFilterPills();renderCatalogModalList();" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold border cursor-pointer ${c === catalogModalCategory ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-navy-800 text-slate-300 border-slate-700'}">${c}</button>`).join('');
+    }
+    function renderCatalogModalList() {
+      const q = (document.getElementById('catalog-search-input').value || '').toLowerCase();
+      const sort = document.getElementById('catalog-sort-select').value;
+      const rows = [];
+      Object.keys(catalog).forEach((cat) => {
+        if (catalogModalCategory !== 'Semua' && cat !== catalogModalCategory) return;
+        (catalog[cat] || []).forEach((s) => { if (!q || `${s.id} ${s.name} ${cat}`.toLowerCase().includes(q)) rows.push({ ...s, cat }); });
+      });
+      if (sort === 'price_asc') rows.sort((a, b) => getServicePrice(a) - getServicePrice(b));
+      if (sort === 'price_desc') rows.sort((a, b) => getServicePrice(b) - getServicePrice(a));
+      document.getElementById('catalog-result-count').textContent = rows.length;
+      document.getElementById('catalog-modal-list').innerHTML = rows.map((s) => `<div class="p-3.5 rounded-xl bg-navy-800 border border-slate-700 flex justify-between items-center gap-3"><div class="min-w-0"><div class="text-xs font-bold text-white truncate">${s.name}</div><div class="text-[11px] text-emerald-400 font-bold mt-0.5">${formatRupiah(getServicePrice(s))} / 1.000</div></div><button type="button" onclick="selectFeaturedService('${s.cat}','${s.id}');closeCatalogModal();" class="shrink-0 px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Pilih</button></div>`).join('');
+    }
+
+    async function refreshPage(btn) {
+      const icon = btn ? btn.querySelector('.refresh-icon') : null;
+      if (icon) { icon.classList.remove('animate-spin-once'); void icon.offsetWidth; icon.classList.add('animate-spin-once'); }
+      if (client && currentUser) await loadDashboard();
+      else { renderSocialTicker(); renderPaymentBadges(); renderTestimonials(); renderFeaturedCatalog(); renderCategoryTabs(); renderServices(); updateCounters(); }
+      showToast('Data diperbarui.');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      renderSocialTicker();
+      renderPaymentBadges();
+      renderTestimonials();
+      renderFeaturedCatalog();
+      renderCategoryTabs();
+      renderServices();
+      updateCounters();
+
+      if (client) {
+        const { data } = await client.auth.getUser();
+        if (data?.user) {
+          currentUser = data.user;
+          document.getElementById('landing-view').classList.add('hidden');
+          document.getElementById('dashboard-wrapper').classList.remove('hidden');
+          await loadDashboard();
+          return;
+        }
+      }
+      document.getElementById('dashboard-wrapper').classList.remove('hidden');
     });
   </script>
 </body>
