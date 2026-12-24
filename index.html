@@ -311,7 +311,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
             <div>
               <h1 class="text-base sm:text-lg font-bold text-white">Dashboard Khusus Admin</h1>
-              <p class="text-[11px] text-slate-400">Auto-sync cron jam 03:00 tetap aktif · Atur rate USD ke IDR &amp; sync manual</p>
+              <p class="text-[11px] text-slate-400">Auto-sync cron jam 03:00 tetap aktif · Simpan rate terpisah dari sync manual</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="adm-usd-rate" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-semibold text-white cursor-pointer">
@@ -323,7 +323,7 @@
                 <option value="17500">1 USD = Rp 17.500</option>
                 <option value="18000">1 USD = Rp 18.000</option>
               </select>
-              <button type="button" onclick="saveRateAndSync()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-navy-950 text-xs font-bold cursor-pointer">Simpan &amp; Sync</button>
+              <button type="button" onclick="saveUsdRateOnly()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-navy-950 text-xs font-bold cursor-pointer">Simpan Rate</button>
               <button type="button" onclick="syncPrm4uCatalog()" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Sync Katalog</button>
               <button type="button" onclick="switchRole('member')" class="px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-semibold cursor-pointer">Mode User</button>
             </div>
@@ -483,8 +483,6 @@
     }
 
     function displayServicePrice(s) {
-      if (viewRole === 'reseller' && Number(s?.reseller_price_idr) > 0) return Number(s.reseller_price_idr);
-      if (viewRole === 'member' && Number(s?.member_price_idr) > 0) return Number(s.member_price_idr);
       return Number(s?.price_idr || 0);
     }
 
@@ -497,21 +495,6 @@
       if (t.includes('facebook')) return 'Facebook';
       if (t.includes('twitter') || /\bx\b/.test(t)) return 'X';
       return 'Lainnya';
-    }
-
-    async function invokeEdgeFunction(name, body = undefined) {
-      if (!sb) throw new Error('Klien Supabase belum siap.');
-      const { data: sessData } = await sb.auth.getSession();
-      const token = sessData?.session?.access_token;
-      if (!token) throw new Error('Sesi login habis, silakan login ulang.');
-      const opts = { headers: { Authorization: `Bearer ${token}` } };
-      if (body !== undefined) opts.body = body;
-      const { data, error } = await sb.functions.invoke(name, opts);
-      if (error) {
-        console.error(`Edge function ${name} error:`, error);
-        throw new Error(error.message || `Gagal memanggil ${name} (cek koneksi/CORS/ad-blocker).`);
-      }
-      return data;
     }
 
     function renderStaticUI() {
@@ -705,7 +688,8 @@
       try {
         const { data: orderId, error } = await sb.rpc('create_order_with_wallet', { p_service_id: s.id, p_target_url: target, p_quantity: qty, p_total_price_idr: total });
         if (error) throw error;
-        await invokeEdgeFunction('place-prm4u-order', { order_id: orderId });
+        const { error: fnErr } = await sb.functions.invoke('place-prm4u-order', { body: { order_id: orderId } });
+        if (fnErr) throw fnErr;
         showToast('Pesanan dibuat & dikirim otomatis.');
         await loadDashboard(false);
       } catch (e) { showToast(e.message, 'error'); }
@@ -713,13 +697,13 @@
     }
 
     async function syncOrderStatuses(notify) {
-      try {
-        await invokeEdgeFunction('sync-prm4u-order-status');
-        await loadDashboard(false);
-        if (notify) showToast('Status order diperbarui.');
-      } catch (e) {
-        if (notify) showToast(e.message, 'error');
+      const { error } = await sb.functions.invoke('sync-prm4u-order-status');
+      if (error) {
+        if (notify) showToast(error.message, 'error');
+        return;
       }
+      await loadDashboard(false);
+      if (notify) showToast('Status order diperbarui.');
     }
 
     function selectAmount(v) { document.getElementById('deposit-amount').value = v; }
@@ -735,13 +719,10 @@
         const ref = `DEP-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
         const { error } = await sb.from('deposits').insert({ user_id: user.id, amount_idr: amount, status: 'PENDING', payment_provider: 'Midtrans', provider_reference: ref });
         if (error) throw error;
-        const res = await fetch(`${SUPABASE_URL}/functions/v1/create-midtrans-payment`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ order_id: ref, amount, customer_name: user.email, customer_email: user.email }),
+        const { data, error: fnErr } = await sb.functions.invoke('create-midtrans-payment', {
+          body: { order_id: ref, amount, customer_name: user.email, customer_email: user.email },
         });
-        const data = await res.json();
-        if (!res.ok || !data.snap_token) throw new Error(data.error || 'Gagal membuat transaksi Midtrans.');
+        if (fnErr || !data?.snap_token) throw new Error(fnErr?.message || data?.error || 'Gagal membuat transaksi Midtrans.');
         closeDepositModal();
         window.snap.pay(data.snap_token, {
           onSuccess: () => { showToast('Pembayaran sukses, saldo masuk otomatis.'); loadDashboard(false); },
@@ -784,17 +765,15 @@
       if (sel) sel.value = String(rate);
     }
 
-    async function saveRateAndSync() {
+    async function saveUsdRateOnly() {
       const sel = document.getElementById('adm-usd-rate');
       const rate = normalizeRatePreset(sel?.value);
       localStorage.setItem(USD_RATE_STORAGE_KEY, String(rate));
       if (sb) {
         const { error } = await sb.from('app_settings').upsert({ key: 'usd_to_idr_rate', value: String(rate) }, { onConflict: 'key' });
-        if (error) {
-          showToast('Rate tersimpan lokal, lanjut sync katalog...', 'error');
-        }
+        if (error) return showToast('Rate tersimpan lokal (cek tabel app_settings).', 'error');
       }
-      await syncPrm4uCatalog();
+      showToast(`Rate USD ke IDR diset ke Rp ${rate.toLocaleString('id-ID')}.`);
     }
 
     async function loadAdmin() {
@@ -829,14 +808,11 @@
     }
 
     async function syncPrm4uCatalog() {
-      try {
-        await invokeEdgeFunction('sync-prm4u-catalog');
-        showToast('Katalog PRM4U tersinkron.', 'success');
-        await loadDashboard(false);
-        await loadAdmin();
-      } catch (e) {
-        showToast('Sync gagal: ' + e.message, 'error');
-      }
+      const { error } = await sb.functions.invoke('sync-prm4u-catalog');
+      if (error) return showToast('Sync gagal: ' + (error.message || 'cek Edge Function'), 'error');
+      showToast('Katalog PRM4U tersinkron.', 'success');
+      await loadDashboard(false);
+      await loadAdmin();
     }
 
     function openAuthModal(tab = 'login') { switchAuthTab(tab); document.getElementById('auth-modal').classList.remove('hidden'); }
