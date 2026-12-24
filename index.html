@@ -589,12 +589,34 @@ html, body {
 </button>
 
     </div>
-  </div>
-  <div class="dashGrid">
-    <article class="dashCard" onclick="document.getElementById('riwayatSaldoSection')?.scrollIntoView({behavior:'smooth'})"><small>SALDO WALLET</small><h3 class="amount mono" id="walletBalance">Memuat...</h3><p>Saldo akun siap digunakan untuk pemesanan. <span style="color:var(--cyan)">Lihat riwayat →</span></p></article>
-    <article class="dashCard" onclick="document.getElementById('riwayatDepositSection')?.scrollIntoView({behavior:'smooth'})"><small>TIER AKUN</small><h3 class="mono" id="pricingTierSummary">Member</h3><p id="pricingTierDesc">Deposit terakhir: <strong class="mono" id="depositSummary">Memuat...</strong> · <span style="color:var(--cyan)">Lihat deposit →</span></p></article>
-    <article class="dashCard" onclick="document.getElementById('riwayatPesananSection')?.scrollIntoView({behavior:'smooth'})"><small>TOTAL PESANAN</small><h3 class="mono" id="orderSummary">Memuat...</h3><p>Jumlah pesanan terbaru yang tercatat. <span style="color:var(--cyan)">Lihat riwayat →</span></p></article>
-  </div>
+  <div class="dashGrid grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <article
+    class="dashCard rounded-2xl bg-navy-900/90 border border-slate-700/80 hover:border-indigo-500/60 p-4 cursor-pointer transition-all"
+    onclick="typeof openDrawer === 'function' ? openDrawer('ledger') : document.getElementById('riwayatSaldoSection')?.scrollIntoView({behavior:'smooth'})"
+  >
+    <small class="block text-[11px] font-semibold text-slate-400 tracking-wide">SALDO WALLET</small>
+    <h3 class="amount mono text-xl sm:text-2xl font-extrabold text-white mt-1 tabular-nums" id="walletBalance">Memuat...</h3>
+    <p class="text-xs text-slate-400 mt-1.5">Saldo akun siap digunakan untuk pemesanan. <span class="text-cyan-400 font-semibold">Buka mutasi →</span></p>
+  </article>
+
+  <article
+    class="dashCard rounded-2xl bg-navy-900/90 border border-slate-700/80 hover:border-emerald-500/60 p-4 cursor-pointer transition-all"
+    onclick="typeof openDrawer === 'function' ? openDrawer('deposits') : document.getElementById('riwayatDepositSection')?.scrollIntoView({behavior:'smooth'})"
+  >
+    <small class="block text-[11px] font-semibold text-slate-400 tracking-wide">TIER AKUN</small>
+    <h3 class="mono text-xl sm:text-2xl font-extrabold text-white mt-1" id="pricingTierSummary">Member</h3>
+    <p class="text-xs text-slate-400 mt-1.5" id="pricingTierDesc">Deposit terakhir: <strong class="mono text-slate-200" id="depositSummary">Memuat...</strong> · <span class="text-cyan-400 font-semibold">Buka deposit →</span></p>
+  </article>
+
+  <article
+    class="dashCard rounded-2xl bg-navy-900/90 border border-slate-700/80 hover:border-amber-500/60 p-4 cursor-pointer transition-all"
+    onclick="typeof openDrawer === 'function' ? openDrawer('orders') : document.getElementById('riwayatPesananSection')?.scrollIntoView({behavior:'smooth'})"
+  >
+    <small class="block text-[11px] font-semibold text-slate-400 tracking-wide">TOTAL PESANAN</small>
+    <h3 class="mono text-xl sm:text-2xl font-extrabold text-white mt-1 tabular-nums" id="orderSummary">Memuat...</h3>
+    <p class="text-xs text-slate-400 mt-1.5">Jumlah pesanan terbaru yang tercatat. <span class="text-cyan-400 font-semibold">Buka riwayat →</span></p>
+  </article>
+</div>
 
   <!-- Riwayat ditaruh di atas katalog supaya tidak perlu scroll ribuan layanan -->
   <div class="dashSection" id="riwayatPesananSection">
