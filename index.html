@@ -546,7 +546,7 @@
         b.className = `px-2.5 py-1.5 rounded-lg cursor-pointer text-center ${r === role ? (r === 'admin' ? 'bg-amber-500 text-navy-950 font-bold' : r === 'reseller' ? 'bg-emerald-500 text-navy-950 font-bold' : 'bg-indigo-600 text-white font-bold') : 'text-slate-400 hover:text-white'}`;
       });
       document.getElementById('user-badge').textContent = isAdmin ? 'Admin' : viewRole === 'reseller' ? 'Reseller' : 'Member';
-      document.getElementById('role-price-pill').textContent = viewRole === 'reseller' ? 'Reseller (+20%)' : 'Member (+50%)';
+      document.getElementById('role-price-pill').textContent = viewRole === 'reseller' ? 'Reseller' : 'Member';
       document.getElementById('join-reseller-banner').classList.toggle('hidden', viewRole !== 'member');
       renderServices();
       calculateOrderTotal();
