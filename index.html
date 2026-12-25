@@ -2292,7 +2292,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       }
 
       // 3. Redirect ke halaman pembayaran DOKU Production
-      window.location.href = paymentUrl;
+      localStorage.setItem('sosmedia_pending_doku_order', orderId);window.location.href = paymentUrl;
     } catch (err) {
       alert('Terjadi kesalahan: ' + (err?.message || err));
     } finally {
@@ -2337,7 +2337,38 @@ async function handleCheckDeposit(deposit, accessToken, onSettled) {
   } else {
     alert('Pembayaran masih PENDING. Silakan selesaikan atau cek lagi.');
   }
-}</script>
+}
+async function autoSyncPendingDokuOnReturn() {
+  const pendingOrder = localStorage.getItem('sosmedia_pending_doku_order');
+  if (!pendingOrder || typeof syncDokuDepositStatus !== 'function') return;
+
+  const authClient = window.client || window.supabaseClient;
+  if (!authClient?.auth?.getSession) return;
+
+  const { data: { session } } = await authClient.auth.getSession();
+  const accessToken = session?.access_token || '';
+  if (!accessToken) return;
+
+  const res = await syncDokuDepositStatus({
+    invoiceNumber: pendingOrder,
+    accessToken,
+  });
+
+  if (res?.status === 'APPROVED' || res?.status === 'REJECTED' || res?.already_settled) {
+    localStorage.removeItem('sosmedia_pending_doku_order');
+    if (typeof loadDashboard === 'function') await loadDashboard();
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  autoSyncPendingDokuOnReturn();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    autoSyncPendingDokuOnReturn();
+  }
+});</script>
 
 </body>
 </html>
