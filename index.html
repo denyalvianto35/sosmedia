@@ -11,7 +11,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="SOSMEDIA" />
-<script src="https://app.midtrans.com/snap/snap.js" data-client-key="Mid-client-r3YksU4vQJ3oIexW"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -630,16 +629,16 @@ html, body {
       </div>
         <div id="midtransDepositBox" style="margin-top: 14px;">
     <p style="font-size: 13px; opacity: 0.85; margin: 0 0 10px 0;">
-      Pembayaran otomatis via <strong>Midtrans</strong> (QRIS, GoPay, ShopeePay, Virtual Account Bank). Saldo masuk otomatis setelah pembayaran berhasil.
+      Pembayaran otomatis via <strong>DOKU</strong> (QRIS, GoPay, ShopeePay, Virtual Account Bank). Saldo masuk otomatis setelah pembayaran berhasil.
     </p>
     <div class="depositActions">
       <button
         type="button"
-        id="payWithMidtransBtn"
+        id="payWithDokuBtn"
         class="btn primary"
         style="width: 100%; background: linear-gradient(135deg, #2f86ff, #7c3aed); border: none; color: #fff;"
       >
-        Bayar Otomatis (Midtrans)
+        Bayar Otomatis (DOKU)
       </button>
     </div>
   </div>
@@ -2219,57 +2218,62 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 <script>
   (function () {
-    const payBtn = document.getElementById('payWithMidtransBtn');
-    if (!payBtn) return;
+  const payBtn =
+    document.getElementById('payWithDokuBtn') ||
+    document.getElementById('payWithMidtransBtn');
+  if (!payBtn) return;
 
-    payBtn.addEventListener('click', async () => {
-      const amountInput = document.getElementById('depositAmount');
-      const amount = amountInput ? Number(amountInput.value) : 0;
+  payBtn.addEventListener('click', async () => {
+    const amountInput = document.getElementById('depositAmount');
+    const amount = amountInput ? Number(amountInput.value) : 0;
 
-      if (!amount || amount < 10000) {
-        alert('Minimal deposit adalah Rp 10.000');
-        return;
+    if (!amount || amount < 10000) {
+      alert('Minimal deposit adalah Rp 10.000');
+      return;
+    }
+
+    const originalText = payBtn.textContent;
+    payBtn.disabled = true;
+    payBtn.textContent = 'Memproses pembayaran...';
+
+    try {
+      const sb = window.supabaseClient || window.sb || window.supabase;
+      if (!sb || !sb.auth) {
+        throw new Error('Sesi login tidak ditemukan. Silakan refresh halaman.');
       }
 
-      const originalText = payBtn.textContent;
-      payBtn.disabled = true;
-      payBtn.textContent = 'Memproses pembayaran...';
+      const { data: sessData, error: sessError } = await sb.auth.getSession();
+      const session = sessData?.session;
+      const user = session?.user;
+      if (sessError || !user || !session?.access_token) {
+        throw new Error('Silakan login terlebih dahulu sebelum melakukan deposit.');
+      }
 
-      try {
-        // Ambil user yang sedang login dari Supabase client yang sudah ada di index.html
-        const sb = window.supabaseClient || window.sb || window.supabase;
-        if (!sb || !sb.auth) {
-          throw new Error('Sesi login tidak ditemukan. Silakan refresh halaman.');
-        }
+      const orderId = 'DEP-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
 
-        const { data: authData, error: authError } = await sb.auth.getUser();
-        const user = authData?.user;
-        if (authError || !user) {
-          throw new Error('Silakan login terlebih dahulu sebelum melakukan deposit.');
-        }
+      // 1. Simpan dulu baris PENDING ke tabel deposits agar doku-webhook bisa menemukannya
+      const { error: insertError } = await sb
+        .from('deposits')
+        .insert({
+          user_id: user.id,
+          amount_idr: amount,
+          status: 'PENDING',
+          payment_provider: 'DOKU',
+          provider_reference: orderId,
+        });
 
-        const orderId = 'DEP-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+      if (insertError) {
+        throw new Error('Gagal mencatat deposit: ' + insertError.message);
+      }
 
-        // 1. Simpan dulu baris PENDING ke tabel deposits agar midtrans-webhook bisa menemukannya
-        const { error: insertError } = await sb
-          .from('deposits')
-          .insert({
-            user_id: user.id,
-            amount_idr: amount,
-            status: 'PENDING',
-            payment_provider: 'Midtrans',
-            provider_reference: orderId,
-          });
-
-        if (insertError) {
-          throw new Error('Gagal mencatat deposit: ' + insertError.message);
-        }
-
-        // 2. Minta snap_token ke Edge Function create-midtrans-payment
-        const res = await fetch('https://dlshoadpiaivlnuuxrsk.supabase.co/functions/v1/create-midtrans-payment', {
+      // 2. Minta payment_url ke Edge Function create-doku-payment
+      const res = await fetch(
+        'https://dlshoadpiaivlnuuxrsk.supabase.co/functions/v1/create-doku-payment',
+        {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + session.access_token,
           },
           body: JSON.stringify({
             order_id: orderId,
@@ -2277,39 +2281,26 @@ document.addEventListener("DOMContentLoaded",()=>{
             customer_name: user.user_metadata?.full_name || user.email || 'Pelanggan SOSMEDIA',
             customer_email: user.email || 'customer@sosmedia.digital',
           }),
-        });
-
-        const data = await res.json();
-
-        if (!res.ok || !data.snap_token) {
-          throw new Error(data.error || 'Gagal mendapatkan token pembayaran Midtrans.');
         }
+      );
 
-        // 3. Buka pop-up Midtrans Snap
-        window.snap.pay(data.snap_token, {
-          onSuccess: function () {
-            alert('Pembayaran berhasil! Saldo akan masuk otomatis dalam beberapa saat.');
-            location.reload();
-          },
-          onPending: function () {
-            alert('Menunggu pembayaran Anda. Silakan selesaikan pembayaran sesuai instruksi.');
-            location.reload();
-          },
-          onError: function () {
-            alert('Pembayaran gagal. Silakan coba lagi.');
-          },
-          onClose: function () {
-            console.log('Popup pembayaran ditutup sebelum selesai.');
-          },
-        });
-      } catch (err) {
-        alert('Terjadi kesalahan: ' + err.message);
-      } finally {
-        payBtn.disabled = false;
-        payBtn.textContent = originalText;
+      const data = await res.json().catch(() => ({}));
+      const paymentUrl = data?.payment_url || data?.response?.payment?.url;
+
+      if (!res.ok || !paymentUrl) {
+        throw new Error(data?.error || 'Gagal membuat transaksi DOKU.');
       }
-    });
-  })();
+
+      // 3. Redirect ke halaman pembayaran DOKU Production
+      window.location.href = paymentUrl;
+    } catch (err) {
+      alert('Terjadi kesalahan: ' + (err?.message || err));
+    } finally {
+      payBtn.disabled = false;
+      payBtn.textContent = originalText;
+    }
+  });
+})();
 </script>
 
 </body>
