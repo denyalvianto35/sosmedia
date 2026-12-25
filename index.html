@@ -2342,11 +2342,23 @@ async function autoSyncPendingDokuOnReturn() {
   const pendingOrder = localStorage.getItem('sosmedia_pending_doku_order');
   if (!pendingOrder || typeof syncDokuDepositStatus !== 'function') return;
 
+  let accessToken = '';
   const authClient = window.client || window.supabaseClient;
-  if (!authClient?.auth?.getSession) return;
+  if (authClient?.auth?.getSession) {
+    const { data } = await authClient.auth.getSession();
+    accessToken = data?.session?.access_token || '';
+  }
 
-  const { data: { session } } = await authClient.auth.getSession();
-  const accessToken = session?.access_token || '';
+  if (!accessToken) {
+    const sbKey = Object.keys(localStorage).find((k) => k.startsWith('sb-') && k.endsWith('-auth-token'));
+    if (sbKey) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(sbKey) || '{}');
+        accessToken = parsed?.access_token || parsed?.currentSession?.access_token || '';
+      } catch (_) {}
+    }
+  }
+
   if (!accessToken) return;
 
   const res = await syncDokuDepositStatus({
