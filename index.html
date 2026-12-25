@@ -2343,20 +2343,19 @@ async function autoSyncPendingDokuOnReturn() {
   if (!pendingOrder || typeof syncDokuDepositStatus !== 'function') return;
 
   let accessToken = '';
-  const authClient = window.client || window.supabaseClient;
-  if (authClient?.auth?.getSession) {
-    const { data } = await authClient.auth.getSession();
-    accessToken = data?.session?.access_token || '';
-  }
-
-  if (!accessToken) {
-    const sbKey = Object.keys(localStorage).find((k) => k.startsWith('sb-') && k.endsWith('-auth-token'));
-    if (sbKey) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(sbKey) || '{}');
-        accessToken = parsed?.access_token || parsed?.currentSession?.access_token || '';
-      } catch (_) {}
-    }
+  const keys = Object.keys(localStorage).filter(
+    (k) => k.includes('sb-') || k.includes('auth') || k.includes('supabase')
+  );
+  for (const k of keys) {
+    try {
+      const v = JSON.parse(localStorage.getItem(k) || '{}');
+      accessToken =
+        v?.access_token ||
+        v?.currentSession?.access_token ||
+        v?.session?.access_token ||
+        '';
+      if (accessToken) break;
+    } catch (_) {}
   }
 
   if (!accessToken) return;
@@ -2366,7 +2365,19 @@ async function autoSyncPendingDokuOnReturn() {
     accessToken,
   });
 
-  if (res?.status === 'APPROVED' || res?.status === 'REJECTED' || res?.already_settled) {
+  const status = String(res?.status || '').toUpperCase();
+  const dokuStatus = String(res?.doku_status || '').toUpperCase();
+
+  if (status === 'APPROVED' || res?.settled || res?.already_settled) {
+    localStorage.removeItem('sosmedia_pending_doku_order');
+    if (typeof loadDashboard === 'function') await loadDashboard();
+  } else if (
+    status === 'REJECTED' ||
+    status === 'EXPIRED' ||
+    status === 'FAILED' ||
+    dokuStatus === 'EXPIRED' ||
+    dokuStatus === 'FAILED'
+  ) {
     localStorage.removeItem('sosmedia_pending_doku_order');
     if (typeof loadDashboard === 'function') await loadDashboard();
   }
