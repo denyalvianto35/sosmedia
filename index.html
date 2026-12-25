@@ -2301,7 +2301,43 @@ document.addEventListener("DOMContentLoaded",()=>{
     }
   });
 })();
-</script>
+async function syncDokuDepositStatus({ depositId = null, invoiceNumber = null, accessToken = '' }) {
+  const res = await fetch('https://dlshoadpiaivlnuuxrsk.supabase.co/functions/v1/check-doku-status', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({
+      deposit_id: depositId,
+      invoice_number: invoiceNumber,
+    }),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    return { status: 'PENDING', error: data?.error || 'Gagal cek status DOKU' };
+  }
+  return data;
+}
+
+async function handleCheckDeposit(deposit, accessToken, onSettled) {
+  const res = await syncDokuDepositStatus({
+    depositId: deposit.id,
+    invoiceNumber: deposit.provider_reference,
+    accessToken,
+  });
+
+  if (res.status === 'APPROVED') {
+    if (typeof onSettled === 'function') await onSettled();
+    alert('Deposit berhasil! Saldo sudah masuk.');
+  } else if (res.status === 'REJECTED') {
+    if (typeof onSettled === 'function') await onSettled();
+    alert('Deposit gagal atau kedaluwarsa. Silakan buat deposit baru.');
+  } else {
+    alert('Pembayaran masih PENDING. Silakan selesaikan atau cek lagi.');
+  }
+}</script>
 
 </body>
 </html>
