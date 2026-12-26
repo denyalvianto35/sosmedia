@@ -682,8 +682,8 @@ body:not(.loggedIn) .wrap { display: none !important; }
     const btn = document.getElementById('auth-submit-btn');
     const pass = document.getElementById('auth-password');
     if (btn) btn.textContent = isLogin ? 'Masuk ke Dashboard' : 'Daftar & Masuk';
-    if (pass) pass.autocomplete = isLogin ? 'current-password' : 'new-password';const usernameInput = document.getElementById('auth-username');
-  const usernameInput = document.getElementById('auth-username');
+    if (pass) pass.autocomplete = isLogin ? 'current-password' : 'new-password';
+ const usernameInput = document.getElementById('auth-username');
 if (usernameInput) {
   usernameInput.hidden = isLogin;
   usernameInput.required = !isLogin;
