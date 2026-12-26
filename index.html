@@ -619,7 +619,52 @@
   }
 
   window.syncPendingDokuDeposits = syncPendingDokuDeposits;
+let dokuPollTimer = null;
 
+  async function autoCheckUserPendingDeposits(force = false) {
+    const sb = window.sb;
+    const cfg = window.SB_CFG;
+    if (!sb?.auth || !cfg?.url || !cfg?.anonKey || typeof window.syncPendingDokuDeposits !== "function") return;
+
+    const { data: userRes } = await sb.auth.getUser().catch(() => ({ data: null }));
+    const userId = userRes?.user?.id;
+    if (!userId) return;
+
+    const { data: rows } = await sb
+      .from(cfg.tables?.deposits || "deposits")
+      .select("provider_reference, status, created_at")
+      .eq("user_id", userId)
+      .eq("status", "PENDING")
+      .order("created_at", { ascending: false })
+      .limit(5);
+
+    window.__latestDeposits = rows || [];
+    if (!rows || !rows.length) return;
+
+    await window.syncPendingDokuDeposits(rows, {
+      force,
+      onUpdated: async () => {
+        if (typeof window.loadAdminData === "function") {
+          await window.loadAdminData().catch(() => {});
+        }
+        if (typeof window.refreshLiveUI === "function") {
+          await window.refreshLiveUI().catch(() => {});
+        }
+      },
+    });
+  }
+
+  window.autoCheckUserPendingDeposits = autoCheckUserPendingDeposits;
+
+  window.addEventListener("load", () => {
+    setTimeout(() => autoCheckUserPendingDeposits(true), 1200);
+    if (dokuPollTimer) clearInterval(dokuPollTimer);
+    dokuPollTimer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        autoCheckUserPendingDeposits(false);
+      }
+    }, 20000);
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && Array.isArray(window.__latestDeposits)) {
       syncPendingDokuDeposits(window.__latestDeposits, { onUpdated: window.__refreshDepositAndBalance });
