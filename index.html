@@ -628,6 +628,7 @@ body:not(.loggedIn) .wrap { display: none !important; }
     <form id="sos-auth-form" onsubmit="submitSosAuth(event)">
       <input id="auth-email" type="email" placeholder="Email" autocomplete="email" required />
       <input id="auth-password" type="password" placeholder="Password" autocomplete="current-password" required />
+      <input id="auth-username" type="text" placeholder="Username (contoh: deny_vip)" autocomplete="username" hidden />
       <button type="submit" id="auth-submit-btn" class="sos-auth-submit">Masuk ke Dashboard</button>
       <p id="sos-auth-msg" class="sos-auth-msg"></p>
     </form>
@@ -637,8 +638,26 @@ body:not(.loggedIn) .wrap { display: none !important; }
 <script>
   let sosAuthMode = 'login';
 
-  function getSosSupabaseClient() {
-    return window.client || window.supabaseClient || null;
+ function getSosSupabaseClient() {
+    const candidates = [
+      window.client,
+      window.supabaseClient,
+      window.sb,
+      typeof client !== 'undefined' ? client : null,
+      typeof supabaseClient !== 'undefined' ? supabaseClient : null,
+      typeof sb !== 'undefined' ? sb : null,
+    ];
+    const found = candidates.find((c) => c && c.auth && typeof c.auth.signInWithPassword === 'function');
+    if (found) return found;
+
+    const url = window.SUPABASE_URL || window.supabaseUrl;
+    const key = window.SUPABASE_ANON_KEY || window.supabaseAnonKey;
+    const sdk = window.supabase;
+    if (url && key && sdk && typeof sdk.createClient === 'function') {
+      window.supabaseClient = sdk.createClient(url, key);
+      return window.supabaseClient;
+    }
+    return null;
   }
 
   function openAuthModal(mode = 'login') {
@@ -663,10 +682,15 @@ body:not(.loggedIn) .wrap { display: none !important; }
     const btn = document.getElementById('auth-submit-btn');
     const pass = document.getElementById('auth-password');
     if (btn) btn.textContent = isLogin ? 'Masuk ke Dashboard' : 'Daftar & Masuk';
-    if (pass) pass.autocomplete = isLogin ? 'current-password' : 'new-password';
-  }
+    if (pass) pass.autocomplete = isLogin ? 'current-password' : 'new-password';const usernameInput = document.getElementById('auth-username');
+  const usernameInput = document.getElementById('auth-username');
+if (usernameInput) {
+  usernameInput.hidden = isLogin;
+  usernameInput.required = !isLogin;
+}
 
   function enterDashboardAtTop() {
+    document.body.classList.add('loggedIn');
     const landing = document.getElementById('landing-hero');
     const modal = document.getElementById('sos-auth-modal');
     if (landing) landing.style.display = 'none';
@@ -691,11 +715,22 @@ body:not(.loggedIn) .wrap { display: none !important; }
     }
     if (btn) btn.disabled = true;
     if (msg) msg.textContent = '';
+const username = document.getElementById('auth-username')?.value?.trim() || '';
+  const username = document.getElementById('auth-username')?.value?.trim() || '';
+  if (sosAuthMode === 'register' && !username) {
+    if (msg) msg.textContent = 'Username wajib diisi untuk daftar akun.';
+    if (btn) btn.disabled = false;
+    return;
+  }
 
-    try {
-      const result = sosAuthMode === 'register'
-        ? await sb.auth.signUp({ email, password })
-        : await sb.auth.signInWithPassword({ email, password });
+  try {
+    const result = sosAuthMode === 'register'
+      ? await sb.auth.signUp({
+          email,
+          password,
+          options: { data: { username } },
+        })
+      : await sb.auth.signInWithPassword({ email, password });
 
       if (result.error) {
         if (msg) msg.textContent = result.error.message || 'Gagal autentikasi.';
