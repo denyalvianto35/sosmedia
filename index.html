@@ -528,7 +528,7 @@
       rpcs: {
         createOrder: 'create_order_with_wallet',
         adminSetRole: 'admin_set_user_role',
-        refundOrder: 'refund_cancelled_order',
+        refundOrder: 'null',
       },
       functions: {
         placeOrderProvider: 'place-prm4u-order',
@@ -734,23 +734,23 @@
       }
     }
 
-    async function processRefundsForCancelledOrders(rawOrderRows) {
-      if (!client || !Array.isArray(rawOrderRows) || !SB_CFG.rpcs.refundOrder) return false;
-      let refundedAny = false;
-      for (const r of rawOrderRows) {
-        const st = String(r.status || '').toUpperCase();
-        if (['CANCELLED', 'REJECTED', 'REFUNDED'].includes(st) && r.refunded !== true && r.id) {
-          try {
-            const { data, error } = await client.rpc(SB_CFG.rpcs.refundOrder, { p_order_id: Number(r.id) });
-            if (!error && data?.ok && !data?.already_refunded) {
-              refundedAny = true;
-              showToast(`Refund order #${r.id} (${formatRupiah(data.refunded_idr)}) masuk ke saldo.`);
-            }
-          } catch (_) {}
+   async function processRefundsForCancelledOrders(rawOrderRows) {
+  if (!client || !Array.isArray(rawOrderRows) || !SB_CFG.rpcs.refundOrder) return false;
+  let refundedAny = false;
+  for (const r of rawOrderRows) {
+    const st = String(r.status || '').toUpperCase();
+    if (['CANCELLED', 'REJECTED', 'REFUNDED'].includes(st) && r.refunded !== true && r.id) {
+      try {
+        const { data, error } = await client.rpc(SB_CFG.rpcs.refundOrder, { p_order_id: Number(r.id) });
+        if (!error && data?.ok && !data?.already_refunded) {
+          refundedAny = true;
+          showToast(`Refund order #${r.id} (${formatRupiah(data.refunded_idr)}) masuk ke saldo.`);
         }
-      }
-      return refundedAny;
+      } catch (_) {}
     }
+  }
+  return refundedAny;
+}
 
     async function loadAdminData() {
       if (!client || !isCurrentAdmin) return;
