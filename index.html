@@ -729,7 +729,7 @@ if (usernameInput) {
           email,
           password,
           options: { data: { username } },
-        })
+        }
       : await sb.auth.signInWithPassword({ email, password });
 
       if (result.error) {
