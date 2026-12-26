@@ -552,7 +552,80 @@
         promise,
         new Promise((_, reject) => setTimeout(() => reject(new Error('Koneksi timeout. Silakan coba lagi.')), ms)),
       ]);
+(() => {
+  const COOLDOWN_MS = 15000;
+  let lastSyncAt = 0;
+  let syncInFlight = false;
 
+  async function syncPendingDokuDeposits(deposits = [], { force = false, onUpdated = null } = {}) {
+    if (syncInFlight) return;
+    const now = Date.now();
+    if (!force && now - lastSyncAt < COOLDOWN_MS) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const returnInvoice = (params.get("doku_inv") || "").trim();
+
+    const pendingInvoices = (Array.isArray(deposits) ? deposits : [])
+      .filter((d) => String(d?.status || "").toUpperCase() === "PENDING")
+      .map((d) => String(d?.provider_reference || d?.invoice_number || "").trim())
+      .filter(Boolean);
+
+    const targets = Array.from(new Set([...(returnInvoice ? [returnInvoice] : []), ...pendingInvoices])).slice(0, 5);
+    if (!targets.length) return;
+
+    const sessionRes = await window.sb?.auth?.getSession?.();
+    const token = sessionRes?.data?.session?.access_token;
+    if (!token || !window.SB_CFG?.url || !window.SB_CFG?.anonKey) return;
+
+    syncInFlight = true;
+    lastSyncAt = now;
+
+    try {
+      let changed = false;
+      for (const inv of targets) {
+        const res = await withTimeout(
+          fetch(`${window.SB_CFG.url}/functions/v1/check-doku-status`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": window.SB_CFG.anonKey,
+              "Authorization": `Bearer ${token}`,
+            },
+            body: JSON.stringify({ invoice_number: inv }),
+          }),
+          15000,
+        );
+        if (!res.ok) continue;
+        const data = await res.json().catch(() => null);
+        if (data && (data.settled || data.status === "APPROVED" || data.status === "REJECTED")) {
+          changed = true;
+        }
+      }
+
+      if (returnInvoice) {
+        params.delete("doku_inv");
+        const cleanUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ""}${window.location.hash}`;
+        window.history.replaceState({}, "", cleanUrl);
+      }
+
+      if (changed && typeof onUpdated === "function") {
+        await onUpdated();
+      }
+    } catch (err) {
+      console.warn("Auto-sync DOKU gagal:", err);
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  window.syncPendingDokuDeposits = syncPendingDokuDeposits;
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && Array.isArray(window.__latestDeposits)) {
+      syncPendingDokuDeposits(window.__latestDeposits, { onUpdated: window.__refreshDepositAndBalance });
+    }
+  });
+})();
     // ==================== 2. STATE LIVE ====================
     let currentUser = null;
     let currentRole = 'member';
@@ -799,6 +872,11 @@
           });
         });
       }
+  window.__latestDeposits = deposits;
+  window.__refreshDepositAndBalance = typeof loadAdminData === 'function' ? loadAdminData : null;
+  window.syncPendingDokuDeposits?.(deposits, {
+    onUpdated: window.__refreshDepositAndBalance,
+  });
 
       if (Array.isArray(oRes?.data)) {
         orders.length = 0;
