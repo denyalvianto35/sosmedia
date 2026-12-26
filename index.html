@@ -643,13 +643,8 @@ let dokuPollTimer = null;
 
     await window.syncPendingDokuDeposits(rows, {
       force,
-      onUpdated: async () => {
-        if (typeof window.loadAdminData === "function") {
-          await window.loadAdminData().catch(() => {});
-        }
-        if (typeof window.refreshLiveUI === "function") {
-          await window.refreshLiveUI().catch(() => {});
-        }
+    onUpdated: async () => {
+        await refreshWalletAndDepositsUI();
       },
     });
   }
@@ -669,6 +664,96 @@ let dokuPollTimer = null;
     if (document.visibilityState === "visible" && Array.isArray(window.__latestDeposits)) {
       syncPendingDokuDeposits(window.__latestDeposits, { onUpdated: window.__refreshDepositAndBalance });
     }
+  });
+  let __dokuAuthHookAttached = false;
+  let __dokuLastForceAt = 0;
+
+  async function refreshWalletAndDepositsUI() {
+    const sb = window.sb;
+    const cfg = window.SB_CFG;
+    if (!sb?.auth) return;
+
+    const { data: userRes } = await sb.auth.getUser().catch(() => ({ data: null }));
+    const userId = userRes?.user?.id;
+    if (!userId) return;
+
+    const { data: wallet } = await sb
+      .from(cfg?.tables?.wallets || "wallets")
+      .select("*")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    const latestBalance = Number(wallet?.balance ?? wallet?.balance_idr ?? NaN);
+    if (Number.isFinite(latestBalance)) {
+      window.__latestWalletBalance = latestBalance;
+      if (typeof balance !== "undefined") balance = latestBalance;
+    }
+
+    const { data: deps } = await sb
+      .from(cfg?.tables?.deposits || "deposits")
+      .select("*")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if (Array.isArray(deps)) {
+      window.__latestDeposits = deps;
+    }
+
+    for (const fnName of [
+      "renderDeposits",
+      "renderDepositHistory",
+      "renderWalletBalance",
+      "updateBalanceUI",
+      "refreshLiveUI",
+      "loadLiveData",
+    ]) {
+      if (typeof window[fnName] === "function") {
+        await Promise.resolve(window[fnName]()).catch(() => {});
+      }
+    }
+    if (typeof loadAdminData === "function" && typeof isCurrentAdmin !== "undefined" && isCurrentAdmin) {
+      await loadAdminData().catch(() => {});
+    }
+  }
+
+  function triggerAutoDokuSync(force = false) {
+    const now = Date.now();
+    if (force && now - __dokuLastForceAt < 3000) return;
+    if (force) __dokuLastForceAt = now;
+    if (typeof window.autoCheckUserPendingDeposits === "function") {
+      window.autoCheckUserPendingDeposits(force).catch(() => {});
+    }
+  }
+
+  function attachDokuAuthTriggers() {
+    if (__dokuAuthHookAttached) return;
+    const sb = window.sb;
+    if (!sb?.auth?.onAuthStateChange) return;
+    __dokuAuthHookAttached = true;
+
+    sb.auth.onAuthStateChange((event, session) => {
+      if (!session?.user) return;
+      if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+        setTimeout(() => triggerAutoDokuSync(true), 600);
+      }
+    });
+  }
+
+  window.__refreshDepositAndBalance = refreshWalletAndDepositsUI;
+
+  attachDokuAuthTriggers();
+  window.addEventListener("load", () => {
+    attachDokuAuthTriggers();
+    setTimeout(() => triggerAutoDokuSync(true), 1200);
+  });
+
+  window.addEventListener("focus", () => {
+    if (document.visibilityState === "visible") triggerAutoDokuSync(true);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") triggerAutoDokuSync(true);
   });
 })();
     // ==================== 2. STATE LIVE ====================
