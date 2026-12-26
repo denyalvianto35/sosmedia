@@ -222,7 +222,6 @@
               <div class="flex items-center gap-2 flex-wrap mb-1">
                 <span class="text-xs font-medium text-slate-400">Saldo Dompet Anda</span>
                 <span id="role-price-pill" class="inline-flex items-center gap-1 text-[11px] text-indigo-300 font-medium bg-indigo-500/10 border border-indigo-500/25 px-2 py-0.5 rounded-full">Member</span>
-                <span id="sync-status-pill" class="inline-flex items-center gap-1 text-[10px] text-slate-400 bg-slate-800/80 border border-slate-700 px-2 py-0.5 rounded-full">Menunggu Sesi</span>
               </div>
               <div id="wallet-balance" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight tabular-nums">Rp 0</div>
             </div>
@@ -359,7 +358,7 @@
           <div id="adm-deposits-list" class="flex flex-col gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
         </section>
         <section id="adm-panel-orders" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4 shadow-xl">
-          <div class="flex items-center justify-between gap-2 mb-3"><h2 class="text-sm font-bold text-white">Daftar Order</h2><select id="adm-ord-filter" onchange="renderAdminOrders()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200"><option value="ALL">Semua</option><option value="COMPLETED">COMPLETED</option><option value="PROCESSING">PROCESSING</option><option value="CANCELLED">CANCELLED</option></select></div>
+          <div class="flex items-center justify-between gap-2 mb-3"><h2 class="text-sm font-bold text-white">Daftar Order</h2><select id="adm-ord-filter" onchange="renderAdminOrders()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200"><option value="ALL">Semua</option><option value="COMPLETED">COMPLETED</option><option value="PROCESSING">PROCESSING</option><option value="CANCELLED">CANCELLED</option><option value="REJECTED">REJECTED</option></select></div>
           <div id="adm-orders-list" class="flex flex-col gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
         </section>
         <section id="adm-panel-users" class="adm-panel hidden rounded-2xl bg-navy-800/90 border border-slate-700/70 p-4 shadow-xl">
@@ -528,9 +527,12 @@
       },
       rpcs: {
         createOrder: 'create_order_with_wallet',
+        adminSetRole: 'admin_set_user_role',
+        refundOrder: 'refund_cancelled_order',
       },
       functions: {
         placeOrderProvider: 'place-prm4u-order',
+        syncOrderStatus: 'sync-prm4u-order-status',
         createDeposit: null,
       },
     };
@@ -559,6 +561,7 @@
     let activeTab = null;
     let activeCategory = 'Instagram';
     let catalogModalCategory = 'Semua';
+    const roleUpdatingIds = new Set();
 
     const settings = { usdRate: 16200, markupMember: 50, markupReseller: 20, markupChild: 10 };
 
@@ -609,11 +612,6 @@
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3200);
     };
     function showLiveError(msg) {
-      const pill = document.getElementById('sync-status-pill');
-      if (pill) {
-        pill.textContent = 'Sync Error';
-        pill.className = 'inline-flex items-center gap-1 text-[10px] text-rose-300 bg-rose-500/15 border border-rose-500/40 px-2 py-0.5 rounded-full';
-      }
       showToast(msg, 'error');
     }
     const openWhatsAppSupport = (topic = 'Bantuan Umum') => {
@@ -622,7 +620,7 @@
     const openJoinReseller = () => openWhatsAppSupport('Join Reseller');
 
     function normalizeRole(role) {
-      const r = String(role || 'customer').toLowerCase();
+      const r = String(role || 'customer').toLowerCase().trim();
       if (r === 'admin' || r === 'super_admin') return 'admin';
       if (r === 'reseller' || r === 'vip') return 'reseller';
       return 'member';
@@ -711,11 +709,46 @@
       return Object.keys(grouped).length ? grouped : null;
     }
 
+    async function syncOrdersWithProvider() {
+      if (!client || !currentUser || !SB_CFG.functions.syncOrderStatus) return false;
+      const activeIds = orders
+        .filter((o) => ['PROCESSING', 'PENDING', 'IN_PROGRESS'].includes(String(o.status).toUpperCase()))
+        .map((o) => o.id)
+        .filter(Boolean);
+      if (!activeIds.length) return false;
+      try {
+        const { data, error } = await client.functions.invoke(SB_CFG.functions.syncOrderStatus, {
+          body: { order_ids: activeIds },
+        });
+        return !error && Boolean(data?.updated);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function processRefundsForCancelledOrders(rawOrderRows) {
+      if (!client || !Array.isArray(rawOrderRows) || !SB_CFG.rpcs.refundOrder) return false;
+      let refundedAny = false;
+      for (const r of rawOrderRows) {
+        const st = String(r.status || '').toUpperCase();
+        if (['CANCELLED', 'REJECTED', 'REFUNDED'].includes(st) && r.refunded !== true && r.id) {
+          try {
+            const { data, error } = await client.rpc(SB_CFG.rpcs.refundOrder, { p_order_id: Number(r.id) });
+            if (!error && data?.ok && !data?.already_refunded) {
+              refundedAny = true;
+              showToast(`Refund order #${r.id} (${formatRupiah(data.refunded_idr)}) masuk ke saldo.`);
+            }
+          } catch (_) {}
+        }
+      }
+      return refundedAny;
+    }
+
     async function loadAdminData() {
       if (!client || !isCurrentAdmin) return;
 
       const [pRes, wRes, dRes, oRes] = await Promise.all([
-        client.from(SB_CFG.tables.profiles).select('*').order('created_at', { ascending: false }).limit(200),
+        client.from(SB_CFG.tables.profiles).select('*').limit(200),
         client.from(SB_CFG.tables.wallets).select('*').limit(200),
         client.from(SB_CFG.tables.deposits).select('*').order('created_at', { ascending: false }).limit(100),
         client.from(SB_CFG.tables.orders).select('*').order('created_at', { ascending: false }).limit(100),
@@ -769,6 +802,7 @@
             qty: Number(r.quantity ?? r.qty ?? 0),
             price: Number(r.total_price_idr ?? r.price ?? 0),
             status: String(r.status || 'PROCESSING').toUpperCase(),
+            refunded: Boolean(r.refunded),
             date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '-',
           });
         });
@@ -784,8 +818,6 @@
       if (!currentUser) return false;
 
       const u = currentUser;
-      const syncPill = document.getElementById('sync-status-pill');
-      if (syncPill) syncPill.textContent = 'Menyinkronkan...';
 
       const [roleVal, profRes, w, d, o, sMap, l] = await Promise.all([
         resolveUserRoleAuto(u),
@@ -806,7 +838,8 @@
       ].filter(Boolean);
       if (errs.length) showLiveError(`Sebagian tabel gagal dibaca (${errs.join(' | ')})`);
 
-      currentRole = normalizeRole(roleVal || profRes?.data?.role || 'customer');
+      const rawRole = profRes?.data?.role ?? roleVal ?? 'customer';
+      currentRole = normalizeRole(rawRole);
       isCurrentAdmin = currentRole === 'admin';
 
       balance = w?.data ? Number(w.data.balance ?? w.data.saldo ?? 0) : 0;
@@ -834,24 +867,66 @@
             qty: Number(r.quantity ?? r.qty ?? 0),
             price: Number(r.total_price_idr ?? r.price ?? 0),
             status: String(r.status || 'PROCESSING').toUpperCase(),
+            refunded: Boolean(r.refunded),
             date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '-',
           });
         });
       }
 
-      ledger.length = 0;
-      if (Array.isArray(l?.data)) {
-        l.data.forEach((r, i) => {
-          const et = String(r.entry_type || r.type || '').toUpperCase();
-          const isCredit = et.includes('CREDIT') || et.includes('TOPUP') || et.includes('DEPOSIT') || et.includes('REFUND');
-          ledger.push({
-            id: r.id ? String(r.id) : `LDG-${i + 1}`,
-            type: isCredit ? 'CREDIT' : 'DEBIT',
-            amount: Number(r.amount_idr ?? r.amount ?? 0),
-            desc: r.description || r.note || 'Mutasi Saldo',
-            date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '-',
+      // Sinkron status PRM4U & refund otomatis jika ada order batal/ditolak
+      const synced = await syncOrdersWithProvider();
+      const refunded = await processRefundsForCancelledOrders(o?.data || []);
+      if (synced || refunded) {
+        const [wRefresh, oRefresh, lRefresh] = await Promise.all([
+          client.from(SB_CFG.tables.wallets).select('*').eq('user_id', u.id).maybeSingle(),
+          client.from(SB_CFG.tables.orders).select('*').eq('user_id', u.id).order('created_at', { ascending: false }).limit(50),
+          client.from(SB_CFG.tables.ledger).select('*').eq('user_id', u.id).order('created_at', { ascending: false }).limit(50),
+        ]);
+        if (wRefresh?.data) balance = Number(wRefresh.data.balance ?? wRefresh.data.saldo ?? 0);
+        if (Array.isArray(oRefresh?.data)) {
+          orders.length = 0;
+          oRefresh.data.forEach((r) => {
+            orders.push({
+              id: String(r.id ?? ''),
+              service: r.service_name || r.service || `Layanan #${r.service_id ?? ''}`,
+              target: r.target_url || r.target || '',
+              qty: Number(r.quantity ?? r.qty ?? 0),
+              price: Number(r.total_price_idr ?? r.price ?? 0),
+              status: String(r.status || 'PROCESSING').toUpperCase(),
+              refunded: Boolean(r.refunded),
+              date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '-',
+            });
           });
-        });
+        }
+        if (Array.isArray(lRefresh?.data)) {
+          ledger.length = 0;
+          lRefresh.data.forEach((r, i) => {
+            const et = String(r.entry_type || r.type || '').toUpperCase();
+            const isCredit = et.includes('CREDIT') || et.includes('TOPUP') || et.includes('DEPOSIT') || et.includes('REFUND');
+            ledger.push({
+              id: r.id ? String(r.id) : `LDG-${i + 1}`,
+              type: isCredit ? 'CREDIT' : 'DEBIT',
+              amount: Number(r.amount_idr ?? r.amount ?? 0),
+              desc: r.description || r.note || 'Mutasi Saldo',
+              date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '-',
+            });
+          });
+        }
+      } else {
+        ledger.length = 0;
+        if (Array.isArray(l?.data)) {
+          l.data.forEach((r, i) => {
+            const et = String(r.entry_type || r.type || '').toUpperCase();
+            const isCredit = et.includes('CREDIT') || et.includes('TOPUP') || et.includes('DEPOSIT') || et.includes('REFUND');
+            ledger.push({
+              id: r.id ? String(r.id) : `LDG-${i + 1}`,
+              type: isCredit ? 'CREDIT' : 'DEBIT',
+              amount: Number(r.amount_idr ?? r.amount ?? 0),
+              desc: r.description || r.note || 'Mutasi Saldo',
+              date: r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '-',
+            });
+          });
+        }
       }
 
       if (sMap && Object.keys(sMap).length) {
@@ -870,11 +945,6 @@
       document.getElementById('user-display-name').textContent = displayName;
       document.getElementById('acc-display-name').textContent = displayName;
       document.getElementById('acc-email').textContent = u.email || '';
-
-      if (syncPill && !errs.length) {
-        syncPill.textContent = sMap ? 'Terhubung Supabase' : 'Services Kosong';
-        syncPill.className = 'inline-flex items-center gap-1 text-[10px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full';
-      }
 
       if (isCurrentAdmin) await loadAdminData();
 
@@ -1181,24 +1251,58 @@
       const f = document.getElementById('adm-ord-filter').value;
       document.getElementById('adm-orders-list').innerHTML = orders.filter((o) => f === 'ALL' || o.status === f).map((o) => `<div class="p-3.5 rounded-xl bg-navy-900 border border-slate-700/70 flex justify-between items-center text-xs"><div><div class="font-bold text-white">${o.service} • ${o.status}</div><div class="text-slate-400">#${o.id} • ${o.qty} unit • ${formatRupiah(o.price)}</div></div></div>`).join('') || '<div class="py-6 text-center text-xs text-slate-500">Kosong</div>';
     }
+
+    async function adminChangeUserRole(userId, newRole) {
+      if (!client || !isCurrentAdmin || !userId) return;
+      if (roleUpdatingIds.has(userId)) return;
+      roleUpdatingIds.add(userId);
+      const dbRole = newRole === 'member' ? 'customer' : newRole;
+
+      try {
+        const { error } = await client.rpc(SB_CFG.rpcs.adminSetRole, {
+          target_user_id: userId,
+          new_role: dbRole,
+        });
+        if (error) {
+          const { error: updErr } = await client
+            .from(SB_CFG.tables.profiles)
+            .update({ role: dbRole })
+            .eq('id', userId);
+          if (updErr) throw error;
+        }
+        showToast(`Role user diperbarui menjadi ${newRole.toUpperCase()}.`);
+        await loadAdminData();
+      } catch (err) {
+        showToast(`Gagal ubah role: ${err.message || err}`, 'error');
+        renderAdminUsers();
+      } finally {
+        roleUpdatingIds.delete(userId);
+      }
+    }
+
     function renderAdminUsers() {
       const el = document.getElementById('adm-users-list');
       if (!el) return;
       el.innerHTML = users.length
         ? users.map((u) => `
-            <div class="p-3.5 rounded-xl bg-navy-900 border border-slate-700/70 flex justify-between items-center gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-navy-900 border border-slate-700/70 flex flex-wrap justify-between items-center gap-3 text-xs">
               <div class="min-w-0">
                 <div class="font-bold text-white truncate">${u.name}</div>
                 <div class="text-slate-400 truncate">${u.email} • ${u.date}</div>
               </div>
-              <div class="text-right shrink-0">
-                <div class="font-bold text-emerald-400 tabular-nums">${formatRupiah(u.balance)}</div>
-                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${u.role === 'admin' ? 'bg-amber-500/15 text-amber-300' : u.role === 'reseller' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-indigo-500/15 text-indigo-300'}">${u.role}</span>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="font-bold text-emerald-400 tabular-nums">${formatRupiah(u.balance)}</span>
+                <select onchange="adminChangeUserRole('${u.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-white text-xs font-semibold cursor-pointer">
+                  <option value="member" ${u.role === 'member' ? 'selected' : ''}>Member</option>
+                  <option value="reseller" ${u.role === 'reseller' ? 'selected' : ''}>Reseller</option>
+                  <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                </select>
               </div>
             </div>
           `).join('')
-        : '<div class="py-6 text-center text-xs text-slate-500">Belum ada data user (cek policy RLS profiles untuk admin).</div>';
+        : '<div class="py-6 text-center text-xs text-slate-500">Belum ada data user.</div>';
     }
+
     function saveSettings() {
       settings.usdRate = Number(document.getElementById('cfg-usd-rate').value) || 16200;
       settings.markupMember = Number(document.getElementById('cfg-markup-member').value) || 50;
