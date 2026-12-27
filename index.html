@@ -676,7 +676,8 @@ let dokuPollTimer = null;
       await loadAdminData().catch(() => {});
     }
   }
-
+window.refreshWalletAndDepositsUI = refreshWalletAndDepositsUI;
+window.__refreshDepositAndBalance = refreshWalletAndDepositsUI;
   async function autoCheckUserPendingDeposits(force = false) {
     if (__dokuSyncInFlight) return;
     const sb = window.sb;
