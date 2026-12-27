@@ -1396,6 +1396,26 @@ window.__dokuAutoListenersBound = true;
           if (error) throw error;
           const payUrl = data?.payment_url || data?.snap_redirect_url || data?.response?.payment?.url;
           if (payUrl) {
+        const pendingRef =
+          data?.invoice_number ||
+          data?.order_id ||
+          data?.provider_reference ||
+          data?.reference_id ||
+          data?.data?.invoice_number ||
+          data?.data?.order_id ||
+          data?.deposit?.provider_reference ||
+          '';
+        if (pendingRef) {
+          localStorage.setItem('sosmedia_pending_doku_order', String(pendingRef));
+        }
+
+        window.open(payUrl, '_blank', 'noopener,noreferrer');
+        title.textContent = 'Invoice DOKU Dibuat';
+        desc.textContent = 'Selesaikan pembayaran, lalu tekan Refresh untuk memperbarui saldo.';
+        closeBtn.classList.remove('hidden');
+        return;
+      }
+          if (payUrl) {
             window.open(payUrl, '_blank', 'noopener,noreferrer');
             title.textContent = 'Invoice DOKU Dibuat';
             desc.textContent = 'Selesaikan pembayaran, lalu tekan Refresh untuk memperbarui saldo.';
