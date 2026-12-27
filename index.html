@@ -750,7 +750,12 @@ let dokuPollTimer = null;
   window.addEventListener("focus", () => {
     if (document.visibilityState === "visible") triggerAutoDokuSync(true);
   });
-
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    attachDokuAuthTriggers();
+    triggerAutoDokuSync(true);
+  }
+});
   
 })();
     // ==================== 2. STATE LIVE ====================
