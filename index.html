@@ -621,52 +621,9 @@
   window.syncPendingDokuDeposits = syncPendingDokuDeposits;
 let dokuPollTimer = null;
 
-  async function autoCheckUserPendingDeposits(force = false) {
-    const sb = window.sb;
-    const cfg = window.SB_CFG;
-    if (!sb?.auth || !cfg?.url || !cfg?.anonKey || typeof window.syncPendingDokuDeposits !== "function") return;
-
-    const { data: userRes } = await sb.auth.getUser().catch(() => ({ data: null }));
-    const userId = userRes?.user?.id;
-    if (!userId) return;
-
-    const { data: rows } = await sb
-      .from(cfg.tables?.deposits || "deposits")
-      .select("provider_reference, status, created_at")
-      .eq("user_id", userId)
-      .eq("status", "PENDING")
-      .order("created_at", { ascending: false })
-      .limit(5);
-
-    window.__latestDeposits = rows || [];
-    if (!rows || !rows.length) return;
-
-    await window.syncPendingDokuDeposits(rows, {
-      force,
-    onUpdated: async () => {
-        await refreshWalletAndDepositsUI();
-      },
-    });
-  }
-
-  window.autoCheckUserPendingDeposits = autoCheckUserPendingDeposits;
-
-  window.addEventListener("load", () => {
-    setTimeout(() => autoCheckUserPendingDeposits(true), 1200);
-    if (dokuPollTimer) clearInterval(dokuPollTimer);
-    dokuPollTimer = setInterval(() => {
-      if (document.visibilityState === "visible") {
-        autoCheckUserPendingDeposits(false);
-      }
-    }, 20000);
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && Array.isArray(window.__latestDeposits)) {
-      syncPendingDokuDeposits(window.__latestDeposits, { onUpdated: window.__refreshDepositAndBalance });
-    }
-  });
   let __dokuAuthHookAttached = false;
   let __dokuLastForceAt = 0;
+  let __dokuSyncInFlight = false;
 
   async function refreshWalletAndDepositsUI() {
     const sb = window.sb;
@@ -717,13 +674,47 @@ let dokuPollTimer = null;
     }
   }
 
-  function triggerAutoDokuSync(force = false) {
-    const now = Date.now();
-    if (force && now - __dokuLastForceAt < 3000) return;
-    if (force) __dokuLastForceAt = now;
-    if (typeof window.autoCheckUserPendingDeposits === "function") {
-      window.autoCheckUserPendingDeposits(force).catch(() => {});
+  async function autoCheckUserPendingDeposits(force = false) {
+    if (__dokuSyncInFlight) return;
+    const sb = window.sb;
+    const cfg = window.SB_CFG;
+    if (!sb?.auth || !cfg?.url || !cfg?.anonKey || typeof window.syncPendingDokuDeposits !== "function") return;
+
+    __dokuSyncInFlight = true;
+    try {
+      const { data: userRes } = await sb.auth.getUser().catch(() => ({ data: null }));
+      const userId = userRes?.user?.id;
+      if (!userId) return;
+
+      const { data: rows } = await sb
+        .from(cfg.tables?.deposits || "deposits")
+        .select("provider_reference, status, created_at")
+        .eq("user_id", userId)
+        .eq("status", "PENDING")
+        .order("created_at", { ascending: false })
+        .limit(10);
+
+      if (!rows || !rows.length) {
+        await refreshWalletAndDepositsUI();
+        return;
+      }
+
+      await window.syncPendingDokuDeposits(rows, {
+        force: true,
+        onUpdated: async () => {
+          await refreshWalletAndDepositsUI();
+        },
+      });
+    } finally {
+      __dokuSyncInFlight = false;
     }
+  }
+
+  function triggerAutoDokuSync(force = true) {
+    const now = Date.now();
+    if (force && now - __dokuLastForceAt < 2500) return;
+    if (force) __dokuLastForceAt = now;
+    autoCheckUserPendingDeposits(force).catch(() => {});
   }
 
   function attachDokuAuthTriggers() {
@@ -735,26 +726,32 @@ let dokuPollTimer = null;
     sb.auth.onAuthStateChange((event, session) => {
       if (!session?.user) return;
       if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
-        setTimeout(() => triggerAutoDokuSync(true), 600);
+        setTimeout(() => triggerAutoDokuSync(true), 500);
       }
     });
   }
 
+  window.autoCheckUserPendingDeposits = autoCheckUserPendingDeposits;
   window.__refreshDepositAndBalance = refreshWalletAndDepositsUI;
 
   attachDokuAuthTriggers();
+
   window.addEventListener("load", () => {
     attachDokuAuthTriggers();
-    setTimeout(() => triggerAutoDokuSync(true), 1200);
+    setTimeout(() => triggerAutoDokuSync(true), 1000);
+    if (dokuPollTimer) clearInterval(dokuPollTimer);
+    dokuPollTimer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        triggerAutoDokuSync(true);
+      }
+    }, 15000);
   });
 
   window.addEventListener("focus", () => {
     if (document.visibilityState === "visible") triggerAutoDokuSync(true);
   });
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") triggerAutoDokuSync(true);
-  });
+  
 })();
     // ==================== 2. STATE LIVE ====================
     let currentUser = null;
