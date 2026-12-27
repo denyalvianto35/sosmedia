@@ -749,6 +749,7 @@ window.__refreshDepositAndBalance = refreshWalletAndDepositsUI;
         triggerAutoDokuSync(true);
       }
     }, 15000);
+    window.__dokuAutoInterval = dokuPollTimer;
   });
 
   window.addEventListener("focus", () => {
@@ -759,8 +760,8 @@ document.addEventListener("visibilitychange", () => {
     attachDokuAuthTriggers();
     triggerAutoDokuSync(true);
   }
-});
-  
+window.__dokuAutoListenersBound = true;
+});  
 })();
     // ==================== 2. STATE LIVE ====================
     let currentUser = null;
