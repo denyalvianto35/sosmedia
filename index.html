@@ -611,6 +611,9 @@
       if (changed && typeof onUpdated === "function") {
         await onUpdated();
       }
+   if (targets.length && typeof window.__refreshDepositAndBalance === "function") {
+      await window.__refreshDepositAndBalance().catch(() => {});
+     }
     } catch (err) {
       console.warn("Auto-sync DOKU gagal:", err);
     } finally {
