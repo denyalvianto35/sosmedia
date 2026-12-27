@@ -1046,10 +1046,10 @@ window.__dokuAutoListenersBound = true;
         resolveUserRoleAuto(u),
         client.from(SB_CFG.tables.profiles).select('*').eq('id', u.id).maybeSingle(),
         client.from(SB_CFG.tables.wallets).select('*').eq('user_id', u.id).maybeSingle(),
-        client.from(SB_CFG.tables.deposits).select('*').eq('user_id', u.id).order('created_at', { ascending: false }).limit(30),
-        client.from(SB_CFG.tables.orders).select('*').eq('user_id', u.id).order('created_at', { ascending: false }).limit(50),
+        client.from(SB_CFG.tables.deposits).select('*').eq('user_id', u.id).order('created_at', { ascending: false }),
+        client.from(SB_CFG.tables.orders).select('*').eq('user_id', u.id).order('created_at', { ascending: false }),
         fetchAllServicesRows(),
-        client.from(SB_CFG.tables.ledger).select('*').eq('user_id', u.id).order('created_at', { ascending: false }).limit(50),
+        client.from(SB_CFG.tables.ledger).select('*').eq('user_id', u.id).order('created_at', { ascending: false }),
       ]);
 
       const errs = [
