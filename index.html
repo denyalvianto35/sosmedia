@@ -1291,20 +1291,44 @@ window.__dokuAutoListenersBound = true;
       if (k.includes('shopee')) return `https://shopee.co.id/${u}`;
       return `https://${u}`;
     }
-    function previewTargetLink() {
-      const el = document.getElementById('target-link-preview');
-      const raw = document.getElementById('order-target').value.trim();
-      const norm = normalizeTargetLink(raw, activeCategory);
-      if (norm && norm !== raw) { el.classList.remove('hidden'); el.innerHTML = `<span class="text-slate-400">Otomatis jadi:</span> <span class="font-semibold text-emerald-300 font-mono">${norm}</span>`; }
-      else el.classList.add('hidden');
-    }
-    function applyTargetLinkNormalization() {
-      const inp = document.getElementById('order-target');
-      const norm = normalizeTargetLink(inp.value, activeCategory);
-      if (norm) inp.value = norm;
-      previewTargetLink();
-      return norm;
-    }
+   function previewTargetLink() {
+  const el = document.getElementById('target-link-preview');
+  const inp = document.getElementById('order-target');
+  const sel = document.getElementById('order-service') || document.querySelector('select');
+  if (!el || !inp) return;
+
+  const raw = inp.value.trim();
+  const opt = sel && sel.options ? sel.options[sel.selectedIndex] : null;
+  const optText = opt ? `${opt.textContent || ''} ${opt.dataset?.category || ''}` : '';
+  const platformSource = /(tiktok|instagram|telegram|twitter|\bx\b|facebook|youtube|shopee)/i.test(optText)
+    ? optText
+    : (typeof activeCategory !== 'undefined' ? activeCategory : '');
+
+  const norm = normalizeTargetLink(raw, platformSource);
+  if (norm && norm !== raw) {
+    el.classList.remove('hidden');
+    el.innerHTML = `<span class="text-slate-400">Otomatis jadi:</span> <span class="font-semibold text-cyan-300">${norm}</span>`;
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+function applyTargetLinkNormalization() {
+  const inp = document.getElementById('order-target');
+  const sel = document.getElementById('order-service') || document.querySelector('select');
+  if (!inp) return '';
+
+  const opt = sel && sel.options ? sel.options[sel.selectedIndex] : null;
+  const optText = opt ? `${opt.textContent || ''} ${opt.dataset?.category || ''}` : '';
+  const platformSource = /(tiktok|instagram|telegram|twitter|\bx\b|facebook|youtube|shopee)/i.test(optText)
+    ? optText
+    : (typeof activeCategory !== 'undefined' ? activeCategory : '');
+
+  const norm = normalizeTargetLink(inp.value, platformSource);
+  if (norm) inp.value = norm;
+  previewTargetLink();
+  return norm;
+}
     function addQty(d) { const el = document.getElementById('order-qty'); el.value = (Number(el.value) || 0) + d; calculateOrderTotal(); }
     function calculateOrderTotal() {
       const s = getSelectedService();
