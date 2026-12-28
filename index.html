@@ -865,6 +865,10 @@ window.__dokuAutoListenersBound = true;
         cat,
         item: {
           id,
+      supplier_service_id: row.supplier_service_id ?? row.provider_service_id ?? row.service_id ?? '',
+      base_rate_idr: row.base_rate_idr ?? null,
+      member_price_idr: row.member_price_idr ?? null,
+      reseller_price_idr: row.reseller_price_idr ?? null,
           name,
           baseUsd,
           priceIdr,
