@@ -1281,12 +1281,18 @@ function renderServices() {
       const item = { ...s, _cat: s._cat || cat };
 
       if (isIdSearch) {
-        const ids = [s.id, s.service, s.service_id, s.provider_service_id]
+        const ids = [
+          s.supplier_service_id,
+          s.provider_service_id,
+          s.service_id,
+          s.service,
+          s.id,
+        ]
           .filter((v) => v !== undefined && v !== null)
           .map((v) => String(v).trim().toLowerCase());
         if (!ids.includes(cleanId)) return;
       } else if (q) {
-        const hay = `${s.id ?? ''} ${s.service ?? ''} ${s.provider_service_id ?? ''} ${s.name ?? ''} ${s.category ?? ''} ${cat}`.toLowerCase();
+        const hay = `${s.supplier_service_id ?? ''} ${s.provider_service_id ?? ''} ${s.service_id ?? ''} ${s.service ?? ''} ${s.id ?? ''} ${s._cat ?? ''} ${s.name ?? ''}`.toLowerCase();
         if (!hay.includes(q)) return;
       } else if (cat !== activeCategory) {
         return;
