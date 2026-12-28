@@ -1607,38 +1607,15 @@ function applyTargetLinkNormalization() {
       updateCounters();
       if (isAdminView) renderAdminAll();
     }
-async function loadUsdRateFromSettings() {
-  const client = typeof supabaseClient !== 'undefined' ? supabaseClient : sb;
-  if (!client?.from) return;
 
-  const { data, error } = await client
-    .from('app_settings')
-    .select('value')
-    .eq('key', 'usd_to_idr')
-    .maybeSingle();
-
-  const rate = Number(data?.value);
-  if (!error && Number.isFinite(rate) && rate >= 10000 && rate <= 30000) {
-    settings.usdRate = rate;
-    window.currentUsdToIdr = rate;
-    if (typeof syncSettingsFormInputs === 'function') {
-      syncSettingsFormInputs();
-    }
-  }
-}
-  async function switchAdminTab(tab) {
+    function switchAdminTab(tab) {
       document.querySelectorAll('.adm-panel').forEach((p) => p.classList.add('hidden'));
       document.getElementById(`adm-panel-${tab}`).classList.remove('hidden');
       document.querySelectorAll('.adm-tab-btn').forEach((b) => { b.className = 'adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-navy-900 text-slate-300 border-slate-700'; });
       document.getElementById(`adm-tab-${tab}`).className = 'adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-amber-500 text-navy-950 border-amber-400';
       if (tab === 'deposits') renderAdminDeposits(); if (tab === 'orders') renderAdminOrders(); if (tab === 'users') renderAdminUsers();
-     if (tab === 'settings') {
-  if (typeof loadUsdRateFromSettings === 'function') {
-    await loadUsdRateFromSettings();
-  } else if (typeof syncSettingsFormInputs === 'function') {
-    syncSettingsFormInputs();
-  }
-}
+      if (tab === 'settings' && typeof syncSettingsFormInputs === 'function') syncSettingsFormInputs();
+    }
     function renderAdminAll() {
       document.getElementById('adm-kpi-deposit').textContent = `${deposits.filter((d) => d.status === 'APPROVED').length} Trx`;
       document.getElementById('adm-kpi-users').textContent = `${users.length} User`;
@@ -1716,7 +1693,7 @@ function syncSettingsFormInputs() {
   if (childEl && settings?.markupChild != null) childEl.value = settings.markupChild;
 }
    async function saveSettings() {
-  const usdRate = Number(document.getElementById('cfg-usd-rate')?.value) || 18500;
+  const usdRate = Number(document.getElementById('cfg-usd-rate')?.value) || 16800;
   const markupMember = Number(document.getElementById('cfg-markup-member')?.value) || 50;
   const markupReseller = Number(document.getElementById('cfg-markup-reseller')?.value) || 20;
   const markupChild = Number(document.getElementById('cfg-markup-child')?.value) || 10;
@@ -1727,19 +1704,6 @@ function syncSettingsFormInputs() {
   settings.markupChild = markupChild;
   window.currentUsdToIdr = usdRate;
 
-     const client = typeof supabaseClient !== 'undefined' ? supabaseClient : sb;
-
-if (client?.from) {
-  const { error: settingErr } = await client
-    .from('app_settings')
-    .upsert(
-      { key: 'usd_to_idr', value: String(usdRate), updated_at: new Date().toISOString() },
-      { onConflict: 'key' }
-    );
-  if (settingErr) {
-    console.warn('Gagal simpan usd_to_idr ke app_settings:', settingErr);
-  }
-}
   try {
     const client = typeof supabaseClient !== 'undefined' ? supabaseClient : sb;
     if (client?.rpc) {
