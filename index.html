@@ -1681,13 +1681,47 @@ function applyTargetLinkNormalization() {
         : '<div class="py-6 text-center text-xs text-slate-500">Belum ada data user.</div>';
     }
 
-    function saveSettings() {
-      settings.usdRate = Number(document.getElementById('cfg-usd-rate').value) || 16200;
-      settings.markupMember = Number(document.getElementById('cfg-markup-member').value) || 50;
-      settings.markupReseller = Number(document.getElementById('cfg-markup-reseller').value) || 20;
-      settings.markupChild = Number(document.getElementById('cfg-markup-child').value) || 10;
-      renderFeaturedCatalog(); renderServices(); showToast('Pengaturan tampilan disimpan.');
+   async function saveSettings() {
+  const usdRate = Number(document.getElementById('cfg-usd-rate')?.value) || 16800;
+  const markupMember = Number(document.getElementById('cfg-markup-member')?.value) || 50;
+  const markupReseller = Number(document.getElementById('cfg-markup-reseller')?.value) || 20;
+  const markupChild = Number(document.getElementById('cfg-markup-child')?.value) || 10;
+
+  settings.usdRate = usdRate;
+  settings.markupMember = markupMember;
+  settings.markupReseller = markupReseller;
+  settings.markupChild = markupChild;
+  window.currentUsdToIdr = usdRate;
+
+  try {
+    const client = typeof supabaseClient !== 'undefined' ? supabaseClient : sb;
+    if (client?.rpc) {
+      const { error } = await client.rpc('recalculate_services_rate', {
+        new_usd_to_idr: usdRate,
+      });
+      if (error) {
+        console.error('Gagal recalculate rate:', error);
+        showToast?.('Gagal hitung ulang harga di database.');
+        return;
+      }
     }
+
+    Object.keys(sessionStorage).forEach((k) => {
+      if (k.toLowerCase().includes('catalog') || k.toLowerCase().includes('services')) {
+        sessionStorage.removeItem(k);
+      }
+    });
+
+    if (typeof loadCatalogFromSupabase === 'function') {
+      await loadCatalogFromSupabase({ force: true });
+    }
+  } finally {
+    renderFeaturedCatalog?.();
+    renderServices?.();
+    onServiceChange?.();
+    showToast?.('Pengaturan & harga layanan diperbarui.');
+  }
+}
 
     function openDrawer(tab) {
       activeTab = tab;
