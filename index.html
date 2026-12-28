@@ -1706,20 +1706,36 @@ function applyTargetLinkNormalization() {
       }
     }
 
-    Object.keys(sessionStorage).forEach((k) => {
+  Object.keys(sessionStorage).forEach((k) => {
       if (k.toLowerCase().includes('catalog') || k.toLowerCase().includes('services')) {
         sessionStorage.removeItem(k);
       }
     });
 
-    if (typeof loadCatalogFromSupabase === 'function') {
-      await loadCatalogFromSupabase({ force: true });
+    if (typeof catalog === 'object' && catalog !== null) {
+      catalog = {};
     }
-  } finally {
+
+    if (typeof fetchAllServicesRows === 'function') {
+      const rows = await fetchAllServicesRows();
+      if (Array.isArray(rows) && typeof mapServiceRowToCatalog === 'function') {
+        const nextCatalog = {};
+        for (const row of rows) {
+          const { cat, item } = mapServiceRowToCatalog(row);
+          if (!nextCatalog[cat]) nextCatalog[cat] = [];
+          nextCatalog[cat].push(item);
+        }
+        catalog = nextCatalog;
+      }
+    }
+
     renderFeaturedCatalog?.();
     renderServices?.();
     onServiceChange?.();
     showToast?.('Pengaturan & harga layanan diperbarui.');
+  } catch (err) {
+    console.error('Error saveSettings:', err);
+    showToast?.('Terjadi kesalahan saat memperbarui harga.');
   }
 }
 
