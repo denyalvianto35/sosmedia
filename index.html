@@ -1281,29 +1281,48 @@ window.__dokuAutoListenersBound = true;
       if (/^https?:\/\//i.test(v)) return v;
       if (/^(www\.)?[a-z0-9-]+\.[a-z]{2,}(\/|$)/i.test(v)) return `https://${v}`;
       const u = v.replace(/^@+/, '').trim();
-      const k = (platform || '').toLowerCase();
-      if (k.includes('instagram')) return `https://www.instagram.com/${u}`;
-      if (k.includes('tiktok')) return `https://www.tiktok.com/@${u}`;
-      if (k.includes('telegram')) return `https://t.me/${u}`;
-      if (k.includes('twitter') || k === 'x') return `https://x.com/${u}`;
-      if (k.includes('facebook')) return `https://www.facebook.com/${u}`;
-      if (k.includes('youtube')) return `https://www.youtube.com/@${u}`;
-      if (k.includes('shopee')) return `https://shopee.co.id/${u}`;
-      return `https://${u}`;
-    }
-    function previewTargetLink() {
-      const el = document.getElementById('target-link-preview');
-      const raw = document.getElementById('order-target').value.trim();
-      const norm = normalizeTargetLink(raw, activeCategory);
-      if (norm && norm !== raw) { el.classList.remove('hidden'); el.innerHTML = `<span class="text-slate-400">Otomatis jadi:</span> <span class="font-semibold text-emerald-300 font-mono">${norm}</span>`; }
-      else el.classList.add('hidden');
-    }
-    function applyTargetLinkNormalization() {
-      const inp = document.getElementById('order-target');
-      const norm = normalizeTargetLink(inp.value, activeCategory);
-      if (norm) inp.value = norm;
-      previewTargetLink();
-      return norm;
+     const k = (platform || '').toLowerCase();
+  if (k.includes('tiktok') || /\btt\b/.test(k)) return `https://www.tiktok.com/@${u}`;
+  if (k.includes('instagram') || /\big\b/.test(k)) return `https://www.instagram.com/${u}`;
+  if (k.includes('telegram')) return `https://t.me/${u}`;
+  if (k.includes('twitter') || k === 'x') return `https://x.com/${u}`;
+  if (k.includes('facebook')) return `https://www.facebook.com/${u}`;
+  if (k.includes('youtube')) return `https://www.youtube.com/@${u}`;
+  if (k.includes('shopee')) return `https://shopee.co.id/${u}`;
+  return `https://${u}`;
+}
+
+function getEffectiveServiceContext(fallbackCategory) {
+  const sel = document.getElementById('order-service') || document.querySelector('select[id*="service" i], select[id*="layanan" i]');
+  const opt = sel && sel.options ? sel.options[sel.selectedIndex] : null;
+  const optText = opt ? `${opt.textContent || ''} ${opt.dataset?.category || ''}`.trim() : '';
+  const catText = typeof fallbackCategory === 'string' ? fallbackCategory.trim() : '';
+  const hasPlatform = (s) => /(tiktok|\btt\b|instagram|\big\b|telegram|twitter|\bx\b|facebook|youtube|shopee)/i.test(s);
+  if (hasPlatform(optText)) return optText;
+  return `${optText} ${catText}`.trim();
+}
+
+function previewTargetLink() {
+  const el = document.getElementById('target-link-preview');
+  const raw = document.getElementById('order-target').value.trim();
+  const ctx = getEffectiveServiceContext(typeof activeCategory !== 'undefined' ? activeCategory : '');
+  const norm = normalizeTargetLink(raw, ctx);
+  if (norm && norm !== raw) {
+    el.classList.remove('hidden');
+    el.innerHTML = `<span class="text-slate-400">Otomatis jadi:</span> <span class="font-semibold text-cyan-300">${norm}</span>`;
+  } else {
+    el.classList.add('hidden');
+  }
+}
+
+function applyTargetLinkNormalization() {
+  const inp = document.getElementById('order-target');
+  const ctx = getEffectiveServiceContext(typeof activeCategory !== 'undefined' ? activeCategory : '');
+  const norm = normalizeTargetLink(inp.value, ctx);
+  if (norm) inp.value = norm;
+  previewTargetLink();
+  return norm;
+}
     }
     function addQty(d) { const el = document.getElementById('order-qty'); el.value = (Number(el.value) || 0) + d; calculateOrderTotal(); }
     function calculateOrderTotal() {
