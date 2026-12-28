@@ -1224,9 +1224,10 @@ window.__dokuAutoListenersBound = true;
         c.appendChild(b);
       });
     }
-   function getServiceProviderId(service) {
+function getServiceProviderId(service) {
   if (!service) return '';
   return String(
+    service.supplier_service_id ??
     service.provider_service_id ??
     service.service_id ??
     service.service ??
@@ -1239,9 +1240,15 @@ function findServiceById(id) {
   const target = String(id ?? '').replace(/^#/, '').trim().toLowerCase();
   if (!target) return null;
 
-  for (const cat of Object.keys(catalog)) {
+  for (const cat of Object.keys(catalog || {})) {
     const found = (catalog[cat] || []).find((s) => {
-      const ids = [s.id, s.service, s.service_id, s.provider_service_id]
+      const ids = [
+        s.supplier_service_id,
+        s.provider_service_id,
+        s.service_id,
+        s.service,
+        s.id,
+      ]
         .filter((v) => v !== undefined && v !== null)
         .map((v) => String(v).trim().toLowerCase());
       return ids.includes(target);
