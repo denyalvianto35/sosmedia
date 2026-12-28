@@ -1706,6 +1706,16 @@ function syncSettingsFormInputs() {
 
   try {
     const client = typeof supabaseClient !== 'undefined' ? supabaseClient : sb;
+    if (client?.from) {
+      const { error: settingErr } = await client
+        .from(SB_CFG?.tables?.app_settings || 'app_settings')
+        .upsert(
+          { key: 'usd_to_idr', value: String(usdRate) },
+          { onConflict: 'key' }
+        );
+      if (settingErr) throw settingErr;
+    }
+    
     if (client?.rpc) {
       const { error } = await client.rpc('recalculate_services_rate', {
         new_usd_to_idr: usdRate,
