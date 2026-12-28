@@ -1327,31 +1327,33 @@ function getServicePrice(service) {
   if (!service) return 0;
   const role = getSosmediaActiveRole();
 
-  if (role === 'reseller' && Number(service.reseller_price) > 0) {
-    return roundSosmediaPrice(service.reseller_price);
-  }
-  if (role === 'member' && Number(service.member_price) > 0) {
-    return roundSosmediaPrice(service.member_price);
-  }
+  // 1. Jika ada override langsung per role
+  const resellerDirect = Number(service.reseller_price ?? service.resellerPrice ?? 0);
+  const memberDirect = Number(service.member_price ?? service.memberPrice ?? 0);
+  if (role === 'reseller' && resellerDirect > 0) return roundSosmediaPrice(resellerDirect);
+  if (role === 'member' && memberDirect > 0) return roundSosmediaPrice(memberDirect);
 
+  // 2. Jika ada harga dasar modal langsung
   const baseRate = Number(
     service.base_rate ??
     service.provider_rate ??
     service.rate_modal ??
     service.modal ??
-    service.cost ??
-    service.rate ??
-    service.price ??
     0
   );
-  if (!Number.isFinite(baseRate) || baseRate <= 0) return 0;
+  if (Number.isFinite(baseRate) && baseRate > 0) {
+    const mult = role === 'reseller' ? 1.2 : role === 'admin' ? 1.0 : 1.5;
+    return roundSosmediaPrice(baseRate * mult);
+  }
 
-  const multiplier =
-    role === 'reseller' ? 1.2 :
-    role === 'admin' ? 1.0 :
-    1.5;
+  // 3. Field asli katalog sosmedia: priceIdr (basis member +50%)
+  const priceIdr = Number(service.priceIdr ?? service.price_idr ?? service.price ?? 0);
+  if (!Number.isFinite(priceIdr) || priceIdr <= 0) return 0;
 
-  return roundSosmediaPrice(baseRate * multiplier);
+  if (role === 'member') return roundSosmediaPrice(priceIdr);
+  const impliedBase = priceIdr / 1.5;
+  if (role === 'admin') return roundSosmediaPrice(impliedBase);
+  return roundSosmediaPrice(impliedBase * 1.2); // Reseller +20% dari modal
 }
     function onQuickSearchInput() { renderServices(); }
     function clearQuickSearch() { const el = document.getElementById('service-quick-search'); if (el) el.value = ''; renderServices(); }
