@@ -1614,6 +1614,7 @@ function applyTargetLinkNormalization() {
       document.querySelectorAll('.adm-tab-btn').forEach((b) => { b.className = 'adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-navy-900 text-slate-300 border-slate-700'; });
       document.getElementById(`adm-tab-${tab}`).className = 'adm-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer bg-amber-500 text-navy-950 border-amber-400';
       if (tab === 'deposits') renderAdminDeposits(); if (tab === 'orders') renderAdminOrders(); if (tab === 'users') renderAdminUsers();
+      if (tab === 'settings' && typeof syncSettingsFormInputs === 'function') syncSettingsFormInputs();
     }
     function renderAdminAll() {
       document.getElementById('adm-kpi-deposit').textContent = `${deposits.filter((d) => d.status === 'APPROVED').length} Trx`;
@@ -1680,7 +1681,17 @@ function applyTargetLinkNormalization() {
           `).join('')
         : '<div class="py-6 text-center text-xs text-slate-500">Belum ada data user.</div>';
     }
+function syncSettingsFormInputs() {
+  const rateEl = document.getElementById('cfg-usd-rate');
+  const memberEl = document.getElementById('cfg-markup-member');
+  const resellerEl = document.getElementById('cfg-markup-reseller');
+  const childEl = document.getElementById('cfg-markup-child');
 
+  if (rateEl && settings?.usdRate) rateEl.value = settings.usdRate;
+  if (memberEl && settings?.markupMember != null) memberEl.value = settings.markupMember;
+  if (resellerEl && settings?.markupReseller != null) resellerEl.value = settings.markupReseller;
+  if (childEl && settings?.markupChild != null) childEl.value = settings.markupChild;
+}
    async function saveSettings() {
   const usdRate = Number(document.getElementById('cfg-usd-rate')?.value) || 16800;
   const markupMember = Number(document.getElementById('cfg-markup-member')?.value) || 50;
