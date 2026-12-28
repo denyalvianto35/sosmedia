@@ -808,19 +808,7 @@ window.__dokuAutoListenersBound = true;
     // ==================== 3. FUNGSI SUPABASE (LIVE) ====================
     const formatRupiah = (n) => `${Math.round(Number(n) || 0) < 0 ? '-' : ''}Rp ${Math.abs(Math.round(Number(n) || 0)).toLocaleString('id-ID')}`;
     const getCurrentTimestamp = () => new Date().toLocaleString('id-ID');
-    const getServicePrice = (svc) => {
-      const memberMult = 1 + (Number(settings.markupMember) || 50) / 100;
-      const resellerMult = 1 + (Number(settings.markupReseller) || 20) / 100;
-      if (svc.baseUsd && svc.baseUsd > 0) {
-        const markup = currentRole === 'reseller' ? settings.markupReseller : settings.markupMember;
-        return Math.ceil(svc.baseUsd * settings.usdRate * (1 + markup / 100));
-      }
-      if (svc.priceIdr && svc.priceIdr > 0) {
-        const baseFromMember = svc.priceIdr / memberMult;
-        return Math.ceil(currentRole === 'reseller' ? baseFromMember * resellerMult : svc.priceIdr);
-      }
-      return 0;
-    };
+   
     const showToast = (msg, type = 'success') => {
       const c = document.getElementById('toast-container');
       const el = document.createElement('div');
