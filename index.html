@@ -1282,12 +1282,12 @@ window.__dokuAutoListenersBound = true;
       if (/^(www\.)?[a-z0-9-]+\.[a-z]{2,}(\/|$)/i.test(v)) return `https://${v}`;
       const u = v.replace(/^@+/, '').trim();
       const k = (platform || '').toLowerCase();
-      if (k.includes('instagram')) return `https://www.instagram.com/${u}`;
-      if (k.includes('tiktok')) return `https://www.tiktok.com/@${u}`;
-      if (k.includes('telegram')) return `https://t.me/${u}`;
+      if (k.includes('tiktok') || k === 'tt') return `https://www.tiktok.com/@${u}`;
+      if (k.includes('instagram') || k === 'ig') return `https://www.instagram.com/${u}`;
+      if (k.includes('telegram') || k === 'tg') return `https://t.me/${u}`;
       if (k.includes('twitter') || k === 'x') return `https://x.com/${u}`;
-      if (k.includes('facebook')) return `https://www.facebook.com/${u}`;
-      if (k.includes('youtube')) return `https://www.youtube.com/@${u}`;
+      if (k.includes('facebook') || k === 'fb') return `https://www.facebook.com/${u}`;
+      if (k.includes('youtube') || k === 'yt') return `https://www.youtube.com/@${u}`;
       if (k.includes('shopee')) return `https://shopee.co.id/${u}`;
       return `https://${u}`;
     }
