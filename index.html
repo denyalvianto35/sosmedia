@@ -1681,6 +1681,26 @@ function applyTargetLinkNormalization() {
           `).join('')
         : '<div class="py-6 text-center text-xs text-slate-500">Belum ada data user.</div>';
     }
+
+    async function loadUsdRateFromSettings() {
+  try {
+    const client = typeof supabaseClient !== 'undefined' ? supabaseClient : sb;
+    if (!client?.from) return;
+    const { data, error } = await client
+      .from(SB_CFG?.tables?.app_settings || 'app_settings')
+      .select('key, value')
+      .eq('key', 'usd_to_idr')
+      .maybeSingle();
+    if (error || !data) return;
+    const rate = Number(data.value);
+    if (!Number.isFinite(rate) || rate <= 0) return;
+    settings.usdRate = rate;
+    window.currentUsdToIdr = rate;
+    if (typeof syncSettingsFormInputs === 'function') syncSettingsFormInputs();
+  } catch (e) {
+    console.warn('Gagal memuat usd_to_idr:', e);
+  }
+}
 function syncSettingsFormInputs() {
   const rateEl = document.getElementById('cfg-usd-rate');
   const memberEl = document.getElementById('cfg-markup-member');
