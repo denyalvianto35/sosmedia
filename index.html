@@ -1236,34 +1236,135 @@ window.__dokuAutoListenersBound = true;
         c.appendChild(b);
       });
     }
-    function findServiceById(id) {
-      for (const cat of Object.keys(catalog)) {
-        const found = (catalog[cat] || []).find((s) => String(s.id) === String(id));
-        if (found) return { service: found, category: cat };
+   function getServiceProviderId(service) {
+  if (!service) return '';
+  return String(
+    service.provider_service_id ??
+    service.service_id ??
+    service.service ??
+    service.id ??
+    ''
+  ).trim();
+}
+
+function findServiceById(id) {
+  const target = String(id ?? '').replace(/^#/, '').trim().toLowerCase();
+  if (!target) return null;
+
+  for (const cat of Object.keys(catalog)) {
+    const found = (catalog[cat] || []).find((s) => {
+      const ids = [s.id, s.service, s.service_id, s.provider_service_id]
+        .filter((v) => v !== undefined && v !== null)
+        .map((v) => String(v).trim().toLowerCase());
+      return ids.includes(target);
+    });
+    if (found) return { service: found, category: cat };
+  }
+  return null;
+}
+
+function getSelectedService() {
+  const v = document.getElementById('service-select')?.value;
+  return (v && findServiceById(v)?.service) || (catalog[activeCategory] || [])[0];
+}
+
+function renderServices() {
+  const sel = document.getElementById('service-select');
+  const rawQ = (document.getElementById('service-quick-search')?.value || '').trim();
+  const q = rawQ.toLowerCase();
+  const cleanId = q.replace(/^#/, '').trim();
+  const isIdSearch = /^#?\d+$/.test(rawQ) || /^\d+$/.test(cleanId);
+
+  const hint = document.getElementById('quick-search-hint');
+  const clearBtn = document.getElementById('quick-search-clear');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+  if (!sel) return;
+
+  const items = [];
+  Object.keys(catalog).forEach((cat) => {
+    (catalog[cat] || []).forEach((s) => {
+      const item = { ...s, _cat: s._cat || cat };
+
+      if (isIdSearch) {
+        const ids = [s.id, s.service, s.service_id, s.provider_service_id]
+          .filter((v) => v !== undefined && v !== null)
+          .map((v) => String(v).trim().toLowerCase());
+        if (!ids.includes(cleanId)) return;
+      } else if (q) {
+        const hay = `${s.id ?? ''} ${s.service ?? ''} ${s.provider_service_id ?? ''} ${s.name ?? ''} ${s.category ?? ''} ${cat}`.toLowerCase();
+        if (!hay.includes(q)) return;
+      } else if (cat !== activeCategory) {
+        return;
       }
-      return null;
-    }
-    function getSelectedService() {
-      const v = document.getElementById('service-select')?.value;
-      return (v && findServiceById(v)?.service) || (catalog[activeCategory] || [])[0];
-    }
-    function renderServices() {
-      const sel = document.getElementById('service-select');
-      const q = (document.getElementById('service-quick-search')?.value || '').trim().toLowerCase();
-      const hint = document.getElementById('quick-search-hint');
-      const clearBtn = document.getElementById('quick-search-clear');
-      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
-      if (!sel) return;
-      const items = [];
-      Object.keys(catalog).forEach((cat) => {
-        (catalog[cat] || []).forEach((s) => {
-          if (!q ? cat === activeCategory : `${s.id} ${s.name} ${cat}`.toLowerCase().includes(q)) items.push({ ...s, _cat: cat });
-        });
-      });
-      sel.innerHTML = items.length ? items.map((s) => `<option value="${s.id}">${q ? `[${s._cat}] ` : ''}${s.name} — ${formatRupiah(getServicePrice(s))} / 1.000</option>`).join('') : `<option value="">Belum ada layanan</option>`;
-      if (hint) { hint.classList.toggle('hidden', !q); hint.textContent = q ? `Menampilkan ${items.length} hasil pencarian lintas kategori.` : ''; }
-      onServiceChange();
-    }
+      items.push(item);
+    });
+  });
+
+  sel.innerHTML = items.length
+    ? items.map((s) => {
+        const pid = getServiceProviderId(s);
+        const labelPrefix = q ? `[${s._cat}] ` : '';
+        return `<option value="${s.id}">${labelPrefix}#${pid} ${s.name} - ${formatRupiah(getServicePrice(s))}</option>`;
+      }).join('')
+    : '<option value="">Layanan tidak ditemukan</option>';
+
+  if (hint) {
+    hint.classList.toggle('hidden', !q);
+    hint.textContent = q ? `Menampilkan ${items.length} hasil pencarian` : '';
+  }
+  onServiceChange();
+}
+    function getSosmediaActiveRole() {
+  const raw = [
+    typeof currentRole !== 'undefined' ? currentRole : '',
+    typeof activeRole !== 'undefined' ? activeRole : '',
+    document.body?.dataset?.role || '',
+    localStorage.getItem('sosmedia_role') || '',
+    localStorage.getItem('role') || ''
+  ].find((v) => typeof v === 'string' && v.trim()) || 'member';
+
+  const k = raw.toLowerCase();
+  if (k.includes('admin') || k.includes('owner')) return 'admin';
+  if (k.includes('reseller')) return 'reseller';
+  return 'member';
+}
+
+function roundSosmediaPrice(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.ceil(n / 100) * 100;
+}
+
+function getServicePrice(service) {
+  if (!service) return 0;
+  const role = getSosmediaActiveRole();
+
+  if (role === 'reseller' && Number(service.reseller_price) > 0) {
+    return roundSosmediaPrice(service.reseller_price);
+  }
+  if (role === 'member' && Number(service.member_price) > 0) {
+    return roundSosmediaPrice(service.member_price);
+  }
+
+  const baseRate = Number(
+    service.base_rate ??
+    service.provider_rate ??
+    service.rate_modal ??
+    service.modal ??
+    service.cost ??
+    service.rate ??
+    service.price ??
+    0
+  );
+  if (!Number.isFinite(baseRate) || baseRate <= 0) return 0;
+
+  const multiplier =
+    role === 'reseller' ? 1.2 :
+    role === 'admin' ? 1.0 :
+    1.5;
+
+  return roundSosmediaPrice(baseRate * multiplier);
+}
     function onQuickSearchInput() { renderServices(); }
     function clearQuickSearch() { const el = document.getElementById('service-quick-search'); if (el) el.value = ''; renderServices(); }
     function onServiceChange() {
