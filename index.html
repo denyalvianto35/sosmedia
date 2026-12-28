@@ -1712,20 +1712,30 @@ function applyTargetLinkNormalization() {
       }
     });
 
-    if (typeof catalog === 'object' && catalog !== null) {
-      catalog = {};
-    }
+   const res =
+      typeof fetchAllServicesRows === 'function'
+        ? await fetchAllServicesRows()
+        : null;
 
-    if (typeof fetchAllServicesRows === 'function') {
-      const rows = await fetchAllServicesRows();
-      if (Array.isArray(rows) && typeof mapServiceRowToCatalog === 'function') {
+    if (res && typeof res === 'object') {
+      if (Array.isArray(res) && res.length > 0) {
         const nextCatalog = {};
-        for (const row of rows) {
-          const { cat, item } = mapServiceRowToCatalog(row);
-          if (!nextCatalog[cat]) nextCatalog[cat] = [];
-          nextCatalog[cat].push(item);
+        for (const entry of res) {
+          const mapped =
+            entry && entry.cat && entry.item
+              ? entry
+              : typeof mapServiceRowToCatalog === 'function'
+                ? mapServiceRowToCatalog(entry)
+                : null;
+          if (!mapped?.cat || !mapped?.item) continue;
+          if (!nextCatalog[mapped.cat]) nextCatalog[mapped.cat] = [];
+          nextCatalog[mapped.cat].push(mapped.item);
         }
-        catalog = nextCatalog;
+        if (Object.keys(nextCatalog).length > 0) {
+          catalog = nextCatalog;
+        }
+      } else if (!Array.isArray(res) && Object.keys(res).length > 0) {
+        catalog = res;
       }
     }
 
