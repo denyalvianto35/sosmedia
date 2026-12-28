@@ -1716,7 +1716,7 @@ function syncSettingsFormInputs() {
   if (childEl && settings?.markupChild != null) childEl.value = settings.markupChild;
 }
    async function saveSettings() {
-  const usdRate = Number(document.getElementById('cfg-usd-rate')?.value) || 16800;
+  const usdRate = Number(document.getElementById('cfg-usd-rate')?.value) || 18500;
   const markupMember = Number(document.getElementById('cfg-markup-member')?.value) || 50;
   const markupReseller = Number(document.getElementById('cfg-markup-reseller')?.value) || 20;
   const markupChild = Number(document.getElementById('cfg-markup-child')?.value) || 10;
