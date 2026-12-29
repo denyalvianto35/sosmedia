@@ -66,6 +66,12 @@
       transition: background-color 5000s ease-in-out 0s;
     }
   </style>
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2f86ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOSMEDIA">
+<link rel="apple-touch-icon" href="/favicon.jpeg">
 </head>
 <body class="bg-navy-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
 
@@ -88,9 +94,10 @@
           </div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="refreshPage(this)" title="Perbarui Halaman" aria-label="Perbarui Halaman" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700/80 text-cyan-300 flex items-center justify-center transition-all cursor-pointer shrink-0">
+          <button type="button" onclick="refreshPage(this)" title="Perbarui Halaman" aria-label="Perbarui Halaman" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700/80 text-cyan-300 flex items-center justify-center transition-all cursor-pointer shrink-0">       
             <svg class="w-4 h-4 refresh-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
           </button>
+          <button id="btnInstallSosmedia" type="button" style="display:none;" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition items-center gap-1.5 shrink-0">Install</button>
           <button type="button" onclick="openFaqModal()" class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700/80 text-xs font-semibold text-slate-200 transition-colors cursor-pointer">FAQ</button>
           <button type="button" onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-slate-700/80 border border-slate-700 text-xs font-semibold text-white transition-all cursor-pointer">Masuk</button>
           <button type="button" onclick="openAuthModal('register')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 transition-all cursor-pointer">Daftar Gratis</button>
@@ -2027,5 +2034,64 @@ document.addEventListener('visibilitychange', () => {
   }
 });
   </script>
+  <script>
+  (() => {
+    let deferredPrompt = null;
+    const btn = document.getElementById('btnInstallSosmedia');
+    const ua = navigator.userAgent || '';
+    const isIos = /iphone|ipad|ipod/i.test(ua);
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+          console.warn('SW register gagal:', err);
+        });
+      });
+    }
+
+    if (isStandalone) {
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (btn) {
+        btn.textContent = 'Install';
+        btn.style.display = 'inline-flex';
+      }
+    });
+
+    if (isIos && btn) {
+      btn.textContent = 'Pasang iPhone';
+      btn.style.display = 'inline-flex';
+    }
+
+    btn?.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (choice.outcome === 'accepted') {
+          btn.style.display = 'none';
+        }
+        return;
+      }
+
+      if (isIos) {
+        alert('Di Safari iPhone: tap tombol Share (kotak panah atas) lalu pilih "Add to Home Screen".');
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      if (btn) btn.style.display = 'none';
+    });
+  })();
+</script>
 </body>
 </html>
